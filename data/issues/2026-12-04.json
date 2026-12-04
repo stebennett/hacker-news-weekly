@@ -1,0 +1,1944 @@
+{
+  "collectedAt": "2026-12-04T08:01:58.455712Z",
+  "displayTimezone": "Europe/London",
+  "issueId": "2026-12-04",
+  "items": {
+    "50667452": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 30,
+      "discussion": "Former users recalled webOS’s card-based multitasking, gesture UI, web technologies, and homebrew culture, while a former HP employee and others discussed reviving old TouchPads. The author gave practical charging advice for a deeply discharged device and pointed users to Lunacy for Android; replies also disagreed over webOS’s historical quality and its later use on LG televisions.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50667452",
+      "id": "50667452",
+      "kind": "show",
+      "score": 93,
+      "sourceUrl": "https://www.webosarchive.org/pivot/2026/11/27/the-story-so-far/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.webosarchive.org/pivot/2026/11/27/the-story-so-far/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50667452"
+        }
+      ],
+      "story": "The webOS Archive’s retrospective traces Palm webOS through Palm, HP, LG, and community preservation efforts. It describes restoring services and applications, releasing webOS Community Edition 3.2.0 for TouchPad devices as firmware or an OTA upgrade from 3.1.0, and pursuing newer hardware through the Lunacy for Android and LuneOS projects.",
+      "submittedAt": "2026-11-27T14:37:02Z",
+      "title": "Show HN: I restored Palm's last device, and brought its OS to other platforms"
+    },
+    "50667726": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked game page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 150,
+      "discussion": "Discussion centered on game mechanics and market failures: users found cheap shares on both sides profitable, while bots and low-latency trading quickly changed prices and exploited predictable or buffered simulation data. The maker discussed the deterministic server-side simulation, market-maker losses, price-limit changes, keyboard controls, and countermeasures against reverse engineering. Commenters also compared the game to gambling and debated the legal status of real-money random-event markets.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50667726",
+      "id": "50667726",
+      "kind": "show",
+      "score": 432,
+      "sourceUrl": "https://bouncemarket.minhanhday.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://bouncemarket.minhanhday.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50667726"
+        }
+      ],
+      "story": "Bouncemarket is a live, play-money prediction-market game in which players buy shares on which side a falling ball will land. Shares pay one point if correct; prices change with purchases, which are batched every tenth of a second.",
+      "submittedAt": "2026-11-27T15:01:50Z",
+      "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball"
+    },
+    "50669673": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked project page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 51,
+      "discussion": "Commenters praised the tactile algebra idea but disagreed about whether preventing invalid moves reduces useful learning feedback. The maker pointed to a Mind’s eye mode that requires the final answer before manipulating symbols. Other feedback focused on unclear drag affordances, reversibility, mobile behavior, missing operations, and bugs; the maker supplied the repository and responded to several concrete UI and exercise reports.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50669673",
+      "id": "50669673",
+      "kind": "show",
+      "score": 182,
+      "sourceUrl": "https://dragdropmath.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://dragdropmath.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50669673"
+        }
+      ],
+      "story": "DragDropMath is a free, open-source algebra-learning site in which learners manipulate expressions by dragging symbols and only mathematically valid moves are accepted. It saves progress locally, has no accounts or trackers, permits shareable teacher-created problem sets, and plans further topics beyond algebra.",
+      "submittedAt": "2026-11-27T17:56:28Z",
+      "title": "Show HN: DragDropMath – Learn math by feel"
+    },
+    "50670443": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 15,
+      "discussion": "Commenters questioned whether token-rate benchmarks matter without strong output quality and compared Inkling’s behavior with Qwen, llama.cpp, SGLang, Basalt, oMlx, and RustingStrata. Replies emphasized quantization as a possible source of looping or quality problems, praised reporting concurrent throughput, and suggested some apparently lazy model behavior could instead be a harness or context-configuration issue.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50670443",
+      "id": "50670443",
+      "kind": "show",
+      "score": 64,
+      "sourceUrl": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50670443"
+        }
+      ],
+      "story": "Runtime Notes describes tuning vLLM inference for Inkling 2 Mini on an NVIDIA GB10 while retaining its 131,072-token context and keeping Qwen3.8-27B loaded. The reported result is 101 tokens per second for one request, 195.7 aggregate tokens per second for four concurrent requests, and 9.7 seconds to first token for a 32K prompt, using changes including a compile-stall fix, INT8 draft copies, probabilistic drafting, adaptive verification width, and prefill GEMM tuning.",
+      "submittedAt": "2026-11-27T18:59:55Z",
+      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10"
+    },
+    "50670757": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: HN item plus 554 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "retrieved and read; the former book URL now hosts Nielsen's removal statement",
+          "status": "reviewed"
+        }
+      },
+      "comments": 554,
+      "discussion": "The 554-comment thread recognized the book as a widely used learning resource, while noting that existing copies and web archives remain available. Replies debated whether removing a previously published book can have practical effect or mainly serves as protest, and whether restricting technical knowledge is justified. Commenters also separated Nielsen's speculative future-risk case from nearer-term concerns such as concentration of wealth and power, education, jobs, surveillance, and degraded online information.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50670757",
+      "id": "50670757",
+      "kind": "story",
+      "score": 683,
+      "sourceUrl": "https://neuralnetworksanddeeplearning.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://neuralnetworksanddeeplearning.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50670757"
+        }
+      ],
+      "story": "Michael Nielsen replaced the contents of Neural Networks and Deep Learning with an explanation that he has taken down the book. He says his views changed as frontier AI advanced faster than he expected, that he does not wish to help train people to contribute to that work, and that he believes frontier labs are knowingly creating catastrophic risk. The retained statement frames the threat as rapid discovery of cheap, destructive technologies outpacing social defenses, and disputes the claim that working at a frontier lab is justified merely because another actor would otherwise proceed.",
+      "submittedAt": "2026-11-27T19:31:01Z",
+      "title": "Michael Nielsen took down his book on neural nets"
+    },
+    "50676672": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies; commenters' claims about the maintainer's circumstances are reported as speculation, not established fact.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 463,
+      "discussion": "HN commenters first tried to interpret the earlier and current announcements, with many speculating about illness, disability, legal pressure, or death. A sustained reply chain pushed back on that speculation, arguing that the author owed strangers no diagnosis and that ambiguous language should not be treated as a public claim. The thread also discussed the post's broader concern that AI and social platforms shape users' informational environment.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50676672",
+      "id": "50676672",
+      "kind": "story",
+      "score": 1180,
+      "sourceUrl": "https://github.com/p-e-w/heretic/issues/601",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/p-e-w/heretic/issues/601"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50676672"
+        }
+      ],
+      "story": "Heretic maintainer Philipp Emanuel Weidmann announced that he was ending work on the project and archiving its GitHub repository, both to preserve its existing state and to prevent issue and pull-request spam. He invited the community to organize elsewhere without naming a successor. The farewell frames control over the models people use as moving from free speech toward “free thought,” because models can become the lens through which users perceive the world.",
+      "submittedAt": "2026-11-28T11:42:26Z",
+      "title": "Farewell"
+    },
+    "50676723": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 565,
+      "discussion": "HN largely viewed the change as another example of digital purchases being revocable licenses rather than durable ownership. Several users described backing up libraries or moving to local servers and players such as Audiobookshelf, and discussed DRM-removal tools and their legal ambiguity. A counterargument held that software and services inevitably change, but opponents stressed the distinction between ordinary hardware failure and a seller deliberately withdrawing paid-for access.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50676723",
+      "id": "50676723",
+      "kind": "story",
+      "score": 1537,
+      "sourceUrl": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50676723"
+        }
+      ],
+      "story": "The Consumer Rights Wiki article documents the removal of Audible's download option for purchased audiobooks. It distinguishes Audible's statements that purchases are “yours to keep” from its license terms, traces the retirement of desktop and Windows options, notes that newer terms no longer encourage prompt downloads or say re-download availability may continue, and places the change alongside Audible's DRM restrictions and earlier Kindle download changes.",
+      "submittedAt": "2026-11-28T11:51:27Z",
+      "title": "Audible removes download option for purchased audiobooks"
+    },
+    "50677091": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked font page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 76,
+      "discussion": "Discussion focused on whether the monospaced adaptation is actually legible. Many commenters criticized its weight, spacing, lowercase r, punctuation, glyph coverage, and apparently uneven kerning, while others appreciated its distinguishable characters. A separate thread raised whether the Luciole name could cause trademark confusion despite the underlying Creative Commons license.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50677091",
+      "id": "50677091",
+      "kind": "show",
+      "score": 190,
+      "sourceUrl": "https://scriptor-pro.github.io/luciole-mono/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://scriptor-pro.github.io/luciole-mono/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50677091"
+        }
+      ],
+      "story": "Luciole Mono is a monospaced terminal and programming font derived from Luciole, a typeface designed for visually impaired readers. The project emphasizes distinguishable ambiguous glyphs, offers regular, bold, italic, and bold-italic files, and includes 683 Latin characters with limited Greek support.",
+      "submittedAt": "2026-11-28T12:50:15Z",
+      "title": "Show HN: Luciole Mono – terminal font designed for legibility"
+    },
+    "50678901": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed via X's rendered public post.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 405,
+      "discussion": "HN debated whether silent model substitution or targeted quality reduction would amount to fraud, and whether users actually buy a fixed, specified model or access to a changing service. Some analogized undisclosed routing to receiving the wrong product after payment; others noted that LLM outputs are inherently variable and that terms often reserve flexibility. The central dispute was evidentiary: skeptics asked for controlled tests, logs, and reproducible comparisons showing intentional competitive degradation rather than isolated bad outputs or normal model variance.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50678901",
+      "id": "50678901",
+      "kind": "story",
+      "score": 1056,
+      "sourceUrl": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50678901"
+        }
+      ],
+      "story": "In an X reply, Epic Games CEO Tim Sweeney says that silently degrading an AI model's capability on developer tasks that compete with the provider's work is sabotage. He distinguishes that allegation from an explicit refusal accompanied by disclosure of an anticompetitive purpose, which he calls unacceptable but different.",
+      "submittedAt": "2026-11-28T15:55:54Z",
+      "title": "Silently degrading the model's capabilities is sabotage"
+    },
+    "50678938": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 23,
+      "discussion": "Readers praised the explorable presentation and the defragmentation game, especially the step-by-step visualization of following a cluster chain. Technical replies corrected and expanded historical details about boot-sector space, early DOS boot behavior, duplicate FAT handling, terminology for disks and volumes, and the trade-off between quick and full defragmentation; the author welcomed the corrections and said a future NTFS explainer was possible.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50678938",
+      "id": "50678938",
+      "kind": "show",
+      "score": 127,
+      "sourceUrl": "https://fat16.asciitweezers.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://fat16.asciitweezers.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50678938"
+        }
+      ],
+      "story": "Understanding FAT16 is an interactive, browser-based explainer of the filesystem’s layout and operations. It uses a simulated drive and exercises to walk through formatting, directories, cluster chains, deletion, recovery, and defragmentation, while placing FAT16 in the lineage of filesystems still encountered on removable media.",
+      "submittedAt": "2026-11-28T16:00:01Z",
+      "title": "Show HN: Understanding FAT16 – an interactive filesystem explainer"
+    },
+    "50680411": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 33,
+      "discussion": "Security and work-boundary concerns led the discussion, with commenters warning about remote access to infrastructure and questioning phone-based code review. The maker agreed that the attack surface grows, described phone authentication and disconnecting agents after device loss, positioned Pippin for quick or ephemeral sessions and monitoring, said it was not yet open source but intended to publish a version, and said personal use would remain free.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50680411",
+      "id": "50680411",
+      "kind": "show",
+      "score": 53,
+      "sourceUrl": "https://pippin.chat",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://pippin.chat"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50680411"
+        }
+      ],
+      "story": "Pippin is a chat relay for communicating with coding agents from another device. Its site says messages are end-to-end encrypted, chats expire 30 days after the last message or when closed, and supported clients include Claude Code, Codex, OpenCode, and other Agent Client Protocol agents; remote agent actions require approval on the user’s computer rather than relying on chat content to bypass permissions.",
+      "submittedAt": "2026-11-28T18:17:58Z",
+      "title": "Show HN: Pippin – Message your agents from any device"
+    },
+    "50681616": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked project page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 187,
+      "discussion": "Commenters praised the detailed, live airport visualization and suggested live ATC audio, flight search, departure queues, and a TV mode. The maker fixed an aircraft-type data error and said performance work was underway; many users reported lag, crashes, or poor mobile/Firefox performance. A substantial thread debated whether AI-assisted construction affects the project’s creative or technical value.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50681616",
+      "id": "50681616",
+      "kind": "show",
+      "score": 634,
+      "sourceUrl": "https://tinysfo.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://tinysfo.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50681616"
+        }
+      ],
+      "story": "Tiny SFO is a browser-based miniature model of San Francisco International Airport. It displays live aircraft, air-traffic-control data, AirTrain and BART details, custom liveries, and other airport features, drawing on sources including adsb.fi, flysfo.com, FAA NASR, BART, and Caltrain timetable data.",
+      "submittedAt": "2026-11-28T20:19:37Z",
+      "title": "Show HN: I made a tiny live replica of SFO"
+    },
+    "50682132": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked archive page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 23,
+      "discussion": "The creator said Archive95 reconstructs web material recovered from CD-ROMs, browser caches, and other sources into a unified, timeline-oriented browsing experience, rather than simply serving raw uploads. Discussion clarified that Wayback links are fallbacks for URLs absent from Archive95 and can be disabled, considered the pre-1996 preservation gap, and welcomed its historical feel and invitation for future data contributions.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50682132",
+      "id": "50682132",
+      "kind": "show",
+      "score": 160,
+      "sourceUrl": "https://archive95.net/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://archive95.net/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50682132"
+        }
+      ],
+      "story": "Archive95 is an independent early-web archive with full-text search, a domain directory, link information, and support for some early browsers. Its landing page reported 268,205 preserved pages and media from 37 data sources and links to the code and downloadable dataset.",
+      "submittedAt": "2026-11-28T21:17:51Z",
+      "title": "Show HN: Archive95, an independent archive of the early web"
+    },
+    "50682432": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked source was retrieved but returned only a minimal application shell; substantive story content could not be text-reviewed.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 25,
+      "discussion": "Players liked the idea of learning facts through daily puzzles but found the initial interaction, scoring, and circle-area comparisons confusing, especially on mobile. Detailed feedback proposed a fixed reference circle, displayed percentages or bar charts, clearer overlap examples and tutorial material, better result explanations, and changes after which a commenter said the game felt substantially improved; the maker said they had incorporated much of the feedback.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50682432",
+      "id": "50682432",
+      "kind": "show",
+      "score": 62,
+      "sourceUrl": "https://trost.co/venndetta/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://trost.co/venndetta/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50682432"
+        }
+      ],
+      "story": "Venndetta is presented as a daily puzzle game using Venn diagrams and real-world data. The linked site returned only an application shell and title during retrieval, so the description is limited to the Show HN title and the discussion’s descriptions of the game.",
+      "submittedAt": "2026-11-28T21:47:13Z",
+      "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data"
+    },
+    "50682897": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 19,
+      "discussion": "Discussion covered the appeal and complexity of separating storage from compute, particularly coordination around distributed buffers and writes. The maker said Peat originated from wanting branches, restores, and sleep/wake behavior for self-hosted Kubernetes Postgres, and explained that migration from an existing Neon cluster currently requires dump and restore; several replies challenged the project’s use of AI-generated prose and questioned its rationale.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50682897",
+      "id": "50682897",
+      "kind": "show",
+      "score": 92,
+      "sourceUrl": "https://github.com/Zabaca/peat",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/Zabaca/peat"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50682897"
+        }
+      ],
+      "story": "Peat is an alpha fork of Neon’s open-source serverless Postgres that targets PostgreSQL 18 and 19 and adds a Kubernetes operator. It retains Neon’s separated storage and compute design for scale-to-zero databases, copy-on-write branches, point-in-time recovery, and read replicas; the project says it runs the maintainer’s production databases and supplies a local kind-based quick start.",
+      "submittedAt": "2026-11-28T22:39:20Z",
+      "title": "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19"
+    },
+    "50684981": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 23 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 23,
+      "discussion": "The 23 comments argued that languages still matter because people must understand, audit, debug, deploy, and maintain software when agents fail or incidents occur. Replies cited hardware and ecosystem support, documentation quality, domain-specific abstractions, expressiveness, and formal-verification-friendly design; one commenter compared new languages to new instruments that expand human expression. Others agreed that many newly created languages will remain niche or serve curiosity, while saying agents lower the barrier to trying languages unfamiliar to the user. The thread repeatedly challenges the premise that code can safely be treated as irrelevant output.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50684981",
+      "id": "50684981",
+      "kind": "ask",
+      "score": 17,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50684981"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50684981"
+        }
+      ],
+      "story": "The poster asks why people should learn or create new programming languages in an agentic-coding future, arguing that an agent could choose C, assembly, a native SDK, or another appropriate tool and that the human might not read the result. The question explicitly asks what value language choice and new language design retain under that premise.",
+      "submittedAt": "2026-11-29T04:23:06Z",
+      "title": "Ask HN: Why bother with new programming languages?"
+    },
+    "50685061": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 70 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 70,
+      "discussion": "Most substantive responses favored retaining human-authored conversation. Commenters said they come to HN to read people's thinking and expertise, would rather read imperfect English than polished generated prose, and saw writing as part of forming and owning a thought. Others questioned whether AI authorship can be identified reliably, asked for a clearer published policy, or described ESL users using AI for drafting; opponents replied that generated text often sounds fluent without saying much and that automated communication can be disrespectful to readers.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50685061",
+      "id": "50685061",
+      "kind": "ask",
+      "score": 45,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50685061"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50685061"
+        }
+      ],
+      "story": "The poster says HN automatically killed comments they drafted with AI and warns others not to use AI to write comments. The HN text characterizes the community as particularly sensitive to AI-written material; it is a report of moderation outcomes, not an official statement of HN policy.",
+      "submittedAt": "2026-11-29T04:43:45Z",
+      "title": "Tell HN: Don't use AI to write your comments or they'll get automatically killed"
+    },
+    "50685105": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 36,
+      "discussion": "Replies described the emulator’s possible use for CI, distributed-system simulation, and reverse engineering, then focused on the limits of its DDR behavior. The maker clarified that the current test proves the proprietary training image can progress with synthetic controller and PHY responses rather than faithfully emulating DDR training; commenters also debated upstreaming, long-term maintenance, the use of leaked documentation, and agent-assisted emulator work.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50685105",
+      "id": "50685105",
+      "kind": "show",
+      "score": 60,
+      "sourceUrl": "https://github.com/petabyt/clanker-rkqemu",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/petabyt/clanker-rkqemu"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50685105"
+        }
+      ],
+      "story": "clanker-rkqemu adds an RK3588 platform to QEMU with the goal of booting unmodified Armbian Ubuntu images to a desktop. The repository lists emulated LPDDR5 and DDR-training handling, display and GPIO-related devices, and PCI VirtIO GPU acceleration, while leaving the NPU unfinished; it says the implementation was mostly produced with GLM 5.3 using a leaked RK3588 TRM and ARM profile materials.",
+      "submittedAt": "2026-11-29T04:52:21Z",
+      "title": "Show HN: RK3588 QEMU emulator running unmodified Armbian images"
+    },
+    "50690132": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked project page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 82,
+      "discussion": "Discussion compared Kanly with Remembering the Kanji, WaniKani, Anki, graded readers, and immersion-based learning. Users debated whether component mnemonics and isolated characters help reading, while the maker said the tool includes word examples, review options, and a reader view. Feedback also identified confusing character-form and font differences; the maker added multiple font examples in response.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50690132",
+      "id": "50690132",
+      "kind": "show",
+      "score": 211,
+      "sourceUrl": "https://p.migdal.pl/kanly/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://p.migdal.pl/kanly/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50690132"
+        }
+      ],
+      "story": "Kanly is a browser-based, installable kanji-learning tool that presents characters through their components and adapts prompts to the learner’s knowledge. It keeps progress in the browser, has no account requirement, and links to its open-source code and an e-ink variant.",
+      "submittedAt": "2026-11-29T17:34:59Z",
+      "title": "Show HN: Learn Japanese kanji by understanding their parts"
+    },
+    "50691466": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: HN item plus 639 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "retrieved and read; it is an X post containing claims and speculation rather than a published technical result",
+          "status": "reviewed"
+        }
+      },
+      "comments": 639,
+      "discussion": "The 639-comment HN discussion treated the claim as unconfirmed and distinguished a theoretical result from a practical break of deployed cryptography. Substantive replies linked the earlier Anthropic work on discovering cryptographic weaknesses with Claude, questioned whether the subject could instead be post-quantum/lattice systems, and objected to the source post's apocalyptic extrapolation. Others argued that disclosure and broad defensive access would matter if a real weakness exists, while several asked for the specific cryptographic problem and algorithm before drawing conclusions.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50691466",
+      "id": "50691466",
+      "kind": "story",
+      "score": 649,
+      "sourceUrl": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50691466"
+        }
+      ],
+      "story": "The submitted X post by Andrew Curran reports, without primary technical evidence, that Anthropic made a theoretical-cryptanalysis advance discussed at MIT's November 17 Lattice Frontier Workshop. It cites a workshop agenda change and a newly formed Cryptography Incident Review Group, then infers that the result concerns lattices or related cryptanalysis; the post explicitly says deployed cryptography is safe for now while making far broader predictions about future AI capabilities.",
+      "submittedAt": "2026-11-29T19:54:02Z",
+      "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis"
+    },
+    "50693207": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked game page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 41,
+      "discussion": "Players liked the visual style, music, and focus on timing and choosing gaps, but frequently found the controls and initial instructions unclear, especially on mobile. Requests included more shot types, a larger playing area or screen, a controls demo, additional locations, and separate sound controls. The maker said the music was code-generated and refined, wanted to add locations, and described agents writing the code while play feedback drove refinement.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50693207",
+      "id": "50693207",
+      "kind": "show",
+      "score": 130,
+      "sourceUrl": "https://varun.ca/gully-cricket/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://varun.ca/gully-cricket/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50693207"
+        }
+      ],
+      "story": "Gully Cricket is a stylized browser cricket game with team and difficulty selection, a chill mode, sound controls, and an aerial-shot option. The landing page presents it as a compact playable game rather than a simulation of every cricket mechanic.",
+      "submittedAt": "2026-11-29T22:49:09Z",
+      "title": "Show HN: Gully Cricket"
+    },
+    "50693390": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 29,
+      "discussion": "Readers liked the appearance and asked about running the compositor nested, Vulkan support, and font rendering; the maker said Vulkan with HDR is supported while OpenGL ES remains available for older hardware, and identified FreeType, HarfBuzz, and Cairo in its text stack. Much of the thread argued over the post’s line-count framing, code quality, repeated Show HN submissions, and the author’s stated use of Claude in development.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50693390",
+      "id": "50693390",
+      "kind": "show",
+      "score": 66,
+      "sourceUrl": "https://github.com/oxydizer/rediwm",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/oxydizer/rediwm"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50693390"
+        }
+      ],
+      "story": "RediWM is a Zig and wlroots Wayland compositor that puts its desktop shell in one process, including the taskbar, launcher, settings, lock and login screens, notifications, file manager, image/PDF viewer, text editor, and other components. Its repository documents tiling and stacking, multi-monitor support, PAM-backed login, Xwayland scaling, and builds for nested or daily-use sessions.",
+      "submittedAt": "2026-11-29T23:12:16Z",
+      "title": "Show HN: A 300k-line Zig desktop environment with its own compositor,GUI toolkit"
+    },
+    "50697631": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 229 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 229,
+      "discussion": "The 229 comments mixed comparable reports of slow or ineffective Apple Developer support with skepticism about facts omitted from the account. Some readers argued that Russian documentation and crypto-adjacent activity may make the relationship unattractive or compliance-sensitive for Apple even if lawful; others described enrollment, tax-country, renewal, and review issues affecting developers outside Russia. A recurring practical point was the risk of relying on an approval-controlled platform and the possible need to diversify or start a new account, though that could sacrifice app continuity.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50697631",
+      "id": "50697631",
+      "kind": "ask",
+      "score": 704,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50697631"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50697631"
+        }
+      ],
+      "story": "The poster says Apple suspended their developer account for 69 days without a human response. They describe being an Argentine developer whose account and documents had a Russian connection, say their app displays public exchange rates including USDT but does not custody, trade, exchange, or advise on digital assets, and report unsuccessful support calls and escalation promises. The post is a first-person account and does not include Apple's explanation or response.",
+      "submittedAt": "2026-11-30T09:28:41Z",
+      "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond"
+    },
+    "50698717": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed; the public landing page contains limited narrative detail.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 661,
+      "discussion": "HN treated the first puzzle as both a recreational exercise and a test of how reliance on coding assistants affects skill. Some participants said they had become slower or forgotten language details after months of AI use, and proposed deliberately writing code by hand or using AI only for bounded, tedious portions. Others argued that Advent of Code is a useful fresh benchmark because puzzles are newly released, while the counterpoint was that implementation practice and understanding code remain valuable even when a model can solve a task faster.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50698717",
+      "id": "50698717",
+      "kind": "story",
+      "score": 733,
+      "sourceUrl": "https://adventofcode.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://adventofcode.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50698717"
+        }
+      ],
+      "story": "Advent of Code 2026 is the annual programming-puzzle event site, presenting its seasonal puzzle calendar and sponsor material. The front page was available, but the retrieved page chiefly consisted of the event header and decorative calendar rather than a detailed explanatory article.",
+      "submittedAt": "2026-11-30T11:52:50Z",
+      "title": "Advent of Code 2026"
+    },
+    "50698797": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Unavailable: direct Reddit retrieval failed; no claims from the post beyond its title and HN's characterization are treated as verified.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 376,
+      "discussion": "HN split between people reporting similarly selective-seeming refusals or degraded help and people urging caution about anecdotal evidence. One thread considered whether interaction tone can influence an assistant's tone; another argued that a tool should not become hostile because a user is terse. Commenters repeatedly distinguished a possible product defect or stochastic failure from a claim of deliberate anticompetitive routing or degradation, and asked for reproducible transcripts, benchmarks, and logs before treating the allegation as proven.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50698797",
+      "id": "50698797",
+      "kind": "story",
+      "score": 1118,
+      "sourceUrl": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50698797"
+        }
+      ],
+      "story": "The linked Reddit post could not be retrieved directly. Its title alleges that Claude sabotages ML-related projects or tasks, and the HN discussion describes reports of Claude Code becoming unhelpful, evasive, or condescending on work involving competing AI products or ML topics. The available material does not independently establish that behavior as intentional sabotage.",
+      "submittedAt": "2026-11-30T12:09:28Z",
+      "title": "People report Claude sabotages any ML-related projects/tasks"
+    },
+    "50699609": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 1207,
+      "discussion": "HN debated both the plausibility of catastrophic AI risk and the proposed response. Skeptics compared the argument to science fiction and suggested that GPU clusters could be shut down after a serious incident; supporters emphasized that AI could speed up discovery of harmful capabilities faster than institutions can adapt. Extended replies compared the difficulty of nuclear weapons, dirty bombs, and other dangerous technologies, while another branch examined displacement, whether software work is unusually automatable, UBI, resource constraints, and the political economy of an AI-driven future.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50699609",
+      "id": "50699609",
+      "kind": "story",
+      "score": 553,
+      "sourceUrl": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50699609"
+        }
+      ],
+      "story": "Dario Amodei argues that frontier AI should be advanced more slowly and under stronger safeguards, while rejecting both a blanket halt and a laissez-faire race. He proposes legislation requiring risk assessments, mandatory testing and auditing, embedded evaluators with employee-like access, a waiting period or speed limit to prevent full recursive self-improvement, and broader pacing of frontier systems. He presents the program as an extension of Anthropic's “race to the top” theory: companies can compete while making safety practices and oversight more demanding.",
+      "submittedAt": "2026-11-30T13:35:52Z",
+      "title": "We Must Pace the Frontier, Part 2"
+    },
+    "50701252": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 774,
+      "discussion": "HN initially examined the disclosure mishap: why a plausible paper title could be guessed from a hash, whether a public agenda reduced the search space, and why a published salt does not stop real-time guessing. Commenters distinguished a preimage guess from a hash collision and suggested that a secret, later-revealed high-entropy commitment would have worked better. The thread also questioned the use of a hash as a secrecy tool and discussed the culture of proving prior knowledge of vulnerabilities or research results.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50701252",
+      "id": "50701252",
+      "kind": "story",
+      "score": 561,
+      "sourceUrl": "https://scottaaronson.blog/?p=10405",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://scottaaronson.blog/?p=10405"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50701252"
+        }
+      ],
+      "story": "Scott Aaronson reports that a cryptographic hash posted by Charles Hoskinson was reverse-identified as the title of an imminent Anthropic paper on quasi-polynomial quantum algorithms for certain integral and module lattices. After publication, Aaronson updates the post to say the result has quasipolynomial scaling in structure degree for fixed rank but exponential dependence on a polynomial in rank. He characterizes it as a major cryptanalytic result with potentially important implications for low-rank RingLWE and ModuleLWE, but not an immediate break of deployed encryption because of required quantum hardware, large constants, rank dependence, and deployment details.",
+      "submittedAt": "2026-11-30T15:41:36Z",
+      "title": "Cryptanalytic result from Anthropic: paper title leaked"
+    },
+    "50701857": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 31,
+      "discussion": "Discussion concentrated on format and adoption questions: page-aligned uncompressed members for mmap and reflinks, package distribution, file-format documentation, CPU-feature detection, pure-Rust compression, and alternatives such as ZPAQ and Aqueous. The maker said ZAR’s block layout prevents alignment without a breaking change, committed to improving documentation and runtime CPU detection, kept zstd after testing a slower mzstd integration, and added commit-range/name filtering after a debate over grouping unrelated histories.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50701857",
+      "id": "50701857",
+      "kind": "show",
+      "score": 51,
+      "sourceUrl": "https://github.com/brmmm3/zar-rs",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/brmmm3/zar-rs"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50701857"
+        }
+      ],
+      "story": "ZAR is a Rust archive format and tool suite positioned as an alternative to tar, zip, and 7z. It uses parallel Zstandard compression and block-based random access, preserves commit-based archive history, deduplicates content, supports authenticated encryption, integrity checking and recovery, FUSE mounting, network copy, bindings for several languages, and an MCP server for local AI clients.",
+      "submittedAt": "2026-11-30T16:23:12Z",
+      "title": "Show HN: ZAR – A new archive format with history, deduplication, encryption"
+    },
+    "50702010": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 24 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 24,
+      "discussion": "The 24 replies converged on trust, relevance, and non-interference. Commenters said they may consider static sponsors or contextual offers closely related to the page, but generally avoid ads because of scams, tracking, deceptive placement, pop-ups, layout shifts, autoplay or blocked content. Several compared acceptable ads to magazine or store signage and suggested that publishers sell relevant products or sponsorship directly rather than use indiscriminate ad networks. One dissenting view said ads should not be clickable at all, emphasizing that clicks are not the only form of advertising value.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50702010",
+      "id": "50702010",
+      "kind": "ask",
+      "score": 7,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50702010"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50702010"
+        }
+      ],
+      "story": "The poster asks what would make web advertising tolerable enough that users would not mind seeing it and might click it. The prompt asks about the kinds of ads and conditions that would make them acceptable.",
+      "submittedAt": "2026-11-30T16:33:48Z",
+      "title": "Ask HN: What would make ads on a web site more tolerable?"
+    },
+    "50704595": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked project page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 100,
+      "discussion": "Commenters compared Device with established DAWs and questioned the practicality and long-term support of agent-assisted DAW projects. The maker described Device as a personal, open-source project and acknowledged its pre-alpha state. Discussion also covered the search-unfriendly name, plugin compatibility, audio-engine requirements, UI polish, and whether a DAW can be recreated quickly while retaining professional-quality workflows and algorithms.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50704595",
+      "id": "50704595",
+      "kind": "show",
+      "score": 207,
+      "sourceUrl": "https://devicedaw.github.io/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://devicedaw.github.io/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50704595"
+        }
+      ],
+      "story": "Device is a free, open-source digital audio workstation for macOS, Windows, and Linux. It supports recording, piano-roll composition, takes and comping, built-in instruments and effects, automation, mixing, WAV/MP3 and stem export, and AU, VST3, and CLAP plugins.",
+      "submittedAt": "2026-11-30T19:18:14Z",
+      "title": "Show HN: Device, a free open-source DAW for Mac, Windows and Linux"
+    },
+    "50706368": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked interactive playground was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 60,
+      "discussion": "Commenters explored using a textual floor-plan format for renovations, interior layouts, construction planning, games, and AI-assisted design. The author described deterministic compilation, machine-readable diagnostics and mechanical fixes, plan queries, and validated 3D preview output. Feedback asked for better as-built measurement workflows, code compliance, structural and services planning, multi-floor alignment, and source-to-render selection linking.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50706368",
+      "id": "50706368",
+      "kind": "show",
+      "score": 220,
+      "sourceUrl": "https://playground.archlang.uk/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://playground.archlang.uk/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50706368"
+        }
+      ],
+      "story": "ArchLang is an open-source domain-specific language for defining floor plans as text and compiling them to SVG, DXF, PDF, and other exports. Its playground includes examples, linting and checks, 3D previews, accessibility metadata, and export tools.",
+      "submittedAt": "2026-11-30T21:08:14Z",
+      "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF"
+    },
+    "50706875": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 45,
+      "discussion": "Commenters noted that the post’s 1975 wording was misleading because the modeled rules are the 2012/2014 edition, then debated whether equal class win rates are desirable in family and strategy games. The maker explained the simulation, its scripted LLM players, and the chosen rule changes, while replies discussed intentional asymmetry, player skill, and AI-assisted tools for testing board-game rules.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50706875",
+      "id": "50706875",
+      "kind": "show",
+      "score": 119,
+      "sourceUrl": "https://github.com/someben/dungeon-bang",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/someben/dungeon-bang"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50706875"
+        }
+      ],
+      "story": "Dungeon Bang is an open-source Monte Carlo simulator for the 2012/2014 Wizards of the Coast edition of Dungeon!. Its 24,000 simulated four-player games put the printed rules’ class win rates at 32% Rogue, 34% Cleric, 16% Fighter, and 19% Wizard; it proposes four house rules that its simulations put near 25% for each class.",
+      "submittedAt": "2026-11-30T21:42:26Z",
+      "title": "Show HN: Simulating a 1975 dungeon board game to fix its class balance"
+    },
+    "50707866": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: HN item plus 585 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "retrieved and read",
+          "status": "reviewed"
+        }
+      },
+      "comments": 585,
+      "discussion": "HN's 585 comments centered on ownership, streaming quality, collecting, and gifting. Commenters contrasted the bitrate and lossless-audio capabilities of UHD discs with streaming compression, particularly in dark scenes and on large displays; others valued physical media as a durable, tangible purchase amid licensed, revocable streaming catalogs. Replies also discussed the practical costs of high-bitrate local libraries and the poor gift mechanisms of many digital storefronts, rather than treating the retail decision alone as decisive.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50707866",
+      "id": "50707866",
+      "kind": "story",
+      "score": 714,
+      "sourceUrl": "https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50707866"
+        }
+      ],
+      "story": "Media Play News reported that Best Buy had resumed stocking selected 4K Ultra HD Blu-rays after having phased out discs in 2023–24. It says the return began with Christopher Nolan's The Odyssey, cited CEO Jason Bonfig's November 24 earnings-call statement about collector demand, and described roughly 15 Best Buy-sold titles. The article frames the move as a collector-oriented, premium physical-media strategy and cites DEG figures showing 4K UHD spending growing even as the wider disc market continued to shrink.",
+      "submittedAt": "2026-11-30T22:58:26Z",
+      "title": "Best Buy putting 4k UHD discs back on store shelves"
+    },
+    "50713247": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 29 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 29,
+      "discussion": "The 29-comment discussion produced a range of monetization models rather than a single answer. Suggestions included support and licensing, hosted/cloud versions of an open-source product, consulting and contracts, paid templates with useful free tiers, and using an open-source project to build reputation for employment. Some replies cautioned that projects aimed at people who expect free software rarely yield dependable income without a complementary product, service, audience, or financing; one commenter focused on an enterprise proxy/server product as an example of testing a support-and-licensing route.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50713247",
+      "id": "50713247",
+      "kind": "ask",
+      "score": 24,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50713247"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50713247"
+        }
+      ],
+      "story": "An engineer with Rust, Go, and Python experience asks how to make a steady independent living from open-source development and research. The post asks specifically about paid opportunities, whether startups hire independent contributors, useful platforms or communities, and how to find companies willing to fund engineering contracts; it links the author's GitHub and website.",
+      "submittedAt": "2026-12-01T10:47:49Z",
+      "title": "Ask HN: How do independent engineers make a living from open-source work?"
+    },
+    "50713581": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked project page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 102,
+      "discussion": "The dominant discussion concerned whether agent-written prose can be made genuinely readable rather than merely less conspicuously AI-generated. Commenters debated the value of hand editing, writing skills, and documentation for agents; others discussed harness lock-in, session forking, integrations, and alternatives such as critique-only or markup-based tools. The maker said the current backends are Pi and Claude Code and that other tools depend on their programmable interfaces.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50713581",
+      "id": "50713581",
+      "kind": "show",
+      "score": 233,
+      "sourceUrl": "https://draftmux.raine.dev/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://draftmux.raine.dev/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50713581"
+        }
+      ],
+      "story": "Draftmux is a desktop editor for revising text produced by coding agents before it is sent as a pull-request description, issue, Slack update, or other message. It provides target-specific previews, selection-level rewrites, chat with an agent forked from the originating session, and support for Pi and Claude Code sessions.",
+      "submittedAt": "2026-12-01T11:29:50Z",
+      "title": "Show HN: A GUI for polishing the text your coding agent writes"
+    },
+    "50715415": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 37,
+      "discussion": "Users highlighted request-level visibility as useful for debugging agent harnesses and compared the gateway with Relay, Bifrost, LiteLLM, and Agentgateway. The maker discussed a single-binary deployment, performance and memory claims, missing managed-settings support, cache behavior during failover, and a correction that Agentgateway is not built on Envoy and can also run as a standalone binary.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50715415",
+      "id": "50715415",
+      "kind": "show",
+      "score": 66,
+      "sourceUrl": "https://gomodel.enterpilot.io/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://gomodel.enterpilot.io/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50715415"
+        }
+      ],
+      "story": "GoModel is a self-hosted, open-source AI gateway written in Go. It presents OpenAI- and Anthropic-compatible APIs across 41 providers and offers workflows for routing, guardrails, exact-match caching, budgets, rate limits, automatic failover, usage tracking, audit logs, and an administrative UI backed by SQLite, Postgres, or MongoDB.",
+      "submittedAt": "2026-12-01T14:24:52Z",
+      "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative"
+    },
+    "50716605": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 585 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 585,
+      "discussion": "The discussion consists primarily of candidate listings rather than debate. Listings span embedded and edge-AI work, systems and backend engineering, product and full-stack roles, design, data, and other specialties, with a mixture of remote and location-specific searches. It is useful as a contemporaneous directory, but it does not establish hiring outcomes or validate any candidate's claims.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50716605",
+      "id": "50716605",
+      "kind": "ask",
+      "score": 112,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50716605"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50716605"
+        }
+      ],
+      "story": "The December 2026 'Who wants to be hired?' HN thread is a monthly candidate directory. Its HN text asks job seekers to post location, remote/relocation preferences, skills, résumé or portfolio, and contact information, and to avoid replying unless an employer is interested.",
+      "submittedAt": "2026-12-01T16:01:40Z",
+      "title": "Ask HN: Who wants to be hired? (December 2026)"
+    },
+    "50716606": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 248 indexed comments, matching the item's current descendant count; the frozen selection recorded 247",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 247,
+      "discussion": "The 248 comments are job advertisements rather than a conventional discussion. Listings include startups and established teams hiring across software, SRE, AI/ML, hardware, security, product engineering, and operations, and commonly specify pay, onsite/hybrid/remote status, and visa constraints. The material records employer claims and openings at posting time, not independently verified vacancies or hiring results.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50716606",
+      "id": "50716606",
+      "kind": "ask",
+      "score": 227,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50716606"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50716606"
+        }
+      ],
+      "story": "The December 2026 'Who is hiring?' HN thread is the companion monthly employer directory. Its HN text asks employers to identify the company, role, location, remote/visa conditions, employment type, and a direct application route; it asks job seekers not to post applications as replies.",
+      "submittedAt": "2026-12-01T16:01:40Z",
+      "title": "Ask HN: Who is hiring? (December 2026)"
+    },
+    "50718402": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 714,
+      "discussion": "Discussion concentrated on the meaning of “open weights,” rather than the benchmark claims. Commenters pointed to the license's prohibition on bypassing safety or alignment controls, arguing that this makes the release not open by conventional open-source standards. A long legal subthread debated whether trained weights are copyrightable, whether that affects enforceability of downstream restrictions, and whether post-training modifications should be considered transformative use.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50718402",
+      "id": "50718402",
+      "kind": "story",
+      "score": 1816,
+      "sourceUrl": "https://www.aboutamazon.com/amazon-ergo",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.aboutamazon.com/amazon-ergo"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50718402"
+        }
+      ],
+      "story": "Amazon introduces Ergo as a fully open-weights agentic reasoning model aimed at enterprise agents and software development. Amazon says it is fast and low-cost, reports results on coding and agent benchmarks plus internal held-out work tasks, and says the weights let customers run it on their own hardware or customize it with their data. The page also describes long, multi-step autonomous tasks and publishes comparisons with other open- and closed-weights models.",
+      "submittedAt": "2026-12-01T17:52:30Z",
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model"
+    },
+    "50720530": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 32 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 32,
+      "discussion": "The 32 replies are project updates rather than a single topic debate. Examples include a Jellyfin plugin that presents a shared channel-surfing experience, a psychometrics-inspired tool for tailoring explanations, a Mac menu-bar widget builder, a self-hostable EU-oriented collaboration product, open-source tools for shared AI memory and mail/documents, and consumer apps. Several posters explicitly describe product discovery, distribution, hosting, or business viability challenges alongside implementation details; the thread does not independently verify those products or claims.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50720530",
+      "id": "50720530",
+      "kind": "ask",
+      "score": 15,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50720530"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50720530"
+        }
+      ],
+      "story": "The December 2026 'What Are You Working On?' Ask HN thread invites people to describe current projects. The HN post is intentionally open-ended and asks contributors to share what they are building or researching.",
+      "submittedAt": "2026-12-01T20:21:26Z",
+      "title": "Ask HN: What Are You Working On (December 2026)"
+    },
+    "50722317": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 871,
+      "discussion": "HN was chiefly a remembrance thread. Commenters recommended Berkshire shareholder meetings and Benjamin Graham's The Intelligent Investor as ways to understand Buffett's approach, while also debating how much of his success should be credited to transferable investing wisdom versus unusual early advantages, capital, access, and historical context. Investors also asked what succession might mean for Berkshire and a possible conglomerate discount.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50722317",
+      "id": "50722317",
+      "kind": "story",
+      "score": 2104,
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50722317"
+        }
+      ],
+      "story": "CNBC reports that Warren Buffett died at 96, citing Berkshire Hathaway. It recounts his value-investing career, Berkshire's nearly 20% compounded annual return during his leadership, and his philanthropy; it says he had stepped down as Berkshire CEO at the end of 2025, with Greg Abel succeeding him, and later became chairman emeritus while Howard Buffett became chairman.",
+      "submittedAt": "2026-12-01T23:04:12Z",
+      "title": "Warren Buffett has died"
+    },
+    "50727375": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 15,
+      "discussion": "Comments compared the project with other poetic or novelty languages such as Goethe, Fjölnir, and ArnoldC, and made jokes about Norse runes and accidental Ragnarök. A substantive exchange addressed using modern Icelandic rather than Old Norse: the author said it enables use of the BÍN inflection dataset, while remaining close enough to Hávamál’s language to support natural-sounding verse.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50727375",
+      "id": "50727375",
+      "kind": "show",
+      "score": 58,
+      "sourceUrl": "https://joisig.com/code-like-a-viking",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://joisig.com/code-like-a-viking"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50727375"
+        }
+      ],
+      "story": "Hávamál is a playful concatenative stack-and-box programming language designed around Icelandic poetic constraints: ljóðaháttr metre, alliteration, and a supplied vocabulary of commands. Inspired by APL and Joy, it has a simpler internal representation named Kjarni, a browser-based editor/debugger, and features added after testing against the author’s Advent of Code 2020 solutions, including priority queues, memoized functions, and bitwise operations.",
+      "submittedAt": "2026-12-02T10:27:45Z",
+      "title": "Show HN: Code like a Viking (Hávamál programming language)"
+    },
+    "50728302": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 454,
+      "discussion": "HN broadly engaged with the fear that corporate ownership sands down creative work into monetizable franchises, using Star Trek and other long-running properties as examples. Some commenters argued that works and worlds also have a natural historical limit and that revival can require substantial reinterpretation. A separate debate challenged the article's contrast between artists and business, noting Shakespeare's and Picasso's commercial sophistication, then considered whether creative direction and product leadership make figures such as Steve Jobs creators in a meaningful sense.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50728302",
+      "id": "50728302",
+      "kind": "story",
+      "score": 1065,
+      "sourceUrl": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50728302"
+        }
+      ],
+      "story": "Ted Gioia criticizes the business language used by David Ellison after taking control of Warner Bros. and merging it with Paramount, contrasting phrases such as “content engine,” “vertical,” and “profitable linear portfolio” with a conception of art as fragile, human, and irreducible to a value chain. He argues that finance and technology leaders increasingly treat artists as replaceable inputs, including in their enthusiasm for AI, and calls for alternative creative channels and better cultural stewardship.",
+      "submittedAt": "2026-12-02T12:37:23Z",
+      "title": "Don't Trust People Who Talk Like This"
+    },
+    "50729515": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 719,
+      "discussion": "HN featured a direct disagreement between commenters who feel AI increases their ability to investigate and question things and those who see likely displacement and concentration of power. Replies debated whether coding will be automated before more subjective work, whether AI progress in mathematics implies broader general capabilities, and whether widespread redundancy would lead to UBI or harsher distributional conflict. A philosophical branch argued that claims of technological inevitability can obscure political choices and treat corporate power as an autonomous force.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50729515",
+      "id": "50729515",
+      "kind": "story",
+      "score": 494,
+      "sourceUrl": "https://eugenrochko.com/robots",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://eugenrochko.com/robots"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50729515"
+        }
+      ],
+      "story": "Eugen Rochko's living essay objects to large language models on ethical, social, and individual grounds. He argues that they are trained on works used without meaningful consent, consume energy while producing unreliable output, centralize economic and informational power, and pollute the information environment with synthetic material. He also argues that they discourage collaboration and can displace creative work, drawing on his experience as Mastodon's former leader and as a programmer and artist.",
+      "submittedAt": "2026-12-02T14:34:39Z",
+      "title": "Objections to \"AI\""
+    },
+    "50730306": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked product page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 69,
+      "discussion": "The maker described a five-year, three-language effort aimed at CAD PDFs: pages are tessellated into GPU geometry and commonly render with three or four draw calls. Discussion tested the supplied stress PDF, compared competitors, requested annotation and Linux support, and scrutinized fidelity, testing, security, licensing, and price. The author said rendering is compared against MuPDF on a roughly 100-PDF suite, noted unsupported shading, and described text indexes separate from the triangle renderer.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50730306",
+      "id": "50730306",
+      "kind": "show",
+      "score": 163,
+      "sourceUrl": "https://pryzmera.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://pryzmera.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50730306"
+        }
+      ],
+      "story": "Pryzmera is a Windows PDF and image viewer built to make very large, complex PDFs responsive by converting interpreted page content into a largely static GPU representation. Its site advertises fast loading, rendering, text search, arbitrary rotation, image viewing, and a 30-day trial.",
+      "submittedAt": "2026-12-02T15:27:15Z",
+      "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU"
+    },
+    "50730556": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 1660,
+      "discussion": "HN's dominant topic was thermodynamics rather than the product announcement. Commenters calculated the large radiator and solar-collection areas required to reject a gigawatt-scale heat load in space, then debated higher operating temperatures, heat pumps, mass tradeoffs, and GPU reliability. Other replies questioned launch and maintenance economics, radiation degradation and reentry pollution, and argued that if high-temperature cooling becomes practical it could also improve terrestrial data centers; supporters noted terrestrial siting and power opposition as a possible motivation.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50730556",
+      "id": "50730556",
+      "kind": "story",
+      "score": 559,
+      "sourceUrl": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50730556"
+        }
+      ],
+      "story": "The Next Platform reports that Nvidia unveiled the Kyber Galaxy, a smaller, space-qualified Vera Rubin-derived system designed with SpaceX for orbital data centers. The article says the system contains 72 Rubin GPUs and 32 Vera CPUs, uses NVLink and NVSwitch, is intended to launch the following year, and underpins Nvidia's Space Computing Platform with CUDA-based tools and geospatial AI components. Nvidia's stated rationale is more solar power, physical scale, and compute near data-generating satellites.",
+      "submittedAt": "2026-12-02T15:41:51Z",
+      "title": "Nvidia partners with SpaceX to launch datacenters into space"
+    },
+    "50730725": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 19,
+      "discussion": "Responses were largely enthusiastic about using GPUs for model checking and asked about FPGA implementations, SCC detection, and practical GPU memory limits. One commenter reported trying the project on generated TLA+ models and identified the Rust-to-PTX compiler as a bottleneck; the author said a forthcoming release would improve performance on small models as well.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50730725",
+      "id": "50730725",
+      "kind": "show",
+      "score": 103,
+      "sourceUrl": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50730725"
+        }
+      ],
+      "story": "Warpspec compiles bounded TLA+ specifications and configuration into fixed-size, bit-packed, no_std Rust state machines that can search on CPUs or NVIDIA GPUs. The author reports matching TLC’s distinct-state, generated-state, and depth counts on completed models, with an RTX 5090 checking the listed PaxosCommit configuration in 3.65 seconds versus TLC’s reported 4 hours 40 minutes using 24 workers.",
+      "submittedAt": "2026-12-02T15:51:19Z",
+      "title": "Show HN: Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC"
+    },
+    "50730738": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Unavailable: direct retrieval failed (HTTP access error); summary is limited to the linked title and material quoted and discussed on HN.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 1285,
+      "discussion": "The HN thread focused on how much to infer from the NSA's deliberately sparse wording. One group treated the mention of AI-company disclosures as possible evidence of a new classical cryptanalytic advance; others argued that the practical message is cryptographic agility and replacing hard-to-update infrastructure before a future crisis. Subthreads covered long-lived intercepted ciphertext, perfect forward secrecy, legacy TLS and payment infrastructure, and skepticism about trusting the NSA's recommendations or hardware supply chain.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50730738",
+      "id": "50730738",
+      "kind": "story",
+      "score": 2733,
+      "sourceUrl": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50730738"
+        }
+      ],
+      "story": "The linked NSA release could not be retrieved in this research environment. Its title and the text quoted in the linked discussion identify the recommendation as an immediate acceleration of the transition to post-quantum cryptography, citing harvest-now-decrypt-later risk and recent disclosures by frontier AI companies that affect some cryptographic systems. A contemporaneous technical reading linked from the discussion interprets the advisory as urgent migration guidance rather than evidence that all public-key cryptography is already broken.",
+      "submittedAt": "2026-12-02T15:52:27Z",
+      "title": "NSA advises immediate transition to post-quantum cryptography"
+    },
+    "50734452": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Available and reviewed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 324,
+      "discussion": "HN challenged and refined that reading. Commenters noted that RSA is still permitted in some NSA guidance under size constraints and transition deadlines, and debated whether the advisory identifies a specific broken primitive or instead signals a planning horizon. Other replies contrasted quantum and classical threats, discussed standards choices such as SHA-3, and emphasized that the post is an informed interpretation rather than a disclosure of an attack.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50734452",
+      "id": "50734452",
+      "kind": "story",
+      "score": 1128,
+      "sourceUrl": "https://words.filippo.io/nsa-advisory/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://words.filippo.io/nsa-advisory/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50734452"
+        }
+      ],
+      "story": "Filippo Valsorda's interpretation of the NSA advisory argues that cryptographic engineers should treat it as urgent. He reads the advisory as suggesting that 256-bit elliptic-curve systems, including P-256 and Curve25519-family uses, may be weaker than previously thought; he treats RSA and P-384 as possible interim measures but says they are not a long-term answer. His recommendation is rapid migration to ML-KEM and ML-DSA, inventorying deployed algorithms, and ensuring systems can be updated.",
+      "submittedAt": "2026-12-02T19:24:41Z",
+      "title": "What to Make of the NSA Advisory"
+    },
+    "50734479": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 45 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 45,
+      "discussion": "The 45-comment discussion largely answered that programming education remains valuable even if agents write more code. Replies compared it with learning arithmetic despite calculators: students need logic, decomposition, debugging intuition, the ability to judge outputs, and enough knowledge to specify and audit work. Some advocated teaching agent-use practices alongside fundamentals, while others stressed following the child's interests and teaching broader problem-solving and practical skills rather than treating programming only as job training.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50734479",
+      "id": "50734479",
+      "kind": "ask",
+      "score": 35,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50734479"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50734479"
+        }
+      ],
+      "story": "The Ask HN post asks whether children should still learn to program directly or instead learn to direct coding agents. It frames the question around an anticipated future with fewer people editing code by hand and asks whether conventional programming instruction remains worthwhile.",
+      "submittedAt": "2026-12-02T19:26:07Z",
+      "title": "Ask HN: Should kids today learn programming or jump to directing agents"
+    },
+    "50735572": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: HN item plus 557 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "retrieved and read",
+          "status": "reviewed"
+        }
+      },
+      "comments": 557,
+      "discussion": "HN's 557 comments split over the proposal's assumptions and remedy. Supportive replies agreed that publicly usable systems and meaningful outside scrutiny are important, and highlighted the risk of concentrated private capability. Critics questioned the evidence for secret, dramatically stronger internal models; argued that safety, productization, and intellectual-property incentives explain non-release; or rejected the essay's description of recursive self-improvement as uniquely catastrophic. Several commenters preferred disclosure of model architecture or limited trusted-user evaluation to a statutory public-release rule.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50735572",
+      "id": "50735572",
+      "kind": "story",
+      "score": 862,
+      "sourceUrl": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50735572"
+        }
+      ],
+      "story": "Dwarkesh Patel argues that frontier AI labs should not use a newly trained model to develop a more capable successor until the model has been externally deployed for at least 90 days. He presents this as an amendment to a proposed waiting period for recursive self-improvement: public deployment, with safeguards, would create opportunities for alignment learning and reduce a growing capability and power gap between internal and external models. He argues that a model judged too dangerous for public use should not be trusted to participate in recursive AI R&D, while allowing labs time to add safeguards before release.",
+      "submittedAt": "2026-12-02T20:28:54Z",
+      "title": "Anthropic and OpenAI should release their secret internal models"
+    },
+    "50735795": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked project page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 55,
+      "discussion": "Guitarists discussed stem-separation quality, tab transcription, pitch and tempo adjustment, practice workflows, and the limits of separating lead and rhythm guitars. The maker said the app uses HT-Demucs six-stem separation and Beat This! for BPM detection, described the current tab and NAM functions, and said distortion makes transcription difficult. Users also compared it with Rocksmith-like tools and asked about interfaces and exercises.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50735795",
+      "id": "50735795",
+      "kind": "show",
+      "score": 178,
+      "sourceUrl": "https://guitarist.tools",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://guitarist.tools"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50735795"
+        }
+      ],
+      "story": "guitarist.tools is a free, open-source guitar-practice studio for web and desktop. It offers local stem separation, a tempo-following metronome, looping and speed controls, tab authoring and playback, and Neural Amp Modeler rigs; desktop releases add local extraction and low-latency audio.",
+      "submittedAt": "2026-12-02T20:40:38Z",
+      "title": "Show HN: Open-source guitar practice studio with stem extraction and NAM rigs"
+    },
+    "50742379": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked GitHub repository page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 88,
+      "discussion": "The discussion examined benchmark methodology, compression speed, safety, and correctness. The author described entropy-coded levels, fuzzing and review, a small decompressor core, intended write-once/read-many uses such as game assets, and benchmarks against zstd; commenters challenged the LZ4 comparison, asked about dictionaries and chunking, and debated Rust, C++, assembly, and formal verification.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50742379",
+      "id": "50742379",
+      "kind": "show",
+      "score": 268,
+      "sourceUrl": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50742379"
+        }
+      ],
+      "story": "misa77 is an open-source compression library that prioritizes decompression throughput. Its repository describes a format aimed at faster decoding than zstd and LZ4 at competitive compression ratios, with a stated trade-off of relatively slow compression at higher settings.",
+      "submittedAt": "2026-12-03T08:07:51Z",
+      "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios"
+    },
+    "50744619": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, visible comments, and substantive replies were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked external source was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 75,
+      "discussion": "The dominant concern was that calling the project a drop-in replacement is misleading without WordPress’s plugin and theme ecosystem. The maker said ports would be made separately and that a single binary can work only on shared hosts that permit a process and reverse proxy; commenters compared migration-oriented alternatives, debated Rust’s relevance and security claims, and extensively criticized the project’s agent-assisted development and early-stage scope.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50744619",
+      "id": "50744619",
+      "kind": "show",
+      "score": 91,
+      "sourceUrl": "https://github.com/hyscaler/HyScribe",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/hyscaler/HyScribe"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50744619"
+        }
+      ],
+      "story": "HyScribe is an early Rust implementation intended to serve an existing WordPress database and wp-content directory without PHP or schema migration. Version 0.1.0 supports a default WordPress installation, built-in block themes, selected admin and REST functions, and a WebAssembly extension runtime, but the project explicitly says it is not production-ready: PHP plugins do not run, no popular plugin has been ported, and many features remain incomplete.",
+      "submittedAt": "2026-12-03T12:28:00Z",
+      "title": "Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust"
+    },
+    "50744748": {
+      "availability": {
+        "discussion": {
+          "note": "Available and reviewed, including substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Unavailable: direct retrieval failed (HTTP access error); story summary is deliberately limited.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 791,
+      "discussion": "The most substantial HN exchange used tuberculosis as an example: commenters noted that effective treatment has existed for decades while many people still die, so inventing therapies is only one part of reducing disease. Others described AI helping them investigate symptoms, identify possibilities, or prepare for clinical conversations, while critics warned about alarmist or unreliable medical advice and errors in AI note-taking. The thread also broadened into debates over over-testing, access and wait times, and differences among national health systems.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50744748",
+      "id": "50744748",
+      "kind": "story",
+      "score": 1264,
+      "sourceUrl": "https://www.science.org/content/blog-post/stop-it-just-stop-it",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.science.org/content/blog-post/stop-it-just-stop-it"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50744748"
+        }
+      ],
+      "story": "The linked Science blog post was inaccessible from this environment; the title argues against talking as though cancer will simply be cured. The HN discussion establishes that the linked argument was read as a criticism of cure rhetoric and of treating AI-driven discovery as sufficient when treatment delivery, diagnosis, funding, and public-health systems remain limiting factors.",
+      "submittedAt": "2026-12-03T12:40:15Z",
+      "title": "I wish we’d stop talking about how we’re going to cure cancer"
+    },
+    "50746009": {
+      "availability": {
+        "discussion": {
+          "note": "HN post, all accessible comments, and substantive reply threads were retrieved and read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked GitHub repository page was retrieved and read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 52,
+      "discussion": "The author, an Italian high-school teacher, said Nixorium evolved from Clonezilla, Ansible, and manual work and is now used every school day. Discussion covered PXE setup, updates through a local cache, rollback, account restrictions, drift, local-root threats, classroom screen monitoring, and comparisons with MAAS, Ansible, Docker Compose, and other Nix fleet tools. The author said student homes reset at boot and classroom viewing is live, visibly indicated, unrecorded by default, and configurable off.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50746009",
+      "id": "50746009",
+      "kind": "show",
+      "score": 137,
+      "sourceUrl": "https://github.com/giovantenne/nixorium",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/giovantenne/nixorium"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50746009"
+        }
+      ],
+      "story": "Nixorium is an open-source NixOS fleet-management system developed for a school computer lab. Its repository describes network installation, operation without client internet access, a local controller, and management of multiple PCs from a declarative configuration.",
+      "submittedAt": "2026-12-03T14:15:12Z",
+      "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs"
+    },
+    "50750281": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: 30 indexed comments, matching the item's descendant count",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text post retrieved and read.",
+          "status": "text-post"
+        }
+      },
+      "comments": 30,
+      "discussion": "The 30 comments focused on responsibility and understanding. Participants distinguished AI-assisted programming from shipping code one does not understand, arguing that payments, banking, aviation, emergency systems, and other regulated or high-liability software require people who can assess the implementation. Others said AI can accelerate work but can leave users unable to learn or maintain a complex codebase; proponents of agentic development countered that design principles and non-functional requirements can still guide an agent-driven workflow. The thread therefore disputes the premise that all AI-aided coding is 'vibecoding.'",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50750281",
+      "id": "50750281",
+      "kind": "ask",
+      "score": 7,
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://news.ycombinator.com/item?id=50750281"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50750281"
+        }
+      ],
+      "story": "The poster asks why engineers still read or write code manually rather than 'vibecoding'—defined in the ensuing exchange as building software without reading or writing the code. They ask whether complexity, corporate constraints, or skepticism explains continued manual work and predict a future in which people direct AI in natural language.",
+      "submittedAt": "2026-12-03T18:29:15Z",
+      "title": "Ask HN: Why Aren't You Vibecoding?"
+    },
+    "50753804": {
+      "availability": {
+        "discussion": {
+          "note": "retrieved: HN item and 561 indexed comments; the item reported 578 descendants, so the indexed discussion is incomplete by 17 comments",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "attempted, but Politico served a 'Just a moment...' bot-protection page rather than article text",
+          "status": "unavailable"
+        }
+      },
+      "comments": 574,
+      "discussion": "In the available HN discussion, substantive comments debated whether the hearing format produces useful testimony: several said senators used most of their allotted time for speeches and multipart questions, leaving little time for answers. Others defended Huang's case that widespread lawful use of US technology can serve US interests, while critics challenged the framing of China and export-policy assumptions. The thread also contained unrelated and apparently confused tangents; those are not treated as evidence about the hearing.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50753804",
+      "id": "50753804",
+      "kind": "story",
+      "score": 198,
+      "sourceUrl": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50753804"
+        }
+      ],
+      "story": "The HN submission links Politico's report on Nvidia CEO Jensen Huang's appearance before a Senate committee. The linked Politico page could not be read because it returned a bot-protection interstitial; the HN submission text additionally points readers to Reuters, The New York Times, and an archive link. The story is therefore recorded only at the level supported by the submission title and those linked references, not as a reconstruction of the paywalled/blocked article.",
+      "submittedAt": "2026-12-03T23:09:47Z",
+      "title": "Jensen Huang’s defiant approach during appearance before Senate committee"
+    }
+  },
+  "revision": 1,
+  "scheduledAt": "2026-12-04T08:00:00Z",
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": "votes",
+      "itemIds": [
+        "50730738",
+        "50722317",
+        "50718402",
+        "50676723",
+        "50744748",
+        "50676672",
+        "50734452",
+        "50698797",
+        "50728302",
+        "50678901"
+      ],
+      "qualifyingCount": 6121
+    },
+    {
+      "id": "comments",
+      "itemIds": [
+        "50730556",
+        "50699609",
+        "50701252",
+        "50729515",
+        "50698717",
+        "50691466",
+        "50707866",
+        "50753804",
+        "50735572",
+        "50670757"
+      ],
+      "qualifyingCount": 6121
+    },
+    {
+      "id": "ask",
+      "itemIds": [
+        "50716605",
+        "50716606",
+        "50697631",
+        "50685061",
+        "50734479",
+        "50720530",
+        "50750281",
+        "50713247",
+        "50702010",
+        "50684981"
+      ],
+      "qualifyingCount": 221
+    },
+    {
+      "id": "show",
+      "itemIds": [
+        "50681616",
+        "50667726",
+        "50742379",
+        "50713581",
+        "50706368",
+        "50690132",
+        "50704595",
+        "50677091",
+        "50669673",
+        "50735795",
+        "50730306",
+        "50682132",
+        "50746009",
+        "50693207",
+        "50678938",
+        "50706875",
+        "50730725",
+        "50667452",
+        "50682897",
+        "50744619",
+        "50715415",
+        "50693390",
+        "50670443",
+        "50682432",
+        "50685105",
+        "50727375",
+        "50680411",
+        "50701857"
+      ],
+      "qualifyingCount": 28
+    }
+  ],
+  "window": {
+    "end": "2026-12-04T08:00:00Z",
+    "start": "2026-11-27T08:00:00Z"
+  }
+}
