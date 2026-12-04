@@ -2,8 +2,20 @@
   "schemaVersion": 1,
   "tags": [
     {
+      "label": "Advertising",
+      "slug": "advertising"
+    },
+    {
       "label": "AI",
       "slug": "ai"
+    },
+    {
+      "label": "AI Safety",
+      "slug": "ai-safety"
+    },
+    {
+      "label": "Audio Software",
+      "slug": "audio-software"
     },
     {
       "label": "Aviation",
@@ -18,8 +30,20 @@
       "slug": "community"
     },
     {
+      "label": "Competition",
+      "slug": "competition"
+    },
+    {
+      "label": "Compression",
+      "slug": "compression"
+    },
+    {
       "label": "Copyright",
       "slug": "copyright"
+    },
+    {
+      "label": "Cryptography",
+      "slug": "cryptography"
     },
     {
       "label": "Data Visualization",
@@ -32,6 +56,10 @@
     {
       "label": "Design",
       "slug": "design"
+    },
+    {
+      "label": "Digital Ownership",
+      "slug": "digital-ownership"
     },
     {
       "label": "DIY",
@@ -54,20 +82,48 @@
       "slug": "email"
     },
     {
+      "label": "Ethics",
+      "slug": "ethics"
+    },
+    {
+      "label": "Filesystems",
+      "slug": "filesystems"
+    },
+    {
       "label": "Finance",
       "slug": "finance"
+    },
+    {
+      "label": "Formal Methods",
+      "slug": "formal-methods"
     },
     {
       "label": "Games",
       "slug": "games"
     },
     {
+      "label": "Government Policy",
+      "slug": "government-policy"
+    },
+    {
+      "label": "Graphics",
+      "slug": "graphics"
+    },
+    {
       "label": "Hardware",
       "slug": "hardware"
     },
     {
+      "label": "Healthcare",
+      "slug": "healthcare"
+    },
+    {
       "label": "Immigration",
       "slug": "immigration"
+    },
+    {
+      "label": "Language Learning",
+      "slug": "language-learning"
     },
     {
       "label": "Literature",
@@ -82,6 +138,18 @@
       "slug": "mathematics"
     },
     {
+      "label": "Media",
+      "slug": "media"
+    },
+    {
+      "label": "Monte Carlo Simulation",
+      "slug": "monte-carlo-simulation"
+    },
+    {
+      "label": "Music Technology",
+      "slug": "music-technology"
+    },
+    {
       "label": "News",
       "slug": "news"
     },
@@ -94,12 +162,28 @@
       "slug": "operating-systems"
     },
     {
+      "label": "Platform Governance",
+      "slug": "platform-governance"
+    },
+    {
+      "label": "Prediction Markets",
+      "slug": "prediction-markets"
+    },
+    {
       "label": "Privacy",
       "slug": "privacy"
     },
     {
+      "label": "Programming Languages",
+      "slug": "programming-languages"
+    },
+    {
       "label": "Python",
       "slug": "python"
+    },
+    {
+      "label": "Quantum Computing",
+      "slug": "quantum-computing"
     },
     {
       "label": "Search Engines",
@@ -136,6 +220,10 @@
     {
       "label": "Web Browsers",
       "slug": "web-browsers"
+    },
+    {
+      "label": "Web History",
+      "slug": "web-history"
     }
   ]
 }
