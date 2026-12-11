@@ -82,7 +82,7 @@ class SiteReadbackTests(unittest.TestCase):
         self.assertEqual(result['tagging']['boundaries'],self.tagging['boundaries'])
         self.assertFalse(result['tagging']['allHistoricalPagesFetched'])
         # One scoped token POST, one archive, setup/poll/pass GETs and all paths.
-        overhead=12 if self.settings.get('deployment_evidence')=='cloudflare-check-run' else 10
+        overhead=15 if self.settings.get('deployment_evidence')=='cloudflare-check-run' else 12
         self.assertEqual(result['requestBudgetUsed'],len(self.tracked)+overhead)
         self.assertEqual(result['pollRequestsUsed'],4 if self.settings.get('deployment_evidence')=='cloudflare-check-run' else 3)
         self.assertEqual(result['artifactAttempts'],1)
@@ -115,7 +115,7 @@ class SiteReadbackTests(unittest.TestCase):
             site.verify(self.settings,self.context)
 
     def test_global_request_cap_includes_retries_and_does_not_reset_per_poll(self):
-        self.settings.update(verify_max_requests=256,verify_timeout=100,poll_interval=1)
+        self.settings.update(verify_max_requests=256,verify_max_poll_requests=8,verify_timeout=100,poll_interval=1)
         clock=[0.0];requests=[];live_reads=[]
         # One cached token is charged once; each GET and live path is charged.
         def api(settings,path):requests.append(path);return self.api(settings,path)
@@ -127,12 +127,12 @@ class SiteReadbackTests(unittest.TestCase):
         self.assertLess(clock[0],100)
 
     def test_invalid_request_budgets_fail_before_any_remote_read(self):
-        for value in (0,-1,True,1.5,513):
+        for value in (0,-1,True,1.5,site.MAX_REQUESTS+1):
             with self.subTest(value=value),patch.dict(self.settings,verify_max_requests=value),patch.object(site,'api',side_effect=AssertionError('no remote read')),self.assertRaisesRegex(RuntimeError,'request budget'):
                 site.verify(self.settings,self.context)
 
     def test_invalid_poll_and_artifact_caps_fail_before_remote_reads(self):
-        for key,values in (('verify_max_poll_requests',(0,-1,True,1.5,129)),
+        for key,values in (('verify_max_poll_requests',(0,-1,True,1.5,site.MAX_POLL_REQUESTS+1)),
                            ('verify_artifact_attempts',(0,-1,True,1.5,4))):
             for value in values:
                 with self.subTest(key=key,value=value),patch.dict(self.settings,{key:value}),\
@@ -261,6 +261,20 @@ class CloudflareReadbackTests(SiteReadbackTests):
         with patch.object(site,'api',api),patch.object(site,'live',self.live),self.assertRaises(RuntimeError):
             site.verify(self.settings,self.context)
 
+    def test_newer_failed_check_during_live_readback_cannot_verify(self):
+        advanced=[False]
+        def live(settings,path):
+            raw=self.live(settings,path)
+            if not advanced[0]:
+                advanced[0]=True
+                failed=dict(self.check,id=124,status='completed',conclusion='failure')
+                self.check=failed;self.records=[failed]
+            return raw
+        with patch.object(site,'api',self.api),patch.object(site,'live',live),\
+             self.assertRaisesRegex(RuntimeError,'check|deployment'):
+            site.verify(self.settings,self.context)
+        self.assertTrue(advanced[0])
+
     def test_production_branch_move_during_live_readback_is_rejected(self):
         moved=False
         def live(settings,path):
@@ -288,12 +302,12 @@ class CloudflareReadbackTests(SiteReadbackTests):
                 if attempts[0]==1:return dict(total_count=0,check_runs=[])
             return self.api(settings,path)
         def live(settings,path):
-            if attempts[0]==2:return b'stale',dict(url=path)
+            if attempts[0]==3:return b'stale',dict(url=path)
             return self.live(settings,path)
         with patch.object(site,'api',api),patch.object(site,'live',live),\
              patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),patch.object(site.time,'sleep',sleep):
             self.assertTrue(site.verify(self.settings,self.context)['verified'])
-        self.assertEqual(attempts[0],3);self.assertEqual(clock[0],2)
+        self.assertEqual(attempts[0],6);self.assertEqual(clock[0],4)
 
     def test_production_sized_pending_check_and_stale_live_bytes_complete_all_tag_boundaries(self):
         base_tracked=dict(self.tracked);base_tagging=json.loads(json.dumps(self.tagging))
@@ -354,9 +368,9 @@ class CloudflareReadbackTests(SiteReadbackTests):
                 self.assertLessEqual(result['requestBudgetUsed'],result['requestBudget'])
 
     def test_sustained_pending_cloudflare_with_large_inventory_can_still_verify(self):
-        # A production deployment has taken about a minute; 20 pending
-        # 3-second polls with an existing check spend three GitHub reads each.
-        # Preserve two complete passes for a stale CDN byte afterwards.
+        # A deployment can remain pending until nearly the 180-second stage
+        # deadline. Fifty-five 3-second polls with an existing check spend
+        # three GitHub reads each; retain two complete CDN passes afterwards.
         for index in range(1000,1100):
             path=f'tags/ai/{index}/index.html';self.tracked[path]=path.encode()
         self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(raw) for p,raw in self.tracked.items() if p!='build-manifest.json'})).encode()
@@ -365,7 +379,7 @@ class CloudflareReadbackTests(SiteReadbackTests):
         def api(settings,path):
             if '/check-runs?' in path:
                 polls[0]+=1
-                if polls[0]<=20:
+                if polls[0]<=55:
                     pending=dict(self.check,status='in_progress',conclusion=None)
                     return dict(total_count=1,check_runs=[pending])
             return self.api(settings,path)
@@ -382,8 +396,8 @@ class CloudflareReadbackTests(SiteReadbackTests):
         checked=result['checkedPaths'];polled=result['pollRequestsUsed']
         assert isinstance(checked,list) and isinstance(polled,int)
         self.assertEqual(set(checked),set(self.tracked))
-        self.assertGreaterEqual(polled,60)
-        self.assertGreaterEqual(clock[0],60)
+        self.assertGreaterEqual(polled,165)
+        self.assertGreaterEqual(clock[0],165)
         self.assertTrue(stale[0])
 
     def test_poll_cap_stops_pending_checks_without_spending_artifact_reserve(self):

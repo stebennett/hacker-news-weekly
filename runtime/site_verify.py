@@ -30,10 +30,10 @@ from .tagging import _unique_object
 from . import trusted_build
 
 
-MAX_REQUESTS=512
-DEFAULT_REQUESTS=384
-MAX_POLL_REQUESTS=128
-DEFAULT_POLL_REQUESTS=96
+MAX_REQUESTS=2048
+DEFAULT_REQUESTS=768
+MAX_POLL_REQUESTS=1024
+DEFAULT_POLL_REQUESTS=256
 MAX_ARTIFACT_ATTEMPTS=3
 MAX_PATHS=512
 MAX_COMPRESSED_BYTES=32*1024*1024
@@ -537,8 +537,9 @@ def verify(settings,context):
     if len(paths)>MAX_PATHS:
         raise RuntimeError(f'production tagged path inventory exceeds limit {MAX_PATHS}: required={len(paths)} available={MAX_PATHS}')
     # Reserve worst-case poll reads and complete attempts before any live fetch.
-    # Legacy deployments may need up to 20 status reads per evidence check.
-    pass_cost=len(paths)+(5 if mode=='cloudflare-check-run' else 23)
+    # Each artifact pass confirms deployment before and *after* CDN reads;
+    # legacy Deployments may need 20 status reads per evidence check.
+    pass_cost=len(paths)+(8 if mode=='cloudflare-check-run' else 44)
     required=requests+poll_cap+attempts*pass_cost
     if required>max_requests:
         raise RuntimeError(f'complete tagged readback exceeds production verification request budget: required={required} available={max_requests} paths={len(paths)}')
@@ -582,6 +583,13 @@ def verify(settings,context):
                 if stale is None:stale=f'live artifact differs from production commit: {path}'
                 continue
             evidence.append(dict(details,path=path,sha256=digest(raw)))
+        try:
+            latest=(_cloudflare(read('artifact'),settings,repo,branch,commit) if mode=='cloudflare-check-run'
+                    else _deployments(read('artifact'),settings,repo,commit))
+            if latest!=fresh and stale is None:
+                stale='production deployment evidence changed during live readback'
+        except _Pending:
+            if stale is None:stale='production deployment evidence pending after live readback'
         _production(read('artifact'),repo,branch,commit)
         parity(strict_json(tracked[issue_path]),context)
         if stale is not None:
