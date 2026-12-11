@@ -292,6 +292,44 @@ if mode=='verify-email':print(json.dumps(dict(verified=True,messageId=ctx['messa
         self.assertEqual(self.calls().count('publish'), 1)
         self.assertEqual(self.calls().count('send'), 1)
 
+    def test_saved_commit_without_resolver_never_republishes_after_failed_readback(self):
+        self.prep(); initial = self.run_runtime()
+        saved = self.store.load(self.issue.issue_id)
+        saved['website']['status'] = 'failed'
+        self.store.save(saved)
+        self.config['website_verify'][2] = 'fail'
+        before = self.calls()
+        repaired = self.run_runtime(website_only=True)
+        self.assertEqual(repaired['website']['status'], 'failed')
+        self.assertEqual(repaired['website']['commit'], 'a'*40)
+        self.assertEqual(repaired['email'], initial['email'])
+        self.assertEqual(self.calls()[len(before):], ['fail'])
+
+    def test_crash_after_historical_resolve_restores_original_commit_without_republishing(self):
+        self.prep(); initial = self.run_runtime()
+        saved = self.store.load(self.issue.issue_id)
+        saved['website']['status'] = 'failed'
+        self.store.save(saved)
+        self.config['website_resolve'] = [sys.executable, str(self.adapter), 'resolve-current', '{context}', str(self.root)]
+        self.save_config()
+        original = orchestrator.bounded
+        def crash_after_worker(argv, *args, **kwargs):
+            result = original(argv, *args, **kwargs)
+            if '--verify-only' in argv:
+                raise SystemExit('simulated crash after verified child context')
+            return result
+        before = self.calls()
+        with self.store.lock(), patch.object(orchestrator, 'bounded', side_effect=crash_after_worker):
+            with self.assertRaises(SystemExit):
+                Runtime(self.store, self.issue.issue_id, self.config_path).website(verify_only=True)
+        context = json.loads((self.store.issue_dir(self.issue.issue_id)/'context.json').read_text())
+        self.assertEqual((context['commit'], context['publicationCommit']), ('b'*40, 'a'*40))
+        retried = self.run_runtime(website_only=True)
+        self.assertEqual(retried['website']['status'], 'verified')
+        self.assertEqual((retried['website']['commit'], retried['website']['publicationCommit']), ('b'*40, 'a'*40))
+        self.assertEqual(retried['email'], initial['email'])
+        self.assertEqual(self.calls()[len(before):], ['resolve-current', 'verify-site', 'resolve-current', 'verify-site'])
+
     def test_interrupted_website_commit_is_read_back_before_republishing(self):
         state=self.prep();state['website']['status']='in_progress';self.store.save(state)
         context=dict(issueId=self.issue.issue_id,reviewedSha256=state['reviewedSha256'],commit='a'*40)

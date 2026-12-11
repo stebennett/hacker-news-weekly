@@ -448,10 +448,9 @@ class Runtime:
             return
         if not verify_only and channel['status'] in {'in_progress','failed'} and channel.get('commit'):
             self.website(verify_only=True)
-            if channel['status'] == 'verified' or 'website_resolve' in self.config:
-                # With a saved publication commit, a failed current-production
-                # readback is not permission to create a second content PR.
-                return
+            # A saved commit might already be live. Verification failure (or
+            # a missing read-only resolver) is not permission to publish again.
+            return
         try:
             if verify_only:
                 self.context['commit'] = channel['commit']
