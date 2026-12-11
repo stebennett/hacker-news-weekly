@@ -9,7 +9,9 @@ import argparse
 import copy
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 from zoneinfo import ZoneInfo
@@ -37,6 +39,38 @@ def dispatch_issue(jobs_path, job_id):
     if scheduled != instant(issue.end):
         raise RuntimeError('dispatch was not the intended Friday 08:00 occurrence')
     return issue
+
+
+def website_status(root, issue):
+    """Read a frozen occurrence's two channel states without delivery or writes."""
+    root = Path(root).expanduser().absolute()
+    folder = root / issue.issue_id
+    for component in [*reversed(folder.parents), folder]:
+        if component.is_symlink():
+            raise RuntimeError('symlink in private state path')
+    for directory in (root, folder):
+        details = directory.stat()
+        if not stat.S_ISDIR(details.st_mode) or details.st_uid != os.getuid():
+            raise RuntimeError('private issue directory missing or not owned by current user')
+
+    def regular_bytes(path):
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, 'rb') as stream:
+            details = os.fstat(stream.fileno())
+            if not stat.S_ISREG(details.st_mode) or details.st_uid != os.getuid():
+                raise RuntimeError('private issue file is not an owned regular file')
+            return stream.read()
+
+    state = json.loads(regular_bytes(folder / 'state.json'))
+    if (state['issueId'], state['start'], state['end']) != (issue.issue_id, issue.start, issue.end):
+        raise RuntimeError('state identity/window mismatch')
+    if digest(regular_bytes(folder / 'reviewed.json')) != state['reviewedSha256']:
+        raise RuntimeError('reviewed bytes differ from frozen checksum')
+    email = state['email']['status']
+    website = state['website']['status']
+    if email not in {'pending', 'failed', 'in_progress', 'ambiguous', 'verified'} or website not in {'pending', 'failed', 'in_progress', 'verified'}:
+        raise RuntimeError('unknown delivery channel state')
+    return dict(issueId=issue.issue_id, emailStatus=email, websiteStatus=website)
 
 
 def collect_issue(issue):
@@ -191,6 +225,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest='action', required=True)
     gate = sub.add_parser('launch-check')
     gate.add_argument('--settings', type=Path, required=True)
+    status = sub.add_parser('website-status', help='read frozen website/email state without delivery')
+    status.add_argument('--job-id', required=True)
+    status.add_argument('--jobs', type=Path, required=True)
+    status.add_argument('--state-root', type=Path, required=True)
     for name in ('begin', 'approve'):
         command = sub.add_parser(name)
         identity = command.add_mutually_exclusive_group(required=True)
@@ -209,6 +247,10 @@ def main(argv=None):
     try:
         if args.action == 'launch-check':
             result = main_source(json.loads(args.settings.read_bytes()))
+        elif args.action == 'website-status':
+            result = website_status(args.state_root, dispatch_issue(args.jobs, args.job_id))
+            print(json.dumps(result))
+            return 0 if result['websiteStatus'] == 'verified' else 2
         else:
             if args.job_id and args.jobs is None:
                 raise RuntimeError('--jobs is required with --job-id')
