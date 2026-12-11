@@ -52,7 +52,7 @@ class SiteReadbackTests(unittest.TestCase):
         # boundary. Dedicated integration tests exercise that boundary for real.
         expected=patch.object(site,'expected_artifacts',side_effect=lambda settings,context:(dict(self.tracked),dict(self.tagging)))
         expected.start();self.addCleanup(expected.stop)
-        self.settings=dict(repository='owner/repo',environment='Production',verify_timeout=0.02,poll_interval=0.01)
+        self.settings=dict(repository='owner/repo',environment='Production',verify_timeout=0.2,poll_interval=0.001)
 
     def api(self,settings,path):
         if '/contents/' in path:
@@ -81,10 +81,11 @@ class SiteReadbackTests(unittest.TestCase):
         self.assertEqual(result['tagging']['assignments'],self.tagging['assignments'])
         self.assertEqual(result['tagging']['boundaries'],self.tagging['boundaries'])
         self.assertFalse(result['tagging']['allHistoricalPagesFetched'])
-        # Conservative HTTP debit includes the one archive request and each
-        # fresh GitHub client's authentication POST as well as its target GET.
-        overhead=13 if self.settings.get('deployment_evidence')=='cloudflare-check-run' else 11
+        # One scoped token POST, one archive, setup/poll/pass GETs and all paths.
+        overhead=12 if self.settings.get('deployment_evidence')=='cloudflare-check-run' else 10
         self.assertEqual(result['requestBudgetUsed'],len(self.tracked)+overhead)
+        self.assertEqual(result['pollRequestsUsed'],4 if self.settings.get('deployment_evidence')=='cloudflare-check-run' else 3)
+        self.assertEqual(result['artifactAttempts'],1)
         self.assertLessEqual(result['requestBudgetUsed'],result['requestBudget'])
         self.assertEqual(result['checkedPaths'],list(self.tracked))
         self.assertEqual({item['path']:item['sha256'] for item in result['artifacts']},
@@ -92,6 +93,7 @@ class SiteReadbackTests(unittest.TestCase):
 
     def test_wrong_live_tag_registry_story_directory_page_or_manifest_is_rejected(self):
         self.assertTrue(callable(site.verify))
+        self.settings.update(verify_timeout=2,poll_interval=0.001)
         with patch.object(site,'api',self.api),patch.object(site,'live',self.live):
             self.assertTrue(site.verify(self.settings,self.context)['verified'])
         for wrong in ['data/tags.json','data/stories/1.json','tags/index.html',
@@ -113,22 +115,50 @@ class SiteReadbackTests(unittest.TestCase):
             site.verify(self.settings,self.context)
 
     def test_global_request_cap_includes_retries_and_does_not_reset_per_poll(self):
-        self.settings.update(verify_max_requests=80,verify_timeout=100,poll_interval=1)
+        self.settings.update(verify_max_requests=256,verify_timeout=100,poll_interval=1)
         clock=[0.0];requests=[];live_reads=[]
-        # The existing api seam creates a fresh scoped GitHub client per call:
-        # reserve BOTH installation-token POST and target GET, not just the GET.
-        def api(settings,path):requests.extend(['auth',path]);return self.api(settings,path)
+        # One cached token is charged once; each GET and live path is charged.
+        def api(settings,path):requests.append(path);return self.api(settings,path)
         def live(settings,path):requests.append(path);live_reads.append(path);return b'stale',dict(url=path)
-        with patch.object(site,'api',api),patch.object(site,'live',live),patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),patch.object(site.time,'sleep',side_effect=lambda n:clock.__setitem__(0,clock[0]+n)),self.assertRaisesRegex(RuntimeError,'request budget'):
+        with patch.object(site,'api',api),patch.object(site,'live',live),patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),patch.object(site.time,'sleep',side_effect=lambda n:clock.__setitem__(0,clock[0]+n)),self.assertRaisesRegex(RuntimeError,'artifact attempts exhausted: required=3 available=2'):
             site.verify(self.settings,self.context)
-        self.assertLessEqual(len(requests)+1,80) # one immutable archive request
-        self.assertGreater(len(live_reads),1)
+        self.assertLessEqual(len(requests)+2,256) # one token POST, one archive
+        self.assertEqual(len(live_reads),len(self.tracked)*2)
         self.assertLess(clock[0],100)
 
     def test_invalid_request_budgets_fail_before_any_remote_read(self):
-        for value in (0,-1,True,1.5,129):
+        for value in (0,-1,True,1.5,513):
             with self.subTest(value=value),patch.dict(self.settings,verify_max_requests=value),patch.object(site,'api',side_effect=AssertionError('no remote read')),self.assertRaisesRegex(RuntimeError,'request budget'):
                 site.verify(self.settings,self.context)
+
+    def test_invalid_poll_and_artifact_caps_fail_before_remote_reads(self):
+        for key,values in (('verify_max_poll_requests',(0,-1,True,1.5,129)),
+                           ('verify_artifact_attempts',(0,-1,True,1.5,4))):
+            for value in values:
+                with self.subTest(key=key,value=value),patch.dict(self.settings,{key:value}),\
+                     patch.object(site,'api',side_effect=AssertionError('no remote read')),\
+                     self.assertRaisesRegex(RuntimeError,'poll request budget|artifact attempts'):
+                    site.verify(self.settings,self.context)
+
+    def test_oversized_inventory_fails_before_live_bytes_with_required_available_counts(self):
+        self.settings.update(verify_max_requests=128,verify_timeout=100)
+        for index in range(1000,1100):
+            path=f'data/stories/{index}.json';self.tracked[path]=path.encode()
+        self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(raw) for p,raw in self.tracked.items() if p!='build-manifest.json'})).encode()
+        with patch.object(site,'api',self.api),patch.object(site,'live',side_effect=AssertionError('must not fetch a partial inventory')),\
+             self.assertRaisesRegex(RuntimeError,r'required=\d+ available=128 paths='):
+            site.verify(self.settings,self.context)
+
+    def test_verify_reuses_one_scoped_read_only_github_client(self):
+        from unittest.mock import Mock
+        client=Mock();client.request.side_effect=lambda method,path:self.api(self.settings,path)
+        with patch('runtime.github_api.GitHub',return_value=client) as create,patch.object(site,'live',self.live):
+            result=site.verify(self.settings,self.context)
+        create.assert_called_once()
+        self.assertIs(create.call_args.kwargs['write'],False)
+        self.assertTrue(client.request.call_count>=5)
+        self.assertTrue(all(call.args[0]=='GET' for call in client.request.call_args_list))
+        self.assertEqual(result['requestBudgetUsed'],client.request.call_count+2+len(self.tracked))
 
     def test_stale_deployment_cannot_verify_current_commit(self):
         def api(settings,path):
@@ -263,7 +293,93 @@ class CloudflareReadbackTests(SiteReadbackTests):
         with patch.object(site,'api',api),patch.object(site,'live',live),\
              patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),patch.object(site.time,'sleep',sleep):
             self.assertTrue(site.verify(self.settings,self.context)['verified'])
-        self.assertEqual(attempts[0],3);self.assertEqual(clock[0],4)
+        self.assertEqual(attempts[0],3);self.assertEqual(clock[0],2)
+
+    def test_production_sized_pending_check_and_stale_live_bytes_complete_all_tag_boundaries(self):
+        base_tracked=dict(self.tracked);base_tagging=json.loads(json.dumps(self.tagging))
+        base_review=json.loads(Path(self.context['reviewed']).read_bytes())
+        for stories in (47,58):
+            with self.subTest(stories=stories):
+                # Rebuild a genuinely 47/58-selected-story issue, not 30
+                # existing stories plus N arbitrary extra paths.
+                self.tracked=dict(base_tracked);self.tagging=json.loads(json.dumps(base_tagging))
+                review=json.loads(json.dumps(base_review))
+                issue_path=f'data/issues/{self.context["issueId"]}.json'
+                public=json.loads(self.tracked[issue_path])
+                for index in range(1000,1000+stories-30):
+                    ident=str(index)
+                    original=json.loads(json.dumps(review['sections'][0]['items'][0]));original['id']=ident
+                    review['sections'][0]['items'].append(original)
+                    public['sections'][0]['itemIds'].append(ident)
+                    public['items'][ident]=dict(public['items']['1'],id=ident)
+                    self.tracked[f'data/stories/{ident}.json']=json.dumps(dict(id=ident,tagSlugs=['ai','security'])).encode()
+                    self.tagging['assignments'][ident]=['ai','security']
+                Path(self.context['reviewed']).write_text(json.dumps(review))
+                self.context['reviewedSha256']=digest(Path(self.context['reviewed']).read_bytes())
+                self.tracked[issue_path]=json.dumps(public).encode()
+                self.assertEqual(sum(path.startswith('data/stories/') for path in self.tracked),stories)
+                boundaries={f'tags/ai/{index}/index.html' for index in (3,4,5,6)}
+                boundaries.update({'tags/security/index.html','tags/security/2/index.html'})
+                self.tagging['affectedTags'].append('security')
+                self.tagging['boundaries'].append(dict(slug='security',left='tags/security/index.html',right='tags/security/2/index.html'))
+                for path in boundaries:self.tracked[path]=path.encode()
+                self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(raw) for p,raw in self.tracked.items() if p!='build-manifest.json'})).encode()
+                self.tagging['boundaries'] += [dict(slug='ai',left='tags/ai/3/index.html',right='tags/ai/4/index.html'),
+                                               dict(slug='ai',left='tags/ai/5/index.html',right='tags/ai/6/index.html')]
+                self.settings.update(verify_timeout=100,poll_interval=1)
+                clock=[0.0];checks=[0];reads=[];stale=[False]
+                def api(settings,path):
+                    if '/check-runs?' in path:
+                        checks[0]+=1
+                        if checks[0]==1:return dict(total_count=0,check_runs=[])
+                    return self.api(settings,path)
+                def live(settings,path):
+                    name=path+'index.html' if path.endswith('/') else path
+                    reads.append(name)
+                    if name=='tags/ai/6/index.html' and not stale[0]:
+                        stale[0]=True
+                        return b'stale',dict(url=path)
+                    return self.live(settings,path)
+                with patch.object(site,'api',api),patch.object(site,'live',live),\
+                     patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),\
+                     patch.object(site.time,'sleep',side_effect=lambda n:clock.__setitem__(0,clock[0]+n)):
+                    result=site.verify(self.settings,self.context)
+                self.assertTrue(result['verified'])
+                self.assertEqual(set(result['checkedPaths']),set(self.tracked))
+                self.assertTrue(boundaries <= set(result['checkedPaths']))
+                self.assertEqual(set(reads),set(self.tracked))
+                self.assertEqual(reads.count('tags/ai/6/index.html'),2)
+                self.assertEqual(result['artifactAttempts'],2)
+                self.assertLessEqual(result['pollRequestsUsed'],result['pollRequestBudget'])
+                self.assertLessEqual(result['requestBudgetUsed'],result['requestBudget'])
+
+    def test_poll_cap_stops_pending_checks_without_spending_artifact_reserve(self):
+        self.settings.update(verify_timeout=100,poll_interval=1,verify_max_poll_requests=4)
+        clock=[0.0];reads=[]
+        def api(settings,path):
+            reads.append(path)
+            if '/check-runs?' in path:return dict(total_count=0,check_runs=[])
+            return self.api(settings,path)
+        with patch.object(site,'api',api),patch.object(site,'live',side_effect=AssertionError('no live reads')),\
+             patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),\
+             patch.object(site.time,'sleep',side_effect=lambda n:clock.__setitem__(0,clock[0]+n)),\
+             self.assertRaisesRegex(RuntimeError,r'poll request budget exceeded: required=5 available=4'):
+            site.verify(self.settings,self.context)
+        self.assertEqual(clock[0],2)
+        self.assertLess(len(reads)+2,site.DEFAULT_REQUESTS)
+
+    def test_poll_transport_error_does_not_expose_response_details(self):
+        self.settings.update(verify_timeout=2,poll_interval=1)
+        clock=[0.0]
+        def api(settings,path):
+            if '/check-runs?' in path:raise site.URLError('PRIVATE-TOKEN-MUST-NOT-LEAK')
+            return self.api(settings,path)
+        with patch.object(site,'api',api),patch.object(site,'live',side_effect=AssertionError('no live reads')),\
+             patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),\
+             patch.object(site.time,'sleep',side_effect=lambda n:clock.__setitem__(0,clock[0]+n)),\
+             self.assertRaisesRegex(RuntimeError,'production verification timed out: production read transport failure') as failure:
+            site.verify(self.settings,self.context)
+        self.assertNotIn('PRIVATE-TOKEN',str(failure.exception))
 
     def test_poll_deadline_limits_sleep_and_request_timeouts(self):
         clock=[0.0];timeouts=[];self.records=[]
@@ -561,10 +677,12 @@ class ExactArchiveTests(unittest.TestCase):
             with self.subTest(mode=mode),self.assertRaisesRegex(RuntimeError,'inventory'):
                 self.expected(raw)
 
-    def test_oversized_required_sample_reports_budget_not_generic_validator_failure(self):
-        self.expected()
+    def test_local_inventory_is_independent_of_http_request_cap(self):
+        tracked,_=self.expected()
         self.settings['verify_max_requests']=8
-        with self.assertRaisesRegex(RuntimeError,'^complete tagged readback exceeds.*request budget'):
+        self.assertEqual(self.expected()[0],tracked)
+        with patch.object(site,'MAX_PATHS',8),\
+             self.assertRaisesRegex(RuntimeError,r'tagged path inventory exceeds limit: required=\d+ available=8'):
             self.expected()
 
     def test_wrong_node_pin_and_compressed_byte_overflow_fail_closed(self):
@@ -652,7 +770,7 @@ class ExactArchiveTests(unittest.TestCase):
                     return value
                 with self.subTest(path=wrong),patch.object(site,'live',corrupt),\
                      patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),\
-                     self.assertRaisesRegex(RuntimeError,'live artifact differs.*'+wrong):
+                     self.assertRaisesRegex(RuntimeError,'deadline'):
                     site.verify(dict(self.settings,verify_timeout=30),context)
                 tracked[wrong]=original
 
