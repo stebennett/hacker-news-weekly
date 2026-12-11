@@ -294,6 +294,28 @@ class WeeklyTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
         self.assertEqual(output.getvalue(), '')
 
+    def test_website_status_refuses_symlinked_private_state_and_review_tampering(self):
+        jobs = self.root / 'jobs.json'
+        jobs.write_text(json.dumps({'jobs': [{'id': 'weekly', 'timezone': 'Europe/London',
+            'schedule': {'expr': '0 8 * * 5'}, 'last_dispatch': {'scheduled_at': '2026-11-13T08:00:00Z'}}]}))
+        self.approve()
+        state = Store(self.state).load(self.issue.issue_id)
+        state['website']['status'] = 'verified'
+        Store(self.state).save(state)
+        linked = self.root / 'linked-state'
+        linked.symlink_to(self.state, target_is_directory=True)
+        args = ['website-status', '--job-id', 'weekly', '--jobs', str(jobs), '--state-root', str(linked)]
+        output, errors = io.StringIO(), io.StringIO()
+        with redirect_stdout(output), redirect_stderr(errors):
+            self.assertEqual(weekly.main(args), 2)
+        self.assertEqual(output.getvalue(), '')
+        (self.state/self.issue.issue_id/'reviewed.json').write_text('tampered review')
+        args[-1] = str(self.state)
+        output, errors = io.StringIO(), io.StringIO()
+        with redirect_stdout(output), redirect_stderr(errors):
+            self.assertEqual(weekly.main(args), 2)
+        self.assertEqual(output.getvalue(), '')
+
     def test_original_dispatch_not_today_determines_issue(self):
         jobs = self.root / 'jobs.json'
         jobs.write_text(json.dumps({'jobs': [{'id': 'weekly', 'timezone': 'Europe/London',
