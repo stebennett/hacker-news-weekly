@@ -353,6 +353,39 @@ class CloudflareReadbackTests(SiteReadbackTests):
                 self.assertLessEqual(result['pollRequestsUsed'],result['pollRequestBudget'])
                 self.assertLessEqual(result['requestBudgetUsed'],result['requestBudget'])
 
+    def test_sustained_pending_cloudflare_with_large_inventory_can_still_verify(self):
+        # A production deployment has taken about a minute; 20 pending
+        # 3-second polls with an existing check spend three GitHub reads each.
+        # Preserve two complete passes for a stale CDN byte afterwards.
+        for index in range(1000,1100):
+            path=f'tags/ai/{index}/index.html';self.tracked[path]=path.encode()
+        self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(raw) for p,raw in self.tracked.items() if p!='build-manifest.json'})).encode()
+        self.settings.update(verify_timeout=180,poll_interval=3)
+        clock=[0.0];polls=[0];stale=[False]
+        def api(settings,path):
+            if '/check-runs?' in path:
+                polls[0]+=1
+                if polls[0]<=20:
+                    pending=dict(self.check,status='in_progress',conclusion=None)
+                    return dict(total_count=1,check_runs=[pending])
+            return self.api(settings,path)
+        def live(settings,path):
+            if path=='tags/ai/1099/' and not stale[0]:
+                stale[0]=True
+                return b'stale',dict(url=path)
+            return self.live(settings,path)
+        with patch.object(site,'api',api),patch.object(site,'live',live),\
+             patch.object(site.time,'monotonic',side_effect=lambda:clock[0]),\
+             patch.object(site.time,'sleep',side_effect=lambda n:clock.__setitem__(0,clock[0]+n)):
+            result=site.verify(self.settings,self.context)
+        self.assertEqual(result['artifactAttempts'],2)
+        checked=result['checkedPaths'];polled=result['pollRequestsUsed']
+        assert isinstance(checked,list) and isinstance(polled,int)
+        self.assertEqual(set(checked),set(self.tracked))
+        self.assertGreaterEqual(polled,60)
+        self.assertGreaterEqual(clock[0],60)
+        self.assertTrue(stale[0])
+
     def test_poll_cap_stops_pending_checks_without_spending_artifact_reserve(self):
         self.settings.update(verify_timeout=100,poll_interval=1,verify_max_poll_requests=4)
         clock=[0.0];reads=[]
