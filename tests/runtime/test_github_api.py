@@ -85,6 +85,25 @@ class GitHubTests(unittest.TestCase):
                     client._json('GET', '/repos/owner/repo', None, 'secret')
                 self.assertNotIn('secret', str(caught.exception))
 
+    def test_policy_transport_and_invalid_json_are_distinguishable(self):
+        from contextlib import nullcontext
+        client = self.client(True)
+        response = Mock()
+        response.geturl.return_value = 'https://api.github.com/repos/owner/repo'
+        response.read.return_value = b'{PRIVATE-TOKEN'
+        for source, category in [(URLError('PRIVATE-TOKEN'), 'transport'),
+                                 (nullcontext(response), 'malformed_response')]:
+            effect = source if isinstance(source, Exception) else lambda *args, **kwargs: source
+            with self.subTest(category=category), patch.object(client._opener, 'open', side_effect=effect):
+                with self.assertRaises(GitHubError) as caught:
+                    client._json('GET', '/repos/owner/repo', None, 'PRIVATE-TOKEN')
+                self.assertEqual(caught.exception.category, category)
+                self.assertNotIn('PRIVATE-TOKEN', str(caught.exception))
+        with patch.object(client, 'request', return_value={'unexpected': True}):
+            with self.assertRaises(GitHubError) as caught:
+                client.paginate('/repos/owner/repo/rules/branches/main')
+            self.assertEqual(caught.exception.category, 'malformed_response')
+
     def test_shared_deadline_recalculated_after_signing_and_token_exchange(self):
         from contextlib import nullcontext
         clock = [100.0]
