@@ -1,0 +1,1498 @@
+{
+  "collectedAt": "2026-12-11T08:02:33.231519Z",
+  "displayTimezone": "Europe/London",
+  "issueId": "2026-12-11",
+  "items": {
+    "50760374": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including replies on labor, leisure and presentation.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original linked interactive article read, including charts, methodology captions, comparison countries, caveats and source list; numerical claims are the author's data presentation.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 524,
+      "discussion": "Readers argue over how much inequality, capital ownership, unions and bargaining power explain working time. Some say they find work meaningful and do not want shorter hours, while replies distinguish voluntary purposeful activity from having to sell full-time labor and note that many good jobs are not offered part-time. Others object to the scroll-driven charts on phones or suspect AI-generated prose; those reactions concern presentation and style rather than refuting a specific dataset.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50760374",
+      "id": "50760374",
+      "kind": "story",
+      "score": 368,
+      "sourceUrl": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50760374"
+        }
+      ],
+      "story": "The essay compares a long decline in annual working hours across rich countries with the relatively flat US trajectory after about 1980, despite rising productivity. It argues that median pay lagged output per hour, with much of the productivity-pay gap within the wage distribution rather than solely diverted to corporate profit; it also charts a lower labor share and concentrated stock ownership. Its proposed explanation combines a global expansion of available labor that weakened bargaining power with institutions such as collective bargaining and hours laws that let European workers take some gains as time. The author treats the effects of AI on future labor scarcity as uncertain, not a settled forecast.",
+      "submittedAt": "2026-12-04T13:21:58Z",
+      "title": "Why aren't we working less?"
+    },
+    "50762585": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including top-level technical objections and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original linked essay at an.dywa.ng/ecc.html read; its NSA-knowledge and AI-rediscovery account is conjecture, not a verified break.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 680,
+      "discussion": "Cryptography-minded commenters challenge the inference from the NSA's algorithm choices: dropping the lower-security tier could simply be conservative standardization, and CNSA 1.0's continued approval does not disclose a hidden attack. Some discuss Alfred Menezes's speculative faster generic attack and whether it would affect all 256-bit curves, while others stress that no definitive weakness has been published. A detailed reply disputes the article's characterization of NSA as mounting an anti-hybrid campaign, noting that hybrid deployment is widespread; another challenges the claim that the agency could legally gag independently derived mathematics.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50762585",
+      "id": "50762585",
+      "kind": "story",
+      "score": 1009,
+      "sourceUrl": "https://an.dywa.ng/ecc.html",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://an.dywa.ng/ecc.html"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50762585"
+        }
+      ],
+      "story": "The author proposes, explicitly as a theory rather than a disclosed cryptographic result, that recent warnings about elliptic-curve cryptography might reflect an attack on 256-bit curves known to the NSA since around 2015 and independently rediscovered with AI. They point to the NSA's older CNSA 1.0 preference for P-384 over P-256, advice against costly moves from RSA to ECC before post-quantum migration, and opposition to ECC-plus-post-quantum hybrids. None of these policy choices establishes that a practical break of Curve25519 or P-256 exists, or that captured internet traffic has been decrypted.",
+      "submittedAt": "2026-12-04T16:00:11Z",
+      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?"
+    },
+    "50762625": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including detailed developer replies and licensing criticism.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked GitHub repository and README opened; performance and compatibility numbers are project claims and changed between the launch post and reviewed README.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 174,
+      "discussion": "Readers ask how the embedded PDF engine compares with Typst and handles arbitrary TeX, Lua filters and Windows. The developer clarifies that arbitrary LaTeX packages still need an external engine and describes Windows builds and filter support. A lengthy debate concerns heavy AI-tool use, whether 'clean-room' was an appropriate description, and the choice of MIT/Apache licensing rather than Pandoc's GPL; the developer says they removed the clean-room wording, used Pandoc's binary as a black-box oracle and chose permissive licensing for embeddable libraries. Others question long-term maintenance and prefer the established Pandoc project.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50762625",
+      "id": "50762625",
+      "kind": "show",
+      "score": 351,
+      "sourceUrl": "https://github.com/weavon/weavon",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/weavon/weavon"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50762625"
+        }
+      ],
+      "story": "Weavon is presented as a Rust document converter designed to replace Pandoc at the command line while adding a small standalone binary, faster conversions and PDF output through an embedded engine that does not require a TeX installation for supported documents. The HN launch post claims 99.93% agreement on 65,937 Pandoc 3.13 baseline tests and 15–50-fold speedups in its stated benchmarks; these are developer-reported figures, not independently replicated results. The linked repository's README describes a later v0.3.0 targeting Pandoc 3.14 and adding further native features, so its current figures differ from the launch post.",
+      "submittedAt": "2026-12-04T16:03:19Z",
+      "title": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX"
+    },
+    "50764235": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including creator replies and theological corrections.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original interactive site opened; visible introduction and site metadata read. Individual quiz paths were not exhaustively played, so specific question and correction details are attributed to the author's HN replies.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 499,
+      "discussion": "Readers enjoy the visual conceit and compare routes through the questions, while several discuss the finer points of the Nicene Creed and the filioque difference between Eastern and Western churches. A commenter flags an inaccurate trick explanation about Jesus being born; the creator acknowledges deliberate comic simplifications but says that particular answer was edited. The creator also responds to a complaint that an Eastern Orthodox outcome stopped the quiz early and says players can now continue, and corrects an incongruent 'sola fide' ending.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50764235",
+      "id": "50764235",
+      "kind": "story",
+      "score": 598,
+      "sourceUrl": "https://blesswrong.com",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://blesswrong.com"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50764235"
+        }
+      ],
+      "story": "Blesswrong.com is an illustrated interactive book-style quiz in Trinitarian and Christological doctrine. Players choose answers and are routed toward named historical heresies or doctrinal outcomes; the site's own introduction says its answer key is Roman Catholic. Its archaic, joking tone is part of the presentation, not a neutral survey of all Christian traditions.",
+      "submittedAt": "2026-12-04T17:48:54Z",
+      "title": "Into which trinitarian heresy hath ye fallen?"
+    },
+    "50765469": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50765469, five top-level comments and substantive nested replies: https://hn.algolia.com/api/v1/items/50765469.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Reviewed original HN author text and https://forcechains.jkool.dev/; the simulation's own About panel describes its modeling assumptions.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 21,
+      "discussion": "Readers found the interactive pile satisfying and suggested turning force-chain building into a game. The author linked a later game prototype and acknowledged that making disks stay up with the floor removed was still a work in progress; a player then asked for clearer instructions and failure feedback. Another commenter proposed much larger disk counts, a hole-in-a-bucket flow and toroidal or point-gravity variants. These were ideas in the thread rather than demonstrated capabilities of the initial simulation.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50765469",
+      "id": "50765469",
+      "kind": "show",
+      "score": 58,
+      "sourceUrl": "https://forcechains.jkool.dev/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://forcechains.jkool.dev/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50765469"
+        }
+      ],
+      "story": "Force Chains is a browser simulation of plastic disks under load, inspired by a Steve Mould video showing stress patterns through polarizing filters. The author says users can add disks or change pressure and watch forces redistribute through the pile. The page explains that its 2D model treats disks as rigid and estimates the colored optical pattern from edge forces; it is an interactive approximation, not an experimental measurement of real plastic disks. The site also exposes scene and puzzle controls.",
+      "submittedAt": "2026-12-04T19:15:57Z",
+      "title": "Show HN: Plastic disk force chain simulator"
+    },
+    "50770970": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including counterarguments and replies on app support, regulation and alternatives.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original linked Consumer Rights Wiki article read, including its cited examples and the differing positions attributed to Google, GrapheneOS and the age-verification developer.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 498,
+      "discussion": "Commenters describe the practical burden of being locked out of banking, car or identity apps on an alternative OS. Some argue that remote attestation and vendor allow-lists themselves undermine user control; others say individual app makers can choose their supported platforms and question whether this is necessarily an antitrust violation. Replies distinguish executable-format compatibility from a server-side certification gate, and a commenter notes that the EU identity-wallet reference app's choices need not bind each member state's implementation. A user in Latvia reports a separate hardware-attestation route working with GrapheneOS, illustrating that Play Integrity is not the sole technical option.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50770970",
+      "id": "50770970",
+      "kind": "story",
+      "score": 891,
+      "sourceUrl": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50770970"
+        }
+      ],
+      "story": "The Consumer Rights Wiki article argues that apps requiring Google's Play Integrity device or strong verdict can exclude alternative Android systems, including GrapheneOS and LineageOS, even when the app itself otherwise runs. It describes user reports involving a Volkswagen car app and an EU digital-identity reference app, while Google's stated purpose is anti-fraud and verification of genuine apps and certified devices. GrapheneOS argues that standard Android hardware attestation with its signing keys could offer another security path; the article also notes a developer's qualification that the EU age-verification check is configurable rather than inherently mandated everywhere.",
+      "submittedAt": "2026-12-05T06:44:19Z",
+      "title": "Google Play Integrity locks out alternative operating systems"
+    },
+    "50772169": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50772169, top-level comments and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read the original essay at https://tornikeo.com/your-attention-costs-100k/; pricing and launch mechanics are attributed to the author's reading of Doomers AI material.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 508,
+      "discussion": "HN readers compared paid creator seeding with payola and debated whether a startup can still gain attention through organic content or networks. Commenters questioned whether TypeSafe AI's HN appearance was organic or indirectly driven by X promotion, without presenting proof of HN manipulation; another said they had not seen the cited posts despite using X heavily. Several noted that the article itself advertises the agency's rates and case studies, complicating its critique of attention markets.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50772169",
+      "id": "50772169",
+      "kind": "story",
+      "score": 1291,
+      "sourceUrl": "https://tornikeo.com/your-attention-costs-100k/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://tornikeo.com/your-attention-costs-100k/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50772169"
+        }
+      ],
+      "story": "Tornike Onoprishvili traces apparently organic X launches by AI companies to Doomers AI's published client cases and marketing materials. He reports that its launch pricing was at least $100,000 and had risen to a $200,000 starting price by December 5, and describes a coordinated sequence of founder posts, paid creators' distinct angles and concentrated early engagement; the agency says paid posts carry X's Paid Partnership label. The article argues that purchased distribution can be mistaken for spontaneous virality, but its account of the algorithm's effects is an inference from the agency's playbook, not an independently measured causal test.",
+      "submittedAt": "2026-12-05T10:41:53Z",
+      "title": "Your Attention Costs $100k"
+    },
+    "50772972": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50772972, 10 top-level comments and substantive nested replies: https://hn.algolia.com/api/v1/items/50772972.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Reviewed https://github.com/microtun/microtun-boot and its THREAT-MODEL.md; no independent cryptographic validation or hardware test performed.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 31,
+      "discussion": "The creator reported about 4.8 ms FN-DSA-512 verification and roughly 7 KiB SRAM use on Pico 2 in response to questions about embedded overhead. A detailed objection noted that replacing the bootloader would bypass its post-quantum application check if the Pico 2's classical ROM trust anchor were broken; the author agreed this limits the Pico 2 chain and contrasted ESP32's RSA-3072 root. Other replies discussed MCUboot-format compatibility, planned STM32 support and hardware acceleration. A licensing challenge drew the author's explanation that months of human design, hardware-in-loop tests and manual refactoring accompanied LLM use.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50772972",
+      "id": "50772972",
+      "kind": "show",
+      "score": 98,
+      "sourceUrl": "https://github.com/microtun/microtun-boot",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/microtun/microtun-boot"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50772972"
+        }
+      ],
+      "story": "Microtun boot is an experimental Rust secure-boot bootloader for ESP32 and RP2350/Pico 2 boards. It uses MCUboot-compatible image formats and checks FN-DSA-512 signatures on application images before boot, with upgrade and anti-rollback policies described in its README. Its post-quantum protection is limited to that application-signature link: the chip ROM still authenticates earlier boot stages using classical cryptography, including secp256k1 on RP2350. The repository explicitly advises reading its security and threat-model documents before product use and is source-available under a noncommercial or separately negotiated commercial license.",
+      "submittedAt": "2026-12-05T12:50:49Z",
+      "title": "Show HN: Post-quantum secure boot for the ESP32 and Pico 2"
+    },
+    "50774390": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50774390, eight top-level comments and substantive nested replies: https://hn.algolia.com/api/v1/items/50774390.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Reviewed original HN author text and https://github.com/gfire-sigs/gvx; no binary was installed or security claims independently validated.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 16,
+      "discussion": "Commenters liked the prospect of running containers without privileged setup but repeatedly asked whether the isolation was trustworthy. One pointed to the young project's large code volume and rapid release pace; a substantive reply wanted specifics on emulated state, Linux behavior and the security boundaries inside Docker-in-Docker. Others debated gVisor versus microVM isolation, missing syscalls, Intel Mac builds and GPU support. The thread did not resolve those security questions, so the project should not be described as proven safe for untrusted workloads.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50774390",
+      "id": "50774390",
+      "kind": "show",
+      "score": 77,
+      "sourceUrl": "https://github.com/gfire-sigs/gvx",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/gfire-sigs/gvx"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50774390"
+        }
+      ],
+      "story": "GVX aims to run unmodified Linux containers and binaries on macOS, Windows, Linux and Android inside an unprivileged process. Its author says it uses a Go userspace kernel derived from gVisor to service Linux system calls, exposing a Docker-like rungvx CLI and embeddable SDK; the project also advertises Docker-in-Docker and local k3s use cases without a persistent Linux VM. The repository describes host-specific sandboxing and platform prerequisites. Those are design and compatibility claims, not a security audit or independent test of container isolation.",
+      "submittedAt": "2026-12-05T15:20:15Z",
+      "title": "Show HN:GVX - Unprivileged Linux Containers via gVisor (macOS, Windows, Android)"
+    },
+    "50775641": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50775641, top-level comments and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read the original joint statement at https://www.anthropic.com/news/joint-statement-cryptography; no algorithm-specific break is claimed here.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 837,
+      "discussion": "HN readers pressed for more specific and faster disclosure, questioned whether joint statements and withholding methods serve security or company interests, and parsed the distinction between weaknesses in existing mathematics and AI creating new weaknesses. Some speculated about elliptic curves or RSA, while replies pointed out that the statement itself does not identify a broken algorithm. Others debated the tradeoff between giving defenders time and furnishing attackers with details, and the implications of relying on private labs for cryptographic research.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50775641",
+      "id": "50775641",
+      "kind": "story",
+      "score": 1261,
+      "sourceUrl": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50775641"
+        }
+      ],
+      "story": "Anthropic and OpenAI say researchers testing unreleased models independently found mathematical weaknesses in some deployed internet cryptography, reported them to the US government and consulted on disclosure. Their joint statement says the findings do not affect NIST's post-quantum standards and pose no immediate public threat, but does not name the vulnerable systems or publish methods or discovery dates. The companies say they are moving their own post-quantum migration to the first half of 2027, restricting access to the findings and adding model safeguards against developing new attacks.",
+      "submittedAt": "2026-12-05T17:22:31Z",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography"
+    },
+    "50777569": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50777569, nine top-level comments and substantive replies: https://hn.algolia.com/api/v1/items/50777569.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Reviewed original HN author text and https://github.com/olegantonyan/discfw; performance and battery figures not independently measured.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 28,
+      "discussion": "The author explained why a complete userspace replacement differs from diskOS, which mainly changes the UI on top of stock components, and why porting Rockbox would add work around the round display and wireless blobs. In response to battery questions, they attributed savings to avoiding repeated DAC I2C traffic, keeping Bluetooth from scanning rapidly all the time and actually powering the DAC down when idle; those are the developer's measurements and diagnosis. Readers also asked about missing hardware button lock, music library and queue behavior, and Bluetooth codec support, prompting detailed replies on MPD-based browsing and planned software button locking.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50777569",
+      "id": "50777569",
+      "kind": "show",
+      "score": 59,
+      "sourceUrl": "https://github.com/olegantonyan/discfw",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/olegantonyan/discfw"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50777569"
+        }
+      ],
+      "story": "Discfw replaces the user-space firmware of the FiiO Snowsky Disc music player with a Buildroot-based system while retaining the stock bootloader and Linux kernel. Its author says MPD-based playback improves track-start latency, gapless playback, navigation and Bluetooth handling, with lower power consumption; needed proprietary blobs are loaded from the device's recovery partition rather than bundled in the published image. The project aims ultimately to move to a newer kernel and replace remaining proprietary components, but the current release is not fully open hardware/software.",
+      "submittedAt": "2026-12-05T20:37:56Z",
+      "title": "Show HN: FiiO Snowsky Disc player custom firmware"
+    },
+    "50782864": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50782864, its 12 top-level comments and substantive nested replies: https://hn.algolia.com/api/v1/items/50782864.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "No external URL in selected HN item. Reviewed original HN post and its linked project README at https://github.com/samyeyo/clx; compatibility and speed figures are project claims, not independently benchmarked.",
+          "status": "text-post"
+        }
+      },
+      "comments": 33,
+      "discussion": "Commenters welcomed native distribution for Lua CLI tools but asked how Clx compares with LuaJIT, how large its binaries are, and whether it can support LuaJIT FFI, dynamic loading and other Lua dialects. The author said dynamic support was a next step after compatibility work, cited a roughly 450 KB dependency-free Mandelbrot example, and acknowledged an unfavorable real-world benchmark that may reflect table-allocation and field-access costs. A reply noted LuaJIT can exploit runtime information unavailable to ahead-of-time compilation, so benchmarks should be read workload by workload.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50782864",
+      "id": "50782864",
+      "kind": "show",
+      "score": 99,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50782864"
+        }
+      ],
+      "story": "Clx 0.6 is an ahead-of-time compiler for Lua 5.5 that produces standalone native executables, object files and static libraries. The author says version 0.6 passes the official Lua 5.5.1 test suite on Linux, macOS and Windows; the project README qualifies that some checks requiring a bytecode interpreter are excluded. It compiles through a C++ toolchain, retains Lua's C API, and offers optional dynamic Lua loading rather than promising that every workload will beat LuaJIT.",
+      "submittedAt": "2026-12-06T11:01:42Z",
+      "title": "Show HN: Clx 0.6 – Lua native compiler passes Lua 5.5.1 test suite"
+    },
+    "50783316": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including the author's replies and practical hardware and evaluation disagreements.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original linked essay and its addendum identifying the author's infrastructure workload read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 509,
+      "discussion": "Users compare hardware configurations, quantization, inference engines and coding harnesses, with some reporting useful results from larger mixture-of-experts models partly offloaded to RAM. Others say model suitability depends on task-specific evaluations and distinguish privacy or autonomy benefits from cost savings after hardware, depreciation and electricity. Skeptics challenge general claims of production-quality coding and note limited speed, concurrency and context on consumer cards; the author replies that his target audience and workload are narrower than those larger setups.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50783316",
+      "id": "50783316",
+      "kind": "story",
+      "score": 643,
+      "sourceUrl": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.potluria.com/blog/local-models-are-good-enough-now"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50783316"
+        }
+      ],
+      "story": "Alec Potluri says small quantized open-weight models, notably Qwen3.8-27B and Inkling 2 Mini, have become good enough for his own infrastructure deployment and configuration tasks. He describes a 24 GB consumer GPU, vision input and an approximately 200,000-token working context as useful thresholds, while warning that single-GPU inference is slower and less parallel than hosted models; he queues local agents with a scheduler. These are personal evaluations and hardware judgments, not a claim that local models meet every user's coding or throughput needs.",
+      "submittedAt": "2026-12-06T12:32:50Z",
+      "title": "Local models are good enough now"
+    },
+    "50783703": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50783703, top-level comments and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read the full GitHub Gist at https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 367,
+      "discussion": "HN readers recognized the prevalence of decorative badges, emoji and generic color schemes, but several argued those habits predate LLMs and also appear in human-designed products. Some wanted actual screenshots to accompany a visual critique, while others said reusable conventions can aid usability and that effective prompting or an existing design system matters more than an anti-slop checklist. Replies distinguished a pleasing-looking dashboard from one that helps people make decisions, and noted that generic anti-AI styling can itself become another template.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50783703",
+      "id": "50783703",
+      "kind": "story",
+      "score": 1156,
+      "sourceUrl": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50783703"
+        }
+      ],
+      "story": "A GitHub Gist catalogs recurring visual and copy patterns in LLM-generated interfaces: decorative monospace eyebrows, leaked implementation details, meaningless live-status badges, purple aurora gradients, nested cards, gratuitous emoji, inflated marketing language and a newly formulaic beige-and-serif counter-style. Its proposed test is whether each flourish conveys useful state or hierarchy; it recommends direct copy, deliberate palettes, restrained containers and functional icons rather than banning all design conventions categorically.",
+      "submittedAt": "2026-12-06T13:36:11Z",
+      "title": "LLM UI smells and how to avoid them"
+    },
+    "50787397": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including legal-authority, foreign-research and model-refusal replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Direct Reuters URL returned HTTP 401 and a blank browser page. No full syndicated copy was reviewed; only the HN item's title and a reader-quoted passage are available.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 506,
+      "discussion": "Readers worry that restricting US research would leave foreign labs free to discover weaknesses and delay defensive work; others suggest a short lead time for migration might be worthwhile. Several dispute whether the NSA could impose clearances or prior review on independently produced mathematics without new legal authority, distinguishing domestic research from historical export controls. A technical reply asks whether refusal patterns in public AI systems would themselves reveal what mathematics the agency considers sensitive, while some speculate without evidence that the proposal implies a known secret break.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50787397",
+      "id": "50787397",
+      "kind": "story",
+      "score": 480,
+      "sourceUrl": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50787397"
+        }
+      ],
+      "story": "The Reuters article could not be read directly: the linked page returned HTTP 401 and rendered no text. A passage quoted in the HN discussion says possible measures include government clearances for sensitive AI-industry cryptography work and limits on commercial AI users finding algorithmic weaknesses. Because this is a reader's excerpt rather than the full report, the scope, sources and status of the proposals are not independently verified here; nothing is presented as an enacted restriction.",
+      "submittedAt": "2026-12-06T20:29:13Z",
+      "title": "NSA weighing restrictions on AI-powered cryptography work"
+    },
+    "50788058": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including technical replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked interactive walkthrough opened and substantial explanatory text read; simulations were not independently audited for historical fidelity.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 20,
+      "discussion": "Readers praise the incremental diagrams and key-by-key interaction for making rotor stepping easier to understand. Replies discuss why the reflector prevents a letter from mapping to itself and how that property helped codebreakers reject candidate plaintext alignments; another points to a physical Enigma-inspired kit, with a reply distinguishing its electronic simulation from a fully mechanical machine. Commenters also share their own interactive explainers and simulators. A speculative comment about wartime intelligence is not substantiated by the walkthrough or thread.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50788058",
+      "id": "50788058",
+      "kind": "show",
+      "score": 176,
+      "sourceUrl": "https://raemond.com/enigma/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://raemond.com/enigma/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50788058"
+        }
+      ],
+      "story": "An interactive walkthrough explains the German Enigma machine from a simple battery-and-lamp circuit through substitution wiring, rotors, reflector, stepping pawls, ring settings and plugboard. Readers can press keys and manipulate diagrams before opening a working machine simulator. The explainer highlights the reflector's reciprocal encryption and the fact that no letter encrypts to itself, plus the middle rotor's double-step behavior and the way these structural properties aided codebreakers.",
+      "submittedAt": "2026-12-06T21:36:50Z",
+      "title": "Show HN: German Enigma Machine Walkthrough"
+    },
+    "50792816": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including substantive replies on parity, archival workflow and service.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original linked Mat Duggan essay read, including hands-on limits and its distinction between features and trust.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 521,
+      "discussion": "Readers dispute whether AI-generated Creative Cloud alternatives can reproduce the last, difficult portion of mature professional tools. A commenter tracking the Craft suite says its stated Photoshop feature-parity estimate was recalculated sharply downward, while photographers point to RAW editing's archival compatibility and long-term migration burden. Others mention existing alternatives such as Darktable, the need for collaboration and support, legal uncertainty around reimplementation, and whether distribution and trust rather than code remain the defensible business moats.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50792816",
+      "id": "50792816",
+      "kind": "story",
+      "score": 695,
+      "sourceUrl": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://matduggan.com/so-all-software-is-free-as-in-money-now/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50792816"
+        }
+      ],
+      "story": "Mat Duggan recounts testing LightCraft, an AI-assisted open-source Lightroom alternative, and finding it useful for his own amateur photo workflow while encountering rough updates and finding the corresponding InDesign alternative far from a full replacement. His larger argument is that Adobe's move to subscriptions, cancellation friction and lost goodwill weakened a moat based not just on features and file formats but on customer trust and long-practiced workflows. The title's claim that software is free is a provocative question, not a demonstration that professional software has become costless or fully interchangeable.",
+      "submittedAt": "2026-12-07T08:43:46Z",
+      "title": "So all software is free as in money now?"
+    },
+    "50792969": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including implementation and performance replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked map opened and visible controls/data credits reviewed; implementation details come from the author's HN replies. Live map performance was not independently benchmarked.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 52,
+      "discussion": "Readers enjoy recognizing Helsinki landmarks, inspecting vehicles and trees, and the stylized aesthetic. The maker answers questions about static tile streaming, existing low-poly city meshes, the pixelation shader and use of Claude Code in building the project; they say expansion to other cities is unlikely because the necessary Helsinki data is unusually convenient. Performance reports vary across phones, and some readers point out missing landmarks, visual artifacts or z-fighting, which the maker says they partly fixed.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50792969",
+      "id": "50792969",
+      "kind": "show",
+      "score": 156,
+      "sourceUrl": "https://helsinki.catjam.fi/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://helsinki.catjam.fi/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50792969"
+        }
+      ],
+      "story": "A browser-based, low-polygon rendering of Helsinki combines municipal open 3D and map data with live public-transport vehicle locations, weather and selectable seasonal or time-of-day views. The site credits the City of Helsinki for 3D data, OpenStreetMap for streets, FMI for weather and HSL for vehicle information. The maker says in the HN post and replies that it was a small project inspired by the city's open data and that the web interface uses Svelte, Threlte and shaders, with statically built glTF tiles at two detail levels.",
+      "submittedAt": "2026-12-07T09:06:16Z",
+      "title": "Show HN: Low-Poly Version of Helsinki"
+    },
+    "50794287": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including valuation, governance and deal-mechanics replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked FT page returned security verification CG000/403. Original HN item text and substantive replies were read instead; FT body, AP coverage and Tesla filing were not independently reviewed.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 623,
+      "discussion": "Commenters debate whether a merger would benefit Tesla holders at SpaceX shareholders' expense, with valuation and the acquisition premium recurring concerns. Some point to Tesla's China operations, SpaceX's defense work, financing and shareholder dilution as potential obstacles, but these are reader theories rather than established reasons the committees stopped. A reply cites the article's special committees and says Musk was barred from interacting with them, countering jokes that he personally negotiated with himself; another strand argues that the market reaction reflects the lost deal premium rather than a verdict on either company's operating prospects.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50794287",
+      "id": "50794287",
+      "kind": "story",
+      "score": 372,
+      "sourceUrl": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50794287"
+        }
+      ],
+      "story": "The linked Financial Times report on Tesla and SpaceX ending merger talks could not be read because the site returned a security-verification error. HN commenters quote its description of separate special committees and debate valuation and share-price implications, but those interpretations are not a substitute for the inaccessible report. The headline is the only directly available account of the outcome here; no undisclosed deal terms or definitive reason for ending talks is asserted.",
+      "submittedAt": "2026-12-07T12:12:10Z",
+      "title": "Tesla and SpaceX end talks over merger"
+    },
+    "50795410": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including first-hand top-level reports and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text read; no external story URL. HIBP's public breach list was checked; a DoorDash help URL mentioned in comments rendered no substantive text in the browser, so its wording is attributed to the thread.",
+          "status": "text-post"
+        }
+      },
+      "comments": 176,
+      "discussion": "Many commenters report receiving a HIBP alert but no DoorDash message, including people who checked their spam folders or used unique account addresses. At least one commenter says they received a DoorDash email on December 3, and a restaurant partner describes receiving a business notice. Others raise the possibility of staggered email delivery, postal or in-app notices, and differing legal notification duties; those are suggestions and speculation, not established explanations for any individual missing notice. The thread scrutinizes the qualifier 'as required' in DoorDash's statement.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50795410",
+      "id": "50795410",
+      "kind": "ask",
+      "score": 595,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50795410"
+        }
+      ],
+      "story": "The poster says Have I Been Pwned alerted them that their personal information was in the October 2026 DoorDash breach, involving names, email addresses, phone numbers and physical addresses, but they could find no direct notification from DoorDash. They ask whether other affected HN users first learned of it from HIBP and what DoorDash means by saying it notified affected users 'as required.' HIBP's breach list shows about 273.9 million affected addresses; the post's notification experience is the author's own account, not evidence that no notices were sent.",
+      "submittedAt": "2026-12-07T14:06:55Z",
+      "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?"
+    },
+    "50796504": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including the poster's clarifications and opposing examples.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original Ask HN text read through the Algolia item; no external story URL.",
+          "status": "text-post"
+        }
+      },
+      "comments": 448,
+      "discussion": "Commenters divide over what counts as an AI skill. Some agree that elaborate workflow rituals may waste effort with strong models, while others point to choosing suitable tasks, supplying context, recognizing bad output and judging when not to use AI as substantial skills. A reply distinguishes frontier-model quality from improving weaker or cheaper models through tools and orchestration; the poster clarifies they mean quality beyond baseline domain expertise and repeatedly asks for concrete examples of workflows that improve it.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50796504",
+      "id": "50796504",
+      "kind": "ask",
+      "score": 505,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50796504"
+        }
+      ],
+      "story": "After colleagues shared AI workflows, the poster argues that the quality of AI-assisted software work is largely determined by the user's domain knowledge and the model's ability, not elaborate wikis, skills, graph databases or project-management scaffolding. They allow that basic context and personal workflow matter and ask whether an additional distinct 'AI skill' meaningfully improves the final result. This is an observation and question about their workplace, not a measured comparison of tooling.",
+      "submittedAt": "2026-12-07T15:39:06Z",
+      "title": "Ask HN: Is AI \"Skill\" Irrelevant?"
+    },
+    "50797973": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including prominent top-level responses and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original Ask HN text read through the Algolia item; no external story URL.",
+          "status": "text-post"
+        }
+      },
+      "comments": 915,
+      "discussion": "Most respondents say learning remains valuable for deciding what to build, recognizing failures and maintaining the difficult parts a quick clone misses. Several distinguish copying an existing product from discovering a useful problem and designing a reliable solution, while others report that AI helps them learn faster. A less reassuring strand acknowledges uncertainty about future marketable skills and argues that some small apps can already be made quickly, but commenters disagree on whether such one-shot output meets business-quality standards.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50797973",
+      "id": "50797973",
+      "kind": "ask",
+      "score": 1026,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50797973"
+        }
+      ],
+      "story": "The poster spent about three years and 3,100 hours building a time-tracking app and describes learning offline synchronization, time zones, IndexedDB and cross-tab state along the way. A Reddit user mocked that effort and returned a broken AI-generated clone within minutes, prompting the poster to ask whether learning to build software still makes career sense if AI can eventually create more complete apps. They explicitly acknowledge the clone was broken and that finishing a product's last portion is hard; the post is a personal career question, not proof that the app was replaced.",
+      "submittedAt": "2026-12-07T17:37:36Z",
+      "title": "Ask HN: Is learning a waste of time?"
+    },
+    "50798828": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including the author's substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text read; no external story URL, but its linked first-person essay at susam.net/msc-maths.html was opened and reviewed.",
+          "status": "text-post"
+        }
+      },
+      "comments": 170,
+      "discussion": "Readers congratulate the author and discuss studying mathematics for its own sake later in life. In replies, Pal explains that modules could be selected individually, fees were charged per module, prior engineering mathematics helped but gaps had to be filled, and the degree was unrelated to their job. Other commenters ask about prerequisites, exam arrangements and the possibility of similarly flexible remote degrees; the earlier HN commenter who inspired Pal also joins the conversation about demanding mathematics exams.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50798828",
+      "id": "50798828",
+      "kind": "ask",
+      "score": 1281,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50798828"
+        }
+      ],
+      "story": "Susam Pal thanks an HN commenter whose description of an Open University mathematics master's program inspired them to enroll six years earlier. While working full time, they took one module a year and completed the MSc with Distinction in 2026. Their linked account describes analytic number theory, calculus of variations, coding theory, Galois theory and a dissertation in algebraic graph theory; they characterize the work as a demanding but rewarding hobby rather than a career requirement.",
+      "submittedAt": "2026-12-07T18:46:09Z",
+      "title": "Thank You HN: Six Years of Mathematics"
+    },
+    "50798894": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including maker's explanation, critical cost reports and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked app and its detailed How it works page opened; results were not validated as financial advice or checked against individual cost data.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 101,
+      "discussion": "Readers suggest pensions from multiple countries, city-level costs, visa and tax rules, healthcare costs in old age and more realistic local prices; some say the site's figures are too low for places they know. The maker acknowledges city-level data would be a harder problem and describes the tool as deliberately simplified. Other commenters discuss the social and housing effects of relocating retirees, while some share surprising country suggestions from the map. The thread treats its outputs as prompts for exploration rather than reliable personal retirement plans.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50798894",
+      "id": "50798894",
+      "kind": "show",
+      "score": 133,
+      "sourceUrl": "https://wheretoretire.app",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://wheretoretire.app"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50798894"
+        }
+      ],
+      "story": "Where to Retire is an exploratory map that estimates where a person's savings might support them through a chosen planning age. Users enter savings, age, current country and optional monthly spending; the app maps countries using an estimate of comparable local spending and a year-by-year savings drawdown. Its methodology uses World Bank household-spending estimates, a default 2% inflation-adjusted investment return and age 95 as the default horizon, then ranks feasible countries using development, stability, happiness and healthcare indicators. The maker calls the estimates rough: visas, taxes, local variation and important individual costs are not fully modeled.",
+      "submittedAt": "2026-12-07T18:50:29Z",
+      "title": "Show HN: A map of where your savings would last a lifetime"
+    },
+    "50799160": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including maker's top-level explanation and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked interactive site opened and its visible narrative read; technical details supplemented by the maker's HN comment.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 112,
+      "discussion": "Many readers praise the visual design, playful domain revival and smooth scroll-driven presentation, and a reader reports it working in Ladybird on old hardware. The maker explains the shirt and technical approach and says HN traffic arrived quickly. A critical strand dislikes the site's prose and suspects AI-assisted writing, while others compare its look with older games and share memories of dormant technology domains and shirts.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50799160",
+      "id": "50799160",
+      "kind": "show",
+      "score": 546,
+      "sourceUrl": "https://defyallchallenges.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://defyallchallenges.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50799160"
+        }
+      ],
+      "story": "After buying a $3 Visual Studio 2008 T-shirt at a thrift store, the maker found that its printed URL, defyallchallenges.com, was unregistered and acquired it. The revived site is a scrolling, retro-styled 3D account of Microsoft's 2007 Visual Studio 'Defy All Challenges' campaign, the shirt and the domain's later history. The maker's HN comment describes using Vite, three.js and a shared shader for a PlayStation-era visual style; the site expressly says it is unaffiliated with Microsoft.",
+      "submittedAt": "2026-12-07T19:11:24Z",
+      "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it"
+    },
+    "50802204": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50802204, top-level comments and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original https://twitter.com/__alpoge__/status/2130080183470411888 returned HTTP 403; official publish.twitter.com/oembed returned only a truncated excerpt and a Nitter mirror failed. Do not treat claimed proofs as established.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 764,
+      "discussion": "HN commenters treated the claimed scope—especially abc and Vojta—as potentially momentous but asked for proofs, reproducibility and details of the human/model process. Replies disputed whether compute access or mathematical expertise drove the work and whether model-assisted breakthroughs should be credited to the researcher or the model. One commenter listed further claims purportedly present in Lean files, while another replied that no actual proofs had been published there; the discussion itself does not verify the conjectures or resolve the publication question.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50802204",
+      "id": "50802204",
+      "kind": "story",
+      "score": 788,
+      "sourceUrl": "https://twitter.com/__alpoge__/status/2130080183470411888",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://twitter.com/__alpoge__/status/2130080183470411888"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50802204"
+        }
+      ],
+      "story": "The full linked X post from mathematician Levent Alpöge was inaccessible (HTTP 403). X's official oEmbed confirms only a truncated opening in which he says that he and an unnamed colleague, using Claude heavily, obtained results on the abc conjecture, effective Roth, effective Mordell and Vojta; it does not expose the complete claim or proofs. The selected HN headline describes these as claimed proofs, which should not be conflated with independently checked or accepted theorems.",
+      "submittedAt": "2026-12-07T23:34:06Z",
+      "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures"
+    },
+    "50802246": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50802246, 15 top-level comments and substantive replies: https://hn.algolia.com/api/v1/items/50802246.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Reviewed original HN author text and https://getfrostbyte.dev/?via=hn. Pricing and product scope are founder/site descriptions, not a purchase or account test.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 39,
+      "discussion": "Much of the thread questioned whether teams could build their own tracker with coding agents or why they should pay for a less feature-rich alternative to Linear, Trello or Jira. The founder argued that maintaining an internal tool consumes time, that fewer features are intentional, and that user requests feed directly into the backlog; they clarified flat plan pricing and project limits in replies. Constructive feedback asked for a lighter theme, clearer support expectations, more flexible views and automation of feedback intake. A small-team Linear user suggested emphasizing maintained integration and adaptable work views rather than merely avoiding manual request entry.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50802246",
+      "id": "50802246",
+      "kind": "show",
+      "score": 57,
+      "sourceUrl": "https://getfrostbyte.dev/?via=hn",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://getfrostbyte.dev/?via=hn"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50802246"
+        }
+      ],
+      "story": "Frostbyte is a solo-built project tracker for small software teams working with coding agents. Its creator describes a compact workflow for capturing ideas, organizing tasks into releases and turning user feedback into planned changes; Claude Code, Codex and other MCP clients can read or update planning data. The site offers an interactive sample project. The founder says the agent sees plan data rather than source code unless GitHub integration is connected, and describes a one-project free tier and paid plans. It is a hosted planning product, not a code-execution environment.",
+      "submittedAt": "2026-12-07T23:38:36Z",
+      "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code"
+    },
+    "50803342": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50803342, 13 top-level comments and substantive replies: https://hn.algolia.com/api/v1/items/50803342.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Reviewed https://postbirdapp.com/ and https://github.com/Paxa/postbird; site performance figures are self-reported.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 22,
+      "discussion": "Readers compared Postbird with Beekeeper Studio, Postico, TablePlus, DataGrip and other clients, and asked for pasted connection strings, production read-only connections and clearer safeguards. In a reply about its footprint, the author described a roughly 50 MB package, HTML templates instead of a heavier React interface, and Bun rather than Node, while acknowledging a native UI could be faster. A commenter pointed to the project's older GitHub repository when another could not reach the newly registered site. The thread did not establish answers to every requested connection-format feature.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50803342",
+      "id": "50803342",
+      "kind": "show",
+      "score": 82,
+      "sourceUrl": "https://postbirdapp.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://postbirdapp.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50803342"
+        }
+      ],
+      "story": "Postbird is an open-source PostgreSQL desktop GUI for macOS, Windows and Linux, presented as a relatively small, fast alternative to heavier database clients. Its site and repository describe table browsing and inline editing, SQL queries, JSONB inspection, foreign-key navigation, monitoring and an optional SQL assistant. The current project describes its TypeScript interface on Electrobun and Bun, with OS webviews; its memory and launch-time figures are developer claims rather than measurements reproduced here.",
+      "submittedAt": "2026-12-08T01:55:52Z",
+      "title": "Show HN: Postbird – Lightweight Postgres GUI for Mac, Linux and Windows"
+    },
+    "50805617": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including top-level comments and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text read; no external story URL. Its linked 2016 and 2018 HN posts were also opened.",
+          "status": "text-post"
+        }
+      },
+      "comments": 260,
+      "discussion": "Readers largely respond with encouragement and accounts of their own struggles with depression, burnout, ADHD assessment and treatment; some emphasize that seeking help can be difficult or expensive and that experiences with medication differ. A separate strand debates the prospects for junior engineers in an AI-assisted workplace, including who will become senior engineers if firms stop training entrants. Several commenters focus on the value of giving candidates a chance and paying forward the support the author received.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50805617",
+      "id": "50805617",
+      "kind": "ask",
+      "score": 1545,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50805617"
+        }
+      ],
+      "story": "A developer revisits a 2016 Ask HN post written after graduating, struggling to find work and experiencing depression, and a 2018 update after more than 250 applications led to a job and a more stable life. Now a staff engineer who hires and mentors juniors, the author says they eventually sought medical help and were diagnosed with ADHD and mild depression. They thank people who offered practical advice and kindness, and argue that AI tools make mentoring junior engineers more important rather than eliminating the need for them.",
+      "submittedAt": "2026-12-08T08:17:34Z",
+      "title": "Tell HN: Ten years ago I asked HN for help"
+    },
+    "50807502": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50807502, 16 top-level comments and substantive nested replies: https://hn.algolia.com/api/v1/items/50807502.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Reviewed original HN author text, https://github.com/riseandignite/minimail and its SECURITY.md; did not authorize Gmail or run the client.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 35,
+      "discussion": "The main objections concerned Gmail-only support, privacy and agent prompt injection. The author confirmed use of the official Gmail API with each user's OAuth client, said AI processing is optional and acknowledged that an agent with shell access may bypass a denied send tool. A commenter asked whether inbox content could instruct an agent to send mail; the author said built-in tagging and summaries run without tools but did not claim a full security boundary for connected agents. Requests for bulk unsubscribe and grammar correction elicited author replies saying these features were added; the repository's security document explicitly warns that untrusted mail can still influence a shell-capable agent.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50807502",
+      "id": "50807502",
+      "kind": "show",
+      "score": 54,
+      "sourceUrl": "https://github.com/riseandignite/minimail",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/riseandignite/minimail"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50807502"
+        }
+      ],
+      "story": "Minimail is a free, open-source local Gmail client that combines several accounts in one inbox and optionally exposes search, drafting and sending to Claude Code, Codex or other MCP agents. Its README describes plain-text reading, unloaded sender images, snoozing and unsubscribe tools, with Claude CLI handling requested summaries, tags and drafts. It uses a user-created Google OAuth client rather than IMAP, and presently targets Gmail rather than other mail providers. Mail remains between the local app and Google except when the user enables or invokes Claude features, which send relevant content to Anthropic.",
+      "submittedAt": "2026-12-08T12:47:36Z",
+      "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents"
+    },
+    "50807506": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including capture and rendering replies from the maker.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Linked SuperSplat scene opened and its description read; interactive render was accessible but visual quality was not independently measured.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 33,
+      "discussion": "Commenters focus on the wings' iridescence, close-up detail and view-dependent reflections. In replies, the maker describes diffuse light plus a sharper source, underexposing to avoid clipping the blue, and quality differences when compressing spherical-harmonic data for the web or using different renderers. They explain that this specimen used focus shifts rather than moving the camera and that the viewer can work in VR with enough processing power. Some report strong mobile performance, while one notes a view-reset issue and another argues that the mostly flat butterfly is not the strongest demonstration of splatting geometry.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50807506",
+      "id": "50807506",
+      "kind": "show",
+      "score": 196,
+      "sourceUrl": "https://superspl.at/scene/5a0f9818",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://superspl.at/scene/5a0f9818"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50807506"
+        }
+      ],
+      "story": "The linked SuperSplat scene is an interactive Gaussian-splat capture of a blue Morpho didius butterfly. Its maker says the model was trained with Postshot from 178 viewpoints and roughly 60 focus-stacked images per viewpoint, with OpenFocus used for stacking. The HN submission also links other Morpho species and a separate account of the capture setup; the scene itself supplies the capture figures and credits a specimen sponsor.",
+      "submittedAt": "2026-12-08T12:47:49Z",
+      "title": "Show HN: Gaussian Splat of a Blue Morpho Didius"
+    },
+    "50808369": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including practical suggestions and replies; no medical diagnosis inferred.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text read; no external story URL.",
+          "status": "text-post"
+        }
+      },
+      "comments": 137,
+      "discussion": "Suggestions include written checklists, a pocket notebook, visualizing a task's steps, keeping a log of mistakes and examining recurring causes, and building habits that make recovery from errors easier. Several commenters suggest considering an ADHD assessment after the poster says they suspect it, while another warns that the sparse description does not justify jumping to that conclusion. Replies also distinguish the unrealistic goal of never making mistakes from learning, adjusting processes and working more deliberately.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50808369",
+      "id": "50808369",
+      "kind": "ask",
+      "score": 109,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50808369"
+        }
+      ],
+      "story": "The poster says they frequently overlook small details that can create large problems across many areas of life. Slowing down reduces speed too much, and they ask whether others have dealt with the trade-off and where to look for help. The short post supplies no concrete examples or diagnosis.",
+      "submittedAt": "2026-12-08T13:59:44Z",
+      "title": "Ask HN: How do I make less mistakes?"
+    },
+    "50808749": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including the poster's replies and practical and economic counterpoints.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original Ask HN text read through the Algolia item; no external story URL.",
+          "status": "text-post"
+        }
+      },
+      "comments": 644,
+      "discussion": "Respondents commonly recommend narrowing projects, dropping the pressure to follow every new tool, taking time away from screens and physical activity. Several suggest building for one's own needs or a small local audience rather than seeking mass attention; replies debate whether niche software can support a livelihood when making software becomes cheaper. Others describe workplace AI pressure and long-term financial constraints, and the poster engages with suggestions to focus during a holiday break and to write or build for oneself.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50808749",
+      "id": "50808749",
+      "kind": "ask",
+      "score": 1142,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50808749"
+        }
+      ],
+      "story": "The poster says AI-assisted coding makes it easier to turn ideas into software but also leaves them burned out by rapid change, an abundance of possible projects and a struggle to win attention for anything they build. They ask whether others share that combination of excitement, overload and distribution anxiety, and what coping strategies they use. The post does not claim a diagnosed condition or establish that nobody wants the projects.",
+      "submittedAt": "2026-12-08T14:25:02Z",
+      "title": "Ask HN: I'm burned out"
+    },
+    "50809071": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50809071, top-level comments and replies including a comment by the essay's author.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read the selected LessWrong cross-post at https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end and the author's original at https://www.oblomovka.com/wp/2026/12/03/donald-knuth-near-the-end/; one transient browser navigation landed on an unrelated page, then the selected link was checked successfully.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 677,
+      "discussion": "HN commenters repeatedly objected to the original essay title's implication that Knuth was dying; a reply from author Danny O'Brien welcomed the less misleading HN title. Readers pointed to the lecture recording, debated whether a flood of AI-assisted error reports helps or burdens the person checking each one, and discussed the difference between genuine mathematical corrections and low-value generated submissions. Others reflected on Knuth's relationship to AI and the future of human programming, with one reply quoting the essay's account of a scholar using an agent to suggest a fix.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50809071",
+      "id": "50809071",
+      "kind": "story",
+      "score": 1107,
+      "sourceUrl": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50809071"
+        }
+      ],
+      "story": "Danny O'Brien's eyewitness essay about Donald Knuth's lecture recounts Knuth moving from skepticism of LLM-generated work to receiving an accelerating stream of AI-assisted error reports and solutions to exercises in The Art of Computer Programming. The author says Knuth suspended his $2.56-per-error bounty as reports multiplied, and describes a potentially more fundamental proof correction discussed with other scholars. The essay is explicitly personal and impressionistic; its 'near the end' title reflects the author's reflection on Knuth's long unfinished project, not a report that Knuth is dying.",
+      "submittedAt": "2026-12-08T14:48:53Z",
+      "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”"
+    },
+    "50810882": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50810882, top-level comments and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read the original Substack article at https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance; distinguish the author's claims about draft negotiations from adopted law.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 474,
+      "discussion": "HN participants expressed privacy and surveillance concerns, but one substantive commenter challenged the article's claim that Parliament had been bypassed: its rapporteur can negotiate a compromise, which still must be approved by the full Parliament. Replies debated whether the issue maps onto a left-right party split, whether client-side scanning could happen in apps or operating systems despite end-to-end encryption, and whether proposed safeguards or later reviews would limit function creep. The thread does not establish that the draft became law.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50810882",
+      "id": "50810882",
+      "kind": "story",
+      "score": 1077,
+      "sourceUrl": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50810882"
+        }
+      ],
+      "story": "Thomas Fazi argues that an emerging EU negotiation over child-sexual-abuse-material detection could permit administrative, rather than judicial, orders for broad scanning of private communications. He cites an Irish Council presidency briefing and a leaked draft, says end-to-end-encrypted communications are nominally excluded but client-side scanning is not expressly ruled out, and contrasts the proposal with the European Parliament's earlier narrower mandate. The piece is advocacy based on reported negotiating texts, not an enacted EU law or a final legislative vote; the article was published ahead of a December 8 trilogue.",
+      "submittedAt": "2026-12-08T16:59:41Z",
+      "title": "The EU is sneaking Chat Control through the backdoor"
+    },
+    "50810966": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50810966, top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read Google's December 8 announcement at https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 591,
+      "discussion": "HN responses ranged from admiration for improved image editing and a user-reported coherent zipper-merge diagram to concern that increasingly plausible synthetic imagery erodes trust. A commenter corrected Google's phrase that the model fills in what was hidden behind separated layers: it generates a plausible guess rather than recovering missing information. Others compared local image models, noted that availability can lag announcements across Google products, and favored code-backed SVG or Blender assets for reproducible, tweakable results.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50810966",
+      "id": "50810966",
+      "kind": "story",
+      "score": 1309,
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50810966"
+        }
+      ],
+      "story": "Google introduced Nano Banana 3 as an image-generation and editing model with object-level edits, layered images, transparent backgrounds, more stable subjects across iterations, font and hex-color controls, editable SVG text and scene effects, and native 1K/2K output with 4K/8K upscaling options. Google says availability varies across Gemini, AI Studio/API, Flow, Workspace and partner integrations, and that generated or edited images carry SynthID watermarks and C2PA credentials. These are Google's product claims rather than independently established performance results.",
+      "submittedAt": "2026-12-08T17:03:55Z",
+      "title": "Nano Banana 3"
+    },
+    "50812260": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50812260, top-level comments and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original https://twitter.com/ID_AA_Carmack/status/2130364067005251907 returned HTTP 403; official publish.twitter.com/oembed returned only a truncated excerpt. X mirror attempts hit an anti-DDoS check. Do not treat the full post as reviewed.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 1353,
+      "discussion": "HN replies offered reasons for resisting AI beyond simple fear of new tools: potential job and wage losses, dependence on companies with different incentives, uncompensated use of creators' work, environmental and infrastructure costs, and degradation of online content. Some said Carmack's wealth and access to AI obscure those risks, while others countered that technological improvements can produce cheaper or better software and that disruption has accompanied earlier inventions. Several argued that a tool's increased capability is not automatically a social gain and questioned who receives the benefits.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50812260",
+      "id": "50812260",
+      "kind": "story",
+      "score": 521,
+      "sourceUrl": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50812260"
+        }
+      ],
+      "story": "The full linked John Carmack X post was inaccessible (HTTP 403). X's official oEmbed exposed only its opening, in which Carmack says he is curious about anti-AI motivations and suggests that people who feel economically threatened may engage in motivated reasoning; the embed truncates the rest of his argument. The HN thread quotes another passage presenting displacement of skills as a cost of progress, but the entire original post and its context could not be verified directly.",
+      "submittedAt": "2026-12-08T18:25:27Z",
+      "title": "I am curious about the anti-AI motivations"
+    },
+    "50820868": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including top-level recommendations and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text read; no external story URL.",
+          "status": "text-post"
+        }
+      },
+      "comments": 243,
+      "discussion": "Recommendations include Strunk and White's The Elements of Style, Joseph Williams's Style: Lessons in Clarity and Grace, William Zinsser's On Writing Well, Refactoring English, Writing for Developers and Barbara Minto's Pyramid Principle. Commenters also suggest studying good technical artifacts such as standards and datasheets, reading across authors and genres, drafting repeatedly, cutting and reorganizing prose, and obtaining feedback. Replies caution against treating any style book as a rigid rule and differ on whether literary models or domain-specific technical examples are more useful.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50820868",
+      "id": "50820868",
+      "kind": "ask",
+      "score": 411,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50820868"
+        }
+      ],
+      "story": "The poster asks for books, courses, sites and examples that can help someone write clear technical articles for engineers, stakeholders and general readers without adopting the uniform style they associate with AI-generated or AI-edited text. They are looking for more specific guidance than simply reading and writing often, and worry that search results increasingly mix human examples with machine-written material.",
+      "submittedAt": "2026-12-09T10:29:58Z",
+      "title": "Ask HN: What are the best resources/examples for writing well?"
+    },
+    "50822944": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree read, including counterarguments and replies on capture and the cut-off post.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN post and its clarification edit read; no external story URL. The uncompleted first paragraph was not silently reconstructed.",
+          "status": "text-post"
+        }
+      },
+      "comments": 783,
+      "discussion": "Many commenters develop the regulatory-capture hypothesis: compliance and certification rules could impose costs on smaller competitors while larger model providers secure a moat. Others push back that executives might sincerely believe their warnings, or distinguish uncertainty about AI capabilities from distrust of corporate lobbying. Replies debate whether economic incentives and AI adoption justify the rhetoric; several readers first ask the poster to finish the truncated text, after which the author supplies the intended phrase in an edit.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50822944",
+      "id": "50822944",
+      "kind": "ask",
+      "score": 843,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50822944"
+        }
+      ],
+      "story": "The poster questions why AI executives' warnings and calls for regulation receive so much credence, arguing that incumbents may seek rules that entrench their position rather than merely protect the public. The original HN text was accidentally cut off mid-word; the author's edit apologizes and identifies regulatory capture as the intended concluding thought. It is an argument about possible incentives, not documentation of any specific executive's motive or proposed regulation.",
+      "submittedAt": "2026-12-09T14:23:33Z",
+      "title": "Why are we taking AI executives seriously?"
+    },
+    "50826306": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50826306, including technical top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read Soghoian's original December 9 essay at https://soghoian.net/blog/internet-needs-new-locks/; its security judgments are attributed opinions.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 533,
+      "discussion": "Technically informed HN replies challenged the article's skepticism toward ML-KEM and asked which independent cryptographers actually recommend alternatives. Commenters discussed the much larger signatures and poorer protocol fit of hash-based SLH-DSA, contrasted document or software signing with TLS and SSH, and noted that larger keys and hybrid handshakes impose bandwidth, packet-size and computation costs. Others distinguished certificate signatures from key exchange in harvest-now-decrypt-later risk and criticized the essay's phrasing or possible LLM editing.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50826306",
+      "id": "50826306",
+      "kind": "story",
+      "score": 1283,
+      "sourceUrl": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://soghoian.net/blog/internet-needs-new-locks/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50826306"
+        }
+      ],
+      "story": "Christopher Soghoian argues that recent AI-assisted cryptanalysis disclosures and NSA's December 2 migration advice warrant larger security margins when replacing public-key cryptography. He criticizes undisclosed details and restrictions on AI-assisted research, invokes the NSA's history with compromised standards, and favors independent scrutiny and more conservative post-quantum options rather than treating the agency's approved list as sufficient. His interpretations of which current curves are weakened, and his preferences among candidate algorithms, should not be mistaken for a public technical disclosure of the underlying attacks.",
+      "submittedAt": "2026-12-09T18:16:47Z",
+      "title": "The internet needs new locks. Don't let NSA pick them"
+    },
+    "50826766": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50826766, top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original https://twitter.com/i/trending/2130681329087906197 returned X HTTP 403. Read the accessible secondary report https://torrentfreak.com/anthropic-ceo-admitted-approving-libgen-torrenting-music-publishers-say/ and located its cited court-filing PDF, but did not extract the filing; do not present the original X story as reviewed.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 663,
+      "discussion": "HN readers linked the court filing and an accessible TorrentFreak article, and debated personal liability, copyright rules, the difference between acquiring training data and distributing model weights, and consistency between closed-model policy and the use of pirated sources. One reader corrected the headline's temporal implication: the cited approval includes activity while Amodei was at OpenAI, before Anthropic existed. Speculation about what he later approved at Anthropic and whether legal settlements hinder new entrants was not established by the thread.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50826766",
+      "id": "50826766",
+      "kind": "story",
+      "score": 1132,
+      "sourceUrl": "https://twitter.com/i/trending/2130681329087906197",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://twitter.com/i/trending/2130681329087906197"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50826766"
+        }
+      ],
+      "story": "The linked X trending page was inaccessible, so its own text could not be reviewed. A separately accessible TorrentFreak report quotes an amended music-publishers' complaint as saying Dario Amodei and Benjamin Mann admitted that Amodei approved obtaining LibGen by torrenting; the complaint also alleges related activity during their OpenAI period. The publishers are attempting to revive a direct-infringement claim against Amodei after an earlier dismissal with leave to amend. These are allegations and reported admissions in litigation, not a judicial finding that Amodei is personally liable; the figure of five million books in the HN title was not independently confirmed from the blocked X page.",
+      "submittedAt": "2026-12-09T18:43:50Z",
+      "title": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say"
+    },
+    "50833907": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50833907, eight top-level comments and substantive replies: https://hn.algolia.com/api/v1/items/50833907.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Reviewed full article at https://awill.co/uwb-pt1; its simplified numerical examples are presented as the author's teaching model, not an independent radio measurement.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 19,
+      "discussion": "Several readers working on positioning systems found the visual explanation useful. A hardware-focused branch discussed a low-cost four-channel UWB chip and whether antenna arrays could estimate angle as well as distance; a nested reply flagged limited access to FiRa-compatible implementations beyond certain vendors. Another branch asked for access to raw physical-layer signals to build custom protocols, with a reply explaining that inexpensive UWB chips do not expose SDR-like IQ samples. An engineer recounted a train-positioning prototype and practical propagation difficulties, adding application context to the tutorial.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50833907",
+      "id": "50833907",
+      "kind": "show",
+      "score": 66,
+      "sourceUrl": "https://awill.co/uwb-pt1",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://awill.co/uwb-pt1"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50833907"
+        }
+      ],
+      "story": "This interactive introduction to ultra-wideband radio builds an intuition for short pulses by combining wave frequencies and comparing time-domain and frequency-domain views. The author explains why broader bandwidth permits shorter pulses, sketches a roughly 8 GHz carrier and 500 MHz channel as a teaching example, and connects pulse timing to short-range ranging and positioning. Sliders and visualizations show how clipping a signal broadens its spectrum and why a practical transmitter shapes the envelope rather than switching an ideal wave instantaneously.",
+      "submittedAt": "2026-12-10T05:26:16Z",
+      "title": "Show HN: Ultra-wideband pt. 1 – how it works"
+    },
+    "50836021": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50836021, top-level comments and substantive replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read Cloudflare's original December 10 announcement at https://blog.cloudflare.com/1111-withdrawal-from-belgium/.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 694,
+      "discussion": "HN commenters worried about households, networks and embedded devices configured with 1.1.1.1, as well as a fragmented internet driven by copyright enforcement. A dispute in the replies concerned Cloudflare's characterization of geographic filtering: one reader thought it was a business choice, while another explained that a DNS query does not carry a reliable client country and per-country answers differ from blocking clients by geolocated IP. Readers suggested alternative resolvers, questioned whether they would face similar orders, and discussed the limited effectiveness and collateral damage of DNS-level blocking.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50836021",
+      "id": "50836021",
+      "kind": "story",
+      "score": 1140,
+      "sourceUrl": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50836021"
+        }
+      ],
+      "story": "Cloudflare announced that its public 1.1.1.1 DNS resolver would stop answering queries from Belgian-geolocated IP addresses on January 2, 2027, following a Brussels commercial court order sought by DAZN and The 12th Player to block allegedly infringing sites. It says noncompliance could cost €100,000 a day, it has appealed, and implementing country-specific blocking inside its global resolver is unacceptable and more onerous than withdrawal. Cloudflare warns that users and hard-coded devices relying on 1.1.1.1 may lose name resolution; its WARP and Zero Trust services are distinct and unaffected. This is an announced future action, not a shutdown already completed on the issue date.",
+      "submittedAt": "2026-12-10T10:10:33Z",
+      "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium"
+    },
+    "50837118": {
+      "availability": {
+        "discussion": {
+          "note": "Read the Algolia HN item 50837118, top-level comments and substantive replies; claims of wider impact remain unverified.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Read the maintainer's original blog post and its displayed transaction examples at https://hyperknot.com/blog/github-sponsors-fee-bug/.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 830,
+      "discussion": "HN readers sought a GitHub investigation, reimbursement and an accounting of whether other sponsors were affected. Several speculated that donation and fee variables had been swapped, but others warned that a blanket claim about all GitHub Sponsors payouts does not follow from one project's records; one donor said a different contribution appeared normal. Replies distinguished a coding error from the financial reconciliation that should have revealed it, and debated whether donor privacy explains why recipients cannot readily contact one-time sponsors.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50837118",
+      "id": "50837118",
+      "kind": "story",
+      "score": 2999,
+      "sourceUrl": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50837118"
+        }
+      ],
+      "story": "OpenFreeMap maintainer Zsolt Ero says GitHub Sponsors paid his project $60 on a $1,000 one-time organizational sponsorship, exactly the stated 6% processing fee, rather than the donation less fees. His transaction export shows the same pattern on other organizational gifts, while he says personal one-time gifts totaling more than $4,200 yielded no payout; one donor's receipt showed the full $1,060 charge. He estimates roughly $5,400 in one-time sponsorships was retained as fees and asks other maintainers to compare activity records with payout exports. These are the maintainer's findings, not a published GitHub postmortem.",
+      "submittedAt": "2026-12-10T12:11:35Z",
+      "title": "GitHub Sponsors took a $1k fee on a $1k donation"
+    },
+    "50840177": {
+      "availability": {
+        "discussion": {
+          "note": "Algolia item tree reviewed, including examples, counterexamples and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN text read; no external story URL.",
+          "status": "text-post"
+        }
+      },
+      "comments": 137,
+      "discussion": "Commenters point to companies in YC's Summer 2026 directory that do not foreground AI, although a reply notes that one cited example does mention it. Several distinguish AI as a product category from using AI somewhere in operations and advise explaining the startup's specific advantage rather than defining it as 'non-AI.' Others debate investor fashion and whether a physical-world venture can find backing; a commenter argues that YC seeks teams with plausible routes to large businesses rather than selecting only AI ideas, but no official admissions decision is documented in the thread.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50840177",
+      "id": "50840177",
+      "kind": "ask",
+      "score": 137,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50840177"
+        }
+      ],
+      "story": "A founder considering another Y Combinator application asks whether YC still accepts startups whose product is not AI-based. Their idea concerns a physical-world workplace hospitality problem, while YC's news, social posts and requests for startups appear to them increasingly focused on AI. The post asks about fit; it does not establish an official YC admissions policy.",
+      "submittedAt": "2026-12-10T16:14:23Z",
+      "title": "Does YC still accept non-AI startups since most of the hype is all about AI?"
+    },
+    "50840628": {
+      "availability": {
+        "discussion": {
+          "note": "Reviewed Algolia HN item 50840628, 14 top-level comments and substantive replies: https://hn.algolia.com/api/v1/items/50840628.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "No external URL in selected HN item. Reviewed original HN post and its linked results/methodology at https://benchmarks.cekura.ai/speech-to-speech/eq. HN launch text cites 280 conversations; the accessed page reports 282 calls, so no precise call total is asserted in the story paragraph.",
+          "status": "text-post"
+        }
+      },
+      "comments": 37,
+      "discussion": "Readers challenged how subjective emotional ratings were handled, asking about multiple annotators and agreement; the founder said there were multiple raters and a deliberately simple rubric but did not give an agreement statistic in that reply. Another asked whether speech-to-text pipelines discard tone before the model sees it; the founder argued end-user outcomes matter, while a reply said architecture still matters when interpreting the 2% result. Further comments raised accented English, potential manipulation by emotionally adaptive sales agents, and the risk of substituting AI for human support. These are concerns and questions, not settled findings of the benchmark.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50840628",
+      "id": "50840628",
+      "kind": "show",
+      "score": 69,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50840628"
+        }
+      ],
+      "story": "Cekura introduced CK-EQ, an emotional-intelligence benchmark for voice agents completing live caller tasks. The founder's HN text describes paid US English speakers acting emotional scenarios across finance, healthcare, sales and assistant roles, with human annotators rating whether agents recognized feelings and adjusted their responses. The posted result says agents responded to emotion conveyed solely by tone in about 2% of cases, versus near-universal recognition when stated in words. The linked methodology and leaderboard provide scenario and scoring details; these results describe this particular vendor-run evaluation, not a general proof of model emotional ability.",
+      "submittedAt": "2026-12-10T16:47:56Z",
+      "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI"
+    }
+  },
+  "revision": 1,
+  "scheduledAt": "2026-12-11T08:00:00Z",
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": "votes",
+      "itemIds": [
+        "50837118",
+        "50810966",
+        "50772169",
+        "50826306",
+        "50775641",
+        "50783703",
+        "50836021",
+        "50826766",
+        "50809071",
+        "50810882"
+      ],
+      "qualifyingCount": 6431
+    },
+    {
+      "id": "comments",
+      "itemIds": [
+        "50812260",
+        "50802204",
+        "50762585",
+        "50794287",
+        "50760374",
+        "50792816",
+        "50783316",
+        "50787397",
+        "50764235",
+        "50770970"
+      ],
+      "qualifyingCount": 6431
+    },
+    {
+      "id": "ask",
+      "itemIds": [
+        "50797973",
+        "50822944",
+        "50808749",
+        "50796504",
+        "50805617",
+        "50820868",
+        "50795410",
+        "50798828",
+        "50840177",
+        "50808369"
+      ],
+      "qualifyingCount": 252
+    },
+    {
+      "id": "show",
+      "itemIds": [
+        "50799160",
+        "50762625",
+        "50807506",
+        "50788058",
+        "50792969",
+        "50798894",
+        "50782864",
+        "50772972",
+        "50803342",
+        "50774390",
+        "50840628",
+        "50833907",
+        "50777569",
+        "50765469",
+        "50802246",
+        "50807502"
+      ],
+      "qualifyingCount": 16
+    }
+  ],
+  "window": {
+    "end": "2026-12-11T08:00:00Z",
+    "start": "2026-12-04T08:00:00Z"
+  }
+}

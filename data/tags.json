@@ -162,6 +162,14 @@
       "slug": "operating-systems"
     },
     {
+      "label": "Photography",
+      "slug": "photography"
+    },
+    {
+      "label": "Physics",
+      "slug": "physics"
+    },
+    {
       "label": "Platform Governance",
       "slug": "platform-governance"
     },
@@ -184,6 +192,10 @@
     {
       "label": "Quantum Computing",
       "slug": "quantum-computing"
+    },
+    {
+      "label": "Religion",
+      "slug": "religion"
     },
     {
       "label": "Search Engines",
