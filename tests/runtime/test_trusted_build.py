@@ -85,7 +85,7 @@ class TrustedProcessTests(unittest.TestCase):
         # Real worker -> command(website_verify, own_group=False) -> helper -> Node.
         context_data = dict(issueId='2026-11-13', reviewedSha256='b'*64, commit='a'*40)
         evidence = dict(context_data, verified=True, production=True, https=True,
-                        manifestMatched=True, htmlSmokePassed=True, jsonMatched=True, cacheChecked=True,
+                        homepageLatestIssue='2026-11-13', issueSectionsPresent=True,
                         deploymentId='probe', url='https://twihn.com/issues/2026-11-13/')
         adapter = (
             'import sys,time,json,os;from pathlib import Path;'

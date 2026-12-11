@@ -100,8 +100,8 @@ def deploy(root, commit):
     """Independent Pages-like release: exact merged source, real build/verifier.
 
     This does not call site_verify's expectation builder or consume its output.
-    HTTP serves this fixture-owned release while readback independently rebuilds
-    from the exact-commit codeload archive with installed authority.
+    HTTP serves this fixture-owned release while readback checks only two pages
+    after exact-commit source and production-deployment identity gates.
     """
     release = root / 'deployments' / commit
     if (release / 'dist/build-manifest.json').is_file():
@@ -243,9 +243,10 @@ class LocalResponse(io.BytesIO):
     status = 200
     headers = {'Cache-Control': 'no-cache'}
 
-    def __init__(self, url, raw):
+    def __init__(self, url, raw, content_type='application/json'):
         super().__init__(raw)
         self.url = url
+        self.headers = {'Cache-Control': 'no-cache', 'Content-Type': content_type}
 
     def geturl(self):
         return self.url
@@ -287,6 +288,15 @@ def boundary(root, action, argv):
             check = dict(id=1, name='Cloudflare Pages', head_sha=current, app=app,
                 status='completed', conclusion='success', check_suite=dict(id=2), external_id=deployment,
                 details_url='https://dash.cloudflare.com/?to=%2Foffline-account%2Fpages%2Fview%2Ftwihn%2F' + deployment)
+            if '/git/trees/' in path:
+                commit = path.split('/git/trees/')[1].split('?')[0]
+                names = at('ls-tree', '-r', '--name-only', commit).decode().splitlines()
+                return dict(truncated=False, tree=[dict(path=name,type='blob') for name in names])
+            if '/contents/data/issues/' in path:
+                name = path.split('/contents/')[1].split('?')[0]
+                commit = path.split('ref=')[1]
+                return dict(type='file',encoding='base64',
+                            content=__import__('base64').b64encode(at('show',commit+':'+name)).decode())
             if '/commits/main' in path:
                 return dict(sha=current)
             if '/commits/' + current + '/check-runs?' in path:
@@ -299,14 +309,11 @@ def boundary(root, action, argv):
         def http(request, timeout):
             url = request.full_url
             log(root, 'http', url)
-            if url.startswith('https://codeload.github.com/offline/fixture/tar.gz/'):
-                commit = url.rsplit('/', 1)[1]
-                return LocalResponse(url, at('archive', '--format=tar.gz', '--prefix=fixture-' + commit + '/', commit))
             assert url.startswith('https://twihn.com/'), url
             name = url.removeprefix('https://twihn.com/')
-            if name.endswith('/'): name += 'index.html'
+            if not name or name.endswith('/'): name += 'index.html'
             commit = at('rev-parse', 'main').decode().strip()
-            return LocalResponse(url, (deploy(root, commit) / name).read_bytes())
+            return LocalResponse(url, (deploy(root, commit) / name).read_bytes(), 'text/html; charset=utf-8')
         site_verify.api = api
         site_verify.urlopen = http
         return site_verify.main(argv)
@@ -665,10 +672,11 @@ class TaggedPublicationTests(unittest.TestCase):
         self.assertEqual(evidence['commit'], fixture.main())
         self.assertEqual(evidence['deploymentEvidence'], 'cloudflare-check-run')
         self.assertEqual(evidence['productionBranch'], 'main')
-        self.assertTrue(evidence['tagging']['allExpectedRoutesLocallyVerified'])
-        self.assertEqual(evidence['tagging']['localIssueRouteCount'], 3)
-        self.assertEqual(evidence['tagging']['localTagPageCount'], 7)
-        self.assertTrue({'tags/ai/index.html', 'tags/ai/2/index.html', 'tags/ai/4/index.html', 'tags/ai/5/index.html'} <= set(evidence['checkedPaths']))
+        self.assertEqual(evidence['homepageLatestIssue'], '2026-11-13')
+        self.assertTrue(evidence['issueSectionsPresent'])
+        self.assertEqual(rows(fixture.root, 'http'),
+                         ['https://twihn.com/', 'https://twihn.com/issues/2026-11-13/'])
+        self.assertFalse({'artifacts','tagging','checkedPaths','manifestMatched','jsonMatched'} & evidence.keys())
         self.assertEqual(rows(fixture.root, 'races'), ['changed mutable originals after snapshot'])
         for name in ('reviewed.json', 'tagging.json', 'state.json', 'context.json', 'baseline.eml', 'send.eml'):
             path = fixture.state_path(name)

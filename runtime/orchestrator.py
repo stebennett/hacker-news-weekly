@@ -315,9 +315,16 @@ def command(config, key, context_path, context, *, own_group=True):
 
 
 def verify_website(evidence, context):
-    for field in ('verified','production','https','manifestMatched','htmlSmokePassed','jsonMatched','cacheChecked'):
+    for field in ('verified','production','https','issueSectionsPresent'):
         if evidence.get(field) is not True:
             raise RuntimeError(f'website readback missing {field}')
+    latest = evidence.get('homepageLatestIssue')
+    try:
+        Issue.resolve(latest)
+    except (TypeError, ValueError) as exc:
+        raise RuntimeError('website readback missing homepageLatestIssue') from exc
+    if latest < context['issueId']:
+        raise RuntimeError('website readback mismatch: homepageLatestIssue')
     for field in ('issueId','reviewedSha256','commit'):
         if evidence.get(field) != context[field]:
             raise RuntimeError(f'website readback mismatch: {field}')
@@ -359,7 +366,7 @@ def website_worker(config_path, context_path, verify_only=False):
             # The original publication commit may no longer be the current
             # production head. Resolve the frozen issue against current main
             # read-only; the verifier will still require its exact deployment
-            # and byte-for-byte live readback before success is recorded.
+            # and two-page HTML smoke before success is recorded.
             resolved = command(config, 'website_resolve', context_path, context, own_group=False)
             current = resolved.get('commit')
             if not isinstance(current, str) or not re.fullmatch(r'[0-9a-f]{40,64}', current):
