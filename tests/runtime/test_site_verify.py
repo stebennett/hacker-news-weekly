@@ -1,6 +1,7 @@
 import base64
 import gzip
 import io
+from html import escape
 import json
 from pathlib import Path
 import shutil
@@ -9,6 +10,8 @@ import tarfile
 import time
 import sys
 import tempfile
+import tracemalloc
+from typing import cast
 import unittest
 from unittest.mock import patch
 
@@ -33,18 +36,16 @@ class SiteReadbackTests(unittest.TestCase):
             for x in section['items']:
                 public['items'][x['id']]=dict(id=x['id'],title=x['title'],score=x['score'],comments=x['comments'],
                     submittedAt=x['created'],sourceUrl=x['url'],story=x['story'],discussion=x['discussion'])
-        self.html=b'<!doctype html><html>reviewed fixture</html>'
+        self.public=public
         data=json.dumps(public).encode()
-        self.tracked={'issues/2026-11-13/index.html':self.html,'data/issues/2026-11-13.json':data}
-        self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(b) for p,b in self.tracked.items()})).encode()
         self.registry=dict(schemaVersion=1,tags=[dict(slug='ai',label='AI')])
-        self.tracked['data/tags.json']=json.dumps(self.registry).encode()
+        self.tracked={'data/issues/2026-11-13.json':data,'data/tags.json':json.dumps(self.registry).encode()}
         self.records={ident:dict(schemaVersion=1,id=ident,tagSlugs=['ai'],issueIds=[issue.issue_id]) for ident in public['items']}
         for ident,record in self.records.items():
             self.tracked[f'data/stories/{ident}.json']=json.dumps(record).encode()
-        for route in ['tags/index.html','tags/ai/index.html','tags/ai/2/index.html']:
-            self.tracked[route]=f'<!doctype html><html>{route}</html>'.encode()
-        self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(b) for p,b in self.tracked.items() if p!='build-manifest.json'})).encode()
+        for route in ['issues/2026-11-13/index.html','tags/index.html','tags/ai/index.html','tags/ai/2/index.html']:
+            self.tracked[route]=self.render(route)
+        self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(b) for p,b in self.tracked.items()})).encode()
         self.tagging=dict(verified=True,expectation='exact-commit-validated-inventory',affectedTags=['ai'],
                           assignments={ident:['ai'] for ident in public['items']},localTagPageCount=2,
                           boundaries=[dict(slug='ai',left='tags/ai/index.html',right='tags/ai/2/index.html')])
@@ -53,6 +54,45 @@ class SiteReadbackTests(unittest.TestCase):
         expected=patch.object(site,'expected_artifacts',side_effect=lambda settings,context:(dict(self.tracked),dict(self.tagging)))
         expected.start();self.addCleanup(expected.stop)
         self.settings=dict(repository='owner/repo',environment='Production',verify_timeout=0.2,poll_interval=0.001)
+
+    def render(self,path,*,last_page=2):
+        tags=cast(list[dict[str,str]],self.registry['tags'])
+        route='/'+path.removesuffix('index.html')
+        if path.startswith('issues/'):
+            ids=[ident for section in self.public['sections'] for ident in section['itemIds']]
+            heading='Week of '+self.public['issueId']
+        elif path=='tags/index.html':
+            ids=[];heading='Tags'
+        else:
+            parts=path.split('/');page=int(parts[2]) if len(parts)==4 else 1
+            slug=parts[1]
+            all_ids=[ident for ident in self.public['items']
+                     if slug in getattr(self,'tagging',{}).get('assignments',{}).get(ident,['ai'])]
+            ids=all_ids[(page-1)*2:page*2] or all_ids[:2]  # synthetic high-page budget fixture
+            heading=next((tag['label'] for tag in tags if tag['slug']==path.split('/')[1]),'AI')
+        cards=''.join('<li data-hn-id="'+escape(ident)+'"><h3><a href="http://example.org/'+ident+'">'+
+                      escape(self.public['items'][ident]['title'])+'</a></h3><p class="meta"><a href="https://news.ycombinator.com/item?id='+
+                      escape(ident)+'">HN discussion</a></p><p><strong>Story</strong> — '+
+                      escape(self.public['items'][ident]['story'])+'</p><p><strong>Discussion</strong> — '+
+                      escape(self.public['items'][ident]['discussion'])+'</p><ul aria-label="Story tags">'+
+                      ''.join('<li><a href="/tags/'+tag['slug']+'/">'+escape(tag['label'])+'</a></li>'
+                              for tag in tags if tag['slug'] in getattr(self,'tagging',{}).get('assignments',{}).get(ident,['ai']))+
+                      '</ul></li>' for ident in ids)
+        body='<ol>'+cards+'</ol>' if ids else ''
+        if path=='tags/index.html':
+            body='<ul aria-label="Tags">'+''.join('<li><a href="/tags/'+tag['slug']+'/">'+
+                  escape(tag['label'])+'</a></li>' for tag in tags)+'</ul>'
+        elif path.startswith('tags/'):
+            parts=path.split('/');number=int(parts[2]) if len(parts)==4 else 1
+            prev='/tags/'+parts[1]+'/'+(str(number-1)+'/' if number>2 else '') if number>1 else ''
+            following='/tags/'+parts[1]+'/'+str(number+1)+'/' if number<last_page else ''
+            body+='<nav class="pagination" aria-label="Tag archive pagination">'
+            if prev:body+='<a rel="prev" href="'+prev+'">Previous</a>'
+            if following:body+='<a rel="next" href="'+following+'">Next</a>'
+            body+='</nav>'
+        return ('<!doctype html><html><head><link rel="canonical" href="https://twihn.com'+route+
+                '"><link rel="stylesheet" href="/_astro/site.css"></head><body><main id="main"><h1>'+escape(heading)+'</h1>'+body+
+                '</main></body></html>').encode()
 
     def api(self,settings,path):
         if '/contents/' in path:
@@ -88,8 +128,180 @@ class SiteReadbackTests(unittest.TestCase):
         self.assertEqual(result['artifactAttempts'],1)
         self.assertLessEqual(result['requestBudgetUsed'],result['requestBudget'])
         self.assertEqual(result['checkedPaths'],list(self.tracked))
-        self.assertEqual({item['path']:item['sha256'] for item in result['artifacts']},
-                         {path:digest(raw) for path,raw in self.tracked.items()})
+        self.assertTrue(result['htmlSmokePassed']);self.assertNotIn('htmlMatched',result)
+        for item in result['artifacts']:
+            raw=self.tracked[item['path']]
+            if item['path'].endswith('.html'):
+                self.assertEqual(item['expectedRebuildSha256'],digest(raw))
+                self.assertEqual(item['servedRawSha256'],digest(raw))
+                self.assertNotIn('sha256',item)
+            else:self.assertEqual(item['sha256'],digest(raw))
+
+    def test_external_link_upgrade_and_irrelevant_markup_pass_smoke(self):
+        def live(settings,path):
+            raw,details=self.live(settings,path)
+            if path.startswith('issues/') or path.startswith('tags/'):
+                raw=raw.replace(b'http://example.org/',b'https://example.org/')
+                raw=raw.replace(b'<main id="main">',b'<main id="main"><aside>Editorial note</aside><!-- <li data-hn-id="999"> -->')
+            return raw,details
+        with patch.object(site,'api',self.api),patch.object(site,'live',live):
+            result=site.verify(self.settings,self.context)
+        self.assertTrue(result['htmlSmokePassed'])
+        issue=next(item for item in result['artifacts'] if item['path'].startswith('issues/'))
+        self.assertNotEqual(issue['expectedRebuildSha256'],issue['servedRawSha256'])
+
+    def test_story_and_discussion_destinations_are_bound_to_rebuilt_html(self):
+        path='issues/2026-11-13/index.html';raw=self.tracked[path]
+        expected=site._html_smoke(raw,path)
+        for before,after in (
+            (b'http://example.org/1',b'http://evil.example/1'),
+            (b'http://example.org/1',b'http://example.org/2'),
+            (b'http://example.org/1',b'https://example.org/1?evil=1'),
+            (b'https://news.ycombinator.com/item?id=1',b'https://evil.example/item?id=1'),
+            (b'https://news.ycombinator.com/item?id=1',b'http://news.ycombinator.com/item?id=1'),
+            (b'https://news.ycombinator.com/item?id=1',b'https://news.ycombinator.com/item?id=2'),
+        ):
+            with self.subTest(before=before,after=after):
+                self.assertIn(before,raw)
+                self.assertFalse(site._html_smoke_matches(expected,site._html_smoke(raw.replace(before,after,1),path)))
+        self.assertTrue(site._html_smoke_matches(expected,site._html_smoke(raw.replace(b'http://example.org/1',b'https://example.org/1',1),path)))
+
+    def test_all_main_anchors_including_story_tags_match_trusted_rebuild(self):
+        path='issues/2026-11-13/index.html';raw=self.tracked[path]
+        expected=site._html_smoke(raw,path)
+        for before,after in (
+            (b'<ul aria-label="Story tags"><li><a href="/tags/ai/">',
+             b'<ul aria-label="Story tags"><li><a href="/tags/other/">'),
+            (b'<ul aria-label="Story tags"><li><a href="/tags/ai/">AI',
+             b'<ul aria-label="Story tags"><li><a href="/tags/ai/">Other'),
+            (b'<main id="main">',b'<main id="main"><a href="https://evil.example/">Click here</a>'),
+            (b'</main>',b'<a href="https://evil.example/">Click here</a></main>'),
+        ):
+            with self.subTest(after=after):
+                self.assertIn(before,raw)
+                actual=site._html_smoke(raw.replace(before,after,1),path)
+                self.assertFalse(site._html_smoke_matches(expected,actual))
+        upgraded=raw.replace(b'http://example.org/1',b'https://example.org/1',1)
+        self.assertTrue(site._html_smoke_matches(expected,site._html_smoke(upgraded,path)))
+
+    def test_css_whitespace_raw_text_and_image_injection_fail_smoke(self):
+        path='issues/2026-11-13/index.html';raw=self.tracked[path]
+        expected=site._html_smoke(raw,path)
+        cases=(
+            raw.replace(b'<main id="main">',b'<main id="main" style="display:&#9;none">',1),
+            raw.replace(b'<main id="main">',b'<main id="main" style="visibility:&#10;hidden">',1),
+            raw.replace(b'<main id="main">',b'<plaintext><main id="main">',1),
+            raw.replace(b'<main id="main">',b'<xmp><main id="main">',1),
+            raw.replace(b'<main id="main">',b'<textarea><main id="main">',1),
+            raw.replace(b'<main id="main">',b'<noscript><main id="main">',1),
+            raw.replace(b'</main>',b'<img src="https://tracker.example/pixel" alt=""></main>',1),
+        )
+        for corrupt in cases:
+            with self.subTest(corrupt=corrupt[:180]):
+                try:actual=site._html_smoke(corrupt,path)
+                except RuntimeError:continue
+                self.assertFalse(site._html_smoke_matches(expected,actual))
+
+    def test_hidden_template_and_out_of_list_landmarks_rejected(self):
+        path='issues/2026-11-13/index.html';raw=self.tracked[path]
+        for before,after in (
+            (b'<main id="main">',b'<main id="main" hidden>'),
+            (b'<main id="main">',b'<div aria-hidden="true"><main id="main">'),
+            (b'</main>',b'</main></div>'),
+            (b'<h1>',b'<h1 hidden>'),
+            (b'<ol>',b'<ol aria-hidden="true">'),
+            (b'<li data-hn-id="1">',b'<li data-hn-id="1" hidden>'),
+            (b'<ol>',b'<template><ol>'),
+        ):
+            changed=raw.replace(before,after,1)
+            if after.startswith(b'<div aria-hidden'):changed=changed.replace(b'</main>',b'</main></div>',1)
+            if after.startswith(b'<template>'):changed=changed.replace(b'</ol>',b'</ol></template>',1)
+            with self.subTest(after=after),self.assertRaises(RuntimeError):site._html_smoke(changed,path)
+        outside=raw.replace(b'<ol>',b'',1).replace(b'</ol>',b'',1)
+        with self.assertRaises(RuntimeError):site._html_smoke(outside,path)
+        template=raw.replace(b'<main id="main">',b'<template><main id="main">',1).replace(b'</main>',b'</main></template>',1)
+        with self.assertRaises(RuntimeError):site._html_smoke(template,path)
+
+    def test_unclosed_document_and_active_content_rejected(self):
+        path='issues/2026-11-13/index.html';raw=self.tracked[path]
+        cases=(raw.replace(b'</body></html>',b''),raw.replace(b'</html>',b''),
+               raw.replace(b'</body>',b''),
+               raw.replace(b'<head>',b'<head><base href="https://evil.example/">'),
+               raw.replace(b'<main id="main">',b'<main id="main"><script>alert(1)</script>'),
+               raw.replace(b'<main id="main">',b'<main id="main"><iframe src="https://evil.example/"></iframe>'),
+               raw.replace(b'/_astro/site.css',b'https://evil.example/site.css'),
+               raw.replace(b'</head>',b'<link rel="stylesheet" href="https://evil.example/x.css"></head>'))
+        expected=site._html_smoke(raw,path)
+        for changed in cases:
+            with self.subTest(changed=changed[:120]):
+                try:actual=site._html_smoke(changed,path)
+                except RuntimeError:continue
+                self.assertFalse(site._html_smoke_matches(expected,actual))
+
+    def test_nested_text_extraction_has_bounded_memory(self):
+        path='issues/2026-11-13/index.html';raw=self.tracked[path]
+        nested=b'<a href="http://example.org/1">'*48+b'X'*250_000+b'</a>'*48
+        changed=raw.replace(b'<h3><a href="http://example.org/1">',b'<h3>'+nested+b'<a href="http://example.org/1">',1)
+        tracemalloc.start()
+        try:
+            try:site._html_smoke(changed,path)
+            except RuntimeError:pass  # Multiple title links may fail closed after extraction.
+            _,peak=tracemalloc.get_traced_memory()
+        finally:tracemalloc.stop()
+        self.assertLess(peak,5_000_000,'nested HTML multiplied retained text across ancestors')
+
+    def test_html_semantic_corruption_rejected(self):
+        issue='issues/2026-11-13/index.html';tag='tags/ai/index.html';directory='tags/index.html'
+        original=self.tracked[issue]
+        swapped=original.replace(b'data-hn-id="1"',b'data-hn-id="TEMP"',1).replace(
+            b'data-hn-id="2"',b'data-hn-id="1"',1).replace(b'data-hn-id="TEMP"',b'data-hn-id="2"',1)
+        replacements=[(issue,original.replace(b'data-hn-id="1"',b'data-hn-id="999"')),
+                      (issue,swapped),
+                      (issue,original.replace(b'http://example.org/1',b'https://evil.example/1',1)),
+                      (issue,original.replace(b'https://news.ycombinator.com/item?id=1',b'https://evil.example/item?id=1',1)),
+                      (issue,original.replace(b'<main id="main">',b'<main id="main" style="display:&#9;none">',1)),
+                      (issue,original.replace(b'<main id="main">',b'<plaintext><main id="main">',1)),
+                      (issue,original.replace(b'</main>',b'<img src="https://tracker.example/pixel"></main>',1)),
+                      (issue,original.replace(b'<ul aria-label="Story tags"><li><a href="/tags/ai/">',
+                                              b'<ul aria-label="Story tags"><li><a href="/tags/other/">',1)),
+                      (issue,original.replace(b'</main>',b'<a href="https://evil.example/">Click here</a></main>',1)),
+                      (issue,original.replace(b'<main id="main">',b'<main id="main"><script>alert(1)</script>',1)),
+                      (issue,original.replace(b'<head>',b'<head><base href="https://evil.example/">',1)),
+                      (issue,original.replace(b'</body></html>',b'',1)),
+                      (issue,original.replace(b'<ol>',b'',1).replace(b'</ol>',b'',1)),
+                      (issue,original.replace(b'<strong>Story</strong> \xe2\x80\x94 ',b'<strong>Story</strong> \xe2\x80\x94 ',1).replace(escape(self.public['items']['1']['story']).encode(),b'',1)),
+                      (issue,original.replace(b'<strong>Discussion</strong> \xe2\x80\x94 ',b'<strong>Discussion</strong> \xe2\x80\x94 ',1).replace(escape(self.public['items']['1']['discussion']).encode(),b'',1)),
+                      (issue,original.replace(b'<strong>Story</strong> \xe2\x80\x94 ',b'<strong>Story</strong> \xe2\x80\x94 WRONG ',1)),
+                      (issue,original.replace(b'<strong>Discussion</strong> \xe2\x80\x94 ',b'<strong>Discussion</strong> \xe2\x80\x94 WRONG ',1)),
+                      (issue,original.replace(b'<h3><a href="http://example.org/1">',b'<h3><a href="http://example.org/1">WRONG ',1)),
+                      (issue,original.replace(b'<main id="main">',b'<h1>Stray</h1><main id="main">')),
+                      (issue,original.replace(b'<main id="main">',b'<main id="main"><span data-hn-id="999"></span>')),
+                      (issue,original.replace(b'data-hn-id="1"',b'data-hn-id="1" data-hn-id="999"')),
+                      (issue,original.replace(b'<main id="main">',b'<main id="main"><li data-hn-id="999"></li>')),
+                      (issue,original.replace(b'<main id="main">',b'<main id="main"><h1>Extra</h1>')),
+                      (issue,original.replace(b'https://twihn.com/issues/2026-11-13/',b'https://twihn.com/issues/2026-11-06/')),
+                      (issue,original.replace(b'</main>',b'')),
+                      (issue,original.replace(b'</li>',b'',1)),
+                      (issue,original+b'\xff'),
+                      (tag,self.tracked[tag].replace(b'rel="next"',b'class="next"')),
+                      (tag,self.tracked[tag].replace(b'rel="next"',b'rel="prev"')),
+                      (tag,self.tracked[tag].replace(b'/tags/ai/2/',b'/tags/ai/3/')),
+                      ('tags/ai/2/index.html',self.tracked['tags/ai/2/index.html'].replace(b'</nav>',b'<a href="/tags/ai/3/">Next</a></nav>')),
+                      ('tags/ai/2/index.html',self.tracked['tags/ai/2/index.html'].replace(b'</nav>',b'<a rel="next" href="/tags/ai/3/">Next</a></nav>')),
+                      ('tags/ai/2/index.html',self.tracked['tags/ai/2/index.html'].replace(b'</main>',b'<a rel="next" href="/tags/ai/3/">Next</a></main>')),
+                      (directory,self.tracked[directory].replace(b'/tags/ai/',b'/tags/other/')),
+                      (directory,self.tracked[directory].replace(b'<ul aria-label="Tags">',b'<ul aria-label="Tags"></ul><ul aria-label="Other">')),
+                      (issue,b'<html><h1>Week of 2026-11-13</h1></html>')]
+        self.settings.update(verify_artifact_attempts=1,verify_timeout=2)
+        for path,corrupt in replacements:
+            self.assertNotEqual(corrupt,self.tracked[path])
+            def live(settings,request):
+                name=request+'index.html' if request.endswith('/') else request
+                if name==path:return corrupt,self.live(settings,request)[1]
+                return self.live(settings,request)
+            with self.subTest(path=path,corrupt=corrupt[:70]),patch.object(site,'api',self.api),patch.object(site,'live',live),\
+                 self.assertRaisesRegex(RuntimeError,'live artifact differs.*'+path):
+                site.verify(self.settings,self.context)
 
     def test_wrong_live_tag_registry_story_directory_page_or_manifest_is_rejected(self):
         self.assertTrue(callable(site.verify))
@@ -317,6 +529,8 @@ class CloudflareReadbackTests(SiteReadbackTests):
                 # Rebuild a genuinely 47/58-selected-story issue, not 30
                 # existing stories plus N arbitrary extra paths.
                 self.tracked=dict(base_tracked);self.tagging=json.loads(json.dumps(base_tagging))
+                self.registry=dict(schemaVersion=1,tags=[dict(slug='ai',label='AI'),dict(slug='security',label='Security')])
+                self.tracked['data/tags.json']=json.dumps(self.registry).encode()
                 review=json.loads(json.dumps(base_review))
                 issue_path=f'data/issues/{self.context["issueId"]}.json'
                 public=json.loads(self.tracked[issue_path])
@@ -330,13 +544,19 @@ class CloudflareReadbackTests(SiteReadbackTests):
                     self.tagging['assignments'][ident]=['ai','security']
                 Path(self.context['reviewed']).write_text(json.dumps(review))
                 self.context['reviewedSha256']=digest(Path(self.context['reviewed']).read_bytes())
+                self.public=public
                 self.tracked[issue_path]=json.dumps(public).encode()
+                self.tracked[f'issues/{self.context["issueId"]}/index.html']=self.render(f'issues/{self.context["issueId"]}/index.html')
                 self.assertEqual(sum(path.startswith('data/stories/') for path in self.tracked),stories)
                 boundaries={f'tags/ai/{index}/index.html' for index in (3,4,5,6)}
                 boundaries.update({'tags/security/index.html','tags/security/2/index.html'})
                 self.tagging['affectedTags'].append('security')
                 self.tagging['boundaries'].append(dict(slug='security',left='tags/security/index.html',right='tags/security/2/index.html'))
-                for path in boundaries:self.tracked[path]=path.encode()
+                for path in boundaries:self.tracked[path]=self.render(path,last_page=6 if '/ai/' in path else 2)
+                for index in (1,2):
+                    path='tags/ai/'+(str(index)+'/' if index>1 else '')+'index.html'
+                    self.tracked[path]=self.render(path,last_page=6)
+                self.tracked['tags/index.html']=self.render('tags/index.html')
                 self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(raw) for p,raw in self.tracked.items() if p!='build-manifest.json'})).encode()
                 self.tagging['boundaries'] += [dict(slug='ai',left='tags/ai/3/index.html',right='tags/ai/4/index.html'),
                                                dict(slug='ai',left='tags/ai/5/index.html',right='tags/ai/6/index.html')]
@@ -372,7 +592,7 @@ class CloudflareReadbackTests(SiteReadbackTests):
         # deadline. Fifty-five 3-second polls with an existing check spend
         # three GitHub reads each; retain two complete CDN passes afterwards.
         for index in range(1000,1100):
-            path=f'tags/ai/{index}/index.html';self.tracked[path]=path.encode()
+            path=f'tags/ai/{index}/index.html';self.tracked[path]=self.render(path,last_page=1099)
         self.tracked['build-manifest.json']=json.dumps(dict(artifacts={p:digest(raw) for p,raw in self.tracked.items() if p!='build-manifest.json'})).encode()
         self.settings.update(verify_timeout=180,poll_interval=3)
         clock=[0.0];polls=[0];stale=[False]

@@ -124,19 +124,19 @@ All commands are JSON **argv arrays**, never shell snippets. Scalar `{context}`,
 
 Except submission, stdout must contain **one JSON object**; use stderr for logs. Exit zero alone never confirms publication/delivery. Custom website publication must be idempotent by issue/revision/review digest, preserve historic content, use reviewed restricted-path PRs/required checks, and return `{"commit":"<actual production commit SHA>"}` only once the approved content is in production. A PR awaiting approval should return nonzero, not pretend its head SHA is the deployed SHA. The worker persists a returned commit before verification, allowing later read-only reconcile.
 
-`website_verify` must actually read back the exact production commit/deployment, manifest, public JSON/ordered summaries, HTTPS page and cache policy. Its evidence object must have:
+`website_verify` must actually read back the exact production commit/deployment, exact manifest and public JSON bytes/ordered summaries, HTTPS HTML route smoke and cache policy. HTML smoke compares canonical route, main/h1, ordered story IDs and rendered title/story/discussion text, every in-main anchor destination/text (including per-story topic links), sampled pagination and image/stylesheet resources against trusted rebuilt HTML. Only an external source-title link may upgrade from `http` to `https` with the rest of its URL unchanged. It is an operational check that sampled pages expose expected content and links, **not** HTML byte equality, browser DOM/CSS equivalence or comprehensive detection of hostile CDN tampering. Its evidence object must have:
 
 ```json
 {
   "verified": true, "production": true, "https": true,
-  "manifestMatched": true, "htmlMatched": true, "jsonMatched": true, "cacheChecked": true,
+  "manifestMatched": true, "htmlSmokePassed": true, "jsonMatched": true, "cacheChecked": true,
   "issueId": "YYYY-MM-DD", "reviewedSha256": "<frozen legacy digest>",
   "commit": "<exact requested production SHA>", "deploymentId": "<actual identifier>",
   "url": "https://twihn.com/issues/YYYY-MM-DD/"
 }
 ```
 
-Attach detailed source/deployment/artifact observations as additional evidence. The runtime checks identifiers/required booleans; it cannot prevent a malicious adapter lying about readback. Use the supplied read-only adapter or reviewed code. Email preflight evidence requires `accountChecked`, `sentItemsChecked`, explicit matching sender/recipient. Email readback requires `verified`, exact `messageId`, `messageSha256` of the intent whose content was compared, matching recipient, and a nonempty `sentItemsId`; the supplied adapter also stores `readbackSha256` and `contentMatched`. Submission output is never trusted as evidence.
+Attach detailed source/deployment/artifact observations as additional evidence. Each HTML artifact records `expectedRebuildSha256` and `servedRawSha256` separately (they need not match); exact manifest/JSON artifacts use `sha256`. The runtime checks identifiers/required booleans; it cannot prevent a malicious adapter lying about readback. Use the supplied read-only adapter or reviewed code. Email preflight evidence requires `accountChecked`, `sentItemsChecked`, explicit matching sender/recipient. Email readback requires `verified`, exact `messageId`, `messageSha256` of the intent whose content was compared, matching recipient, and a nonempty `sentItemsId`; the supplied adapter also stores `readbackSha256` and `contentMatched`. Submission output is never trusted as evidence.
 
 The **entire website stage** (custom checkout/install/build/commit/PR/deploy/readback included) runs in a supervised child process with one configurable deadline, initially 600s. Each adapter command also has a deadline. The parent kills the child's entire process group, including adapter grandchildren, on deadline and on normal stage exit to prevent late background publication. A failed or timed-out website never determines whether email runs.
 

@@ -10,6 +10,7 @@ import argparse
 import base64
 from contextlib import contextmanager
 import gzip
+from html.parser import HTMLParser
 import io
 import json
 from pathlib import Path
@@ -464,6 +465,205 @@ def _deployments(read,settings,repo,commit):
     raise _Pending('no exact-commit successful production deployment readback')
 
 
+_VOID_HTML=frozenset(('area','base','br','col','embed','hr','img','input','link','meta',
+                       'param','source','track','wbr'))
+_ACTIVE_HTML=frozenset(('script','base','iframe','object','embed','applet','frame','frameset'))
+# HTMLParser does not implement the browser's raw-text parsing for these tags.
+_RAW_TEXT_HTML=frozenset(('plaintext','xmp','textarea','noscript','noembed','noframes'))
+_TEXT_HTML=frozenset(('h1','h3','p','a','style'))
+
+def _text(chunks):
+    return ' '.join(''.join(chunks).split())
+
+class _RouteSmoke(HTMLParser):
+    """Bounded semantic extraction; retain text once, at its nearest owner."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack=[];self.nodes=0;self.canonical=[];self.mains=0;self.headings=[];self.h1_count=0
+        self.html_count=0;self.body_count=0;self.cards=[];self.tag_links=[];self.paging=[]
+        self.main_links=[]
+        self.resources=[];self.text_size=0
+
+    def _inside(self,tag,kind=None):
+        return any(frame['tag']==tag and (kind is None or frame['kind']==kind) for frame in self.stack)
+
+    def _visible(self):
+        if any(frame['hidden'] for frame in self.stack):
+            raise RuntimeError('hidden HTML smoke landmark')
+
+    def handle_starttag(self,tag,attrs):
+        self.nodes+=1
+        if self.nodes>100_000:raise RuntimeError('HTML smoke node limit exceeded')
+        keys=[key for key,_ in attrs]
+        if len(set(keys))!=len(keys):raise RuntimeError('duplicate HTML smoke attribute')
+        attrs=dict(attrs)
+        if (tag in _ACTIVE_HTML or tag in _RAW_TEXT_HTML or tag=='template' or
+                any(key.startswith('on') for key in attrs) or
+                tag=='meta' and (attrs.get('http-equiv') or '').lower()=='refresh'):
+            raise RuntimeError('unexpected active HTML content')
+        if 'data-hn-id' in attrs and tag!='li':
+            raise RuntimeError('stray HTML story ID')
+        style=''.join((attrs.get('style') or '').lower().split())
+        hidden=('hidden' in attrs or (attrs.get('aria-hidden') or '').lower()=='true' or
+                'display:none' in style or 'visibility:hidden' in style)
+        if tag=='img':self.resources.append(('img',tuple(sorted(attrs.items()))))
+        if tag=='link':
+            rel=(attrs.get('rel') or '').split()
+            if 'canonical' in rel:self.canonical.append(attrs.get('href'))
+            else:self.resources.append(('link',tuple(sorted(attrs.items()))))
+        if tag in _VOID_HTML:return
+        if len(self.stack)>=128:raise RuntimeError('HTML smoke nesting limit exceeded')
+        if tag=='html':
+            self.html_count+=1
+            if self.stack or self.html_count!=1:raise RuntimeError('invalid HTML document root')
+        if tag=='body':
+            self.body_count+=1
+            if not self._inside('html') or self.body_count!=1:raise RuntimeError('invalid HTML body')
+        if tag=='main':
+            self.mains+=1;self._visible()
+            if hidden or not self._inside('body'):raise RuntimeError('hidden or misplaced HTML main')
+        if tag=='h1':
+            self.h1_count+=1;self._visible()
+            if hidden or not self._inside('main'):raise RuntimeError('hidden or misplaced HTML heading')
+        if tag in ('h3','p','a') and (self._inside('li',kind='card') or
+                                      self._inside('ul',kind='tag-list') or
+                                      self._inside('nav',kind='pagination')):
+            self._visible()
+            if hidden:raise RuntimeError('hidden HTML story or navigation content')
+        if tag=='li' and 'data-hn-id' in attrs:
+            self._visible()
+            if (hidden or not self.stack or self.stack[-1]['tag']!='ol' or
+                    not self._inside('main') or self._inside('li',kind='card')):
+                raise RuntimeError('hidden or misplaced HTML story card')
+        if tag=='ol' and self._inside('main'):
+            self._visible()
+            if hidden:raise RuntimeError('hidden HTML story list')
+        kind=('card' if tag=='li' and 'data-hn-id' in attrs else
+              'tag-list' if tag=='ul' and attrs.get('aria-label')=='Tags' else
+              'pagination' if tag=='nav' and attrs.get('aria-label')=='Tag archive pagination' else None)
+        if kind in ('tag-list','pagination'):
+            self._visible()
+            if hidden:raise RuntimeError('hidden HTML navigation')
+        self.stack.append(dict(tag=tag,attrs=attrs,kind=kind,hidden=hidden,
+                               chunks=[],size=0,title=[],title_links=[],discussion_links=[],summaries={}))
+
+    def handle_startendtag(self,tag,attrs):
+        if tag not in _VOID_HTML:raise RuntimeError('self-closing non-void HTML element')
+        self.handle_starttag(tag,attrs)
+
+    def handle_data(self,data):
+        if not self.stack:return
+        for frame in reversed(self.stack):
+            if frame['tag'] in _TEXT_HTML:
+                self.text_size+=len(data)
+                if self.text_size>20*1024*1024 or frame['size']+len(data)>1024*1024:
+                    raise RuntimeError('HTML smoke text limit exceeded')
+                frame['size']+=len(data)
+                frame['chunks'].append(data)
+                break
+
+    def handle_endtag(self,tag):
+        if tag in _VOID_HTML or not self.stack or self.stack[-1]['tag']!=tag:
+            raise RuntimeError('unbalanced HTML smoke markup')
+        frame=self.stack.pop()
+        chunks=frame['chunks']
+        if chunks:
+            for parent in reversed(self.stack):
+                if parent['tag'] in _TEXT_HTML:
+                    if parent['size']+frame['size']>1024*1024:
+                        raise RuntimeError('HTML smoke text limit exceeded')
+                    parent['size']+=frame['size']
+                    parent['chunks'].extend(chunks)
+                    break
+        if tag not in _TEXT_HTML and frame['kind'] is None:return
+        value=_text(chunks)
+        if tag=='style':self.resources.append(('style',value))
+        if tag=='h1' and self._inside('main'):self.headings.append(value)
+        if tag=='h3':
+            for parent in reversed(self.stack):
+                if parent['kind']=='card':parent['title'].append(value);break
+        if tag=='p':
+            for parent in reversed(self.stack):
+                if parent['kind']=='card':
+                    match=re.fullmatch(r'(Story|Discussion)\s*[—–-]\s*(.*)',value,re.DOTALL)
+                    if match:parent['summaries'].setdefault(match[1],[]).append(match[2])
+                    break
+        if tag=='a' and self._inside('main'):
+            source_title=self._inside('li',kind='card') and self._inside('h3')
+            self.main_links.append((frame['attrs'].get('href'),value,'source-title' if source_title else 'other'))
+            directions=set((frame['attrs'].get('rel') or '').split()) & {'prev','next'}
+            if directions and not self._inside('nav',kind='pagination'):
+                raise RuntimeError('HTML pagination outside tag navigation')
+            if self._inside('ul',kind='tag-list') and self._inside('li'):
+                self.tag_links.append((frame['attrs'].get('href'),value))
+            if self._inside('nav',kind='pagination'):
+                if len(directions)!=1 or not frame['attrs'].get('href') or value not in ('Previous','Next'):
+                    raise RuntimeError('invalid HTML pagination link')
+                for direction in ('prev','next'):
+                    if direction in directions:self.paging.append((direction,frame['attrs']['href']))
+            for parent in reversed(self.stack):
+                if parent['kind']=='card':
+                    if self._inside('h3'):parent['title_links'].append((frame['attrs'].get('href'),value))
+                    elif value=='HN discussion':parent['discussion_links'].append(frame['attrs'].get('href'))
+                    break
+        if frame['kind']=='card':
+            ident=frame['attrs'].get('data-hn-id')
+            summaries=frame['summaries'];titles=frame['title']
+            if (not ident or len(titles)!=1 or not titles[0] or
+                    len(frame['title_links'])!=1 or frame['title_links'][0][1]!=titles[0] or
+                    len(frame['discussion_links'])!=1 or not frame['discussion_links'][0] or
+                    not frame['title_links'][0][0] or
+                    any(len(summaries.get(k,[]))!=1 or not summaries[k][0] for k in ('Story','Discussion'))):
+                raise RuntimeError('hollow HTML story card')
+            self.cards.append((ident,titles[0],summaries['Story'][0],summaries['Discussion'][0],
+                               frame['title_links'][0][0],frame['discussion_links'][0]))
+
+def _html_smoke(raw,path):
+    if len(raw)>20*1024*1024:raise RuntimeError('HTML smoke exceeds 20 MiB')
+    try:markup=raw.decode('utf-8','strict')
+    except UnicodeError as exc:raise RuntimeError('invalid production UTF-8 HTML') from exc
+    reader=_RouteSmoke()
+    reader.feed(markup);reader.close()
+    route='https://twihn.com/'+path.removesuffix('index.html')
+    if (reader.stack or reader.html_count!=1 or reader.body_count!=1 or reader.mains!=1 or
+            reader.h1_count!=1 or len(reader.headings)!=1 or not reader.headings[0] or
+            reader.canonical!=[route]):
+        raise RuntimeError('HTML smoke missing or unbalanced route landmarks')
+    if path.startswith('issues/') or (path.startswith('tags/') and path!='tags/index.html'):
+        if not reader.cards:raise RuntimeError('HTML smoke missing story cards')
+    if len({card[0] for card in reader.cards})!=len(reader.cards):
+        raise RuntimeError('HTML smoke duplicate story ID')
+    if len(reader.tag_links)!=len({link[0] for link in reader.tag_links}):
+        raise RuntimeError('HTML smoke duplicate tag link')
+    if len(reader.paging)!=len({direction for direction,_ in reader.paging}):
+        raise RuntimeError('HTML smoke duplicate pagination')
+    return (reader.headings[0],reader.cards,
+            frozenset(reader.tag_links),frozenset(reader.paging),tuple(reader.resources),tuple(reader.main_links))
+
+
+def _html_smoke_matches(expected,served):
+    heading,cards,tags,paging,resources,links=expected
+    live_heading,live_cards,live_tags,live_paging,live_resources,live_links=served
+    if (heading,tags,paging,resources)!=(live_heading,live_tags,live_paging,live_resources):return False
+    if len(cards)!=len(live_cards) or len(links)!=len(live_links):return False
+    for old,new in zip(links,live_links):
+        if old==new:continue
+        source=urlsplit(old[0] or '')
+        upgraded=(old[2]=='source-title' and old[1:]==new[1:] and
+                  source.scheme=='http' and source.netloc and
+                  source.hostname not in ('twihn.com','news.ycombinator.com') and
+                  new[0]=='https://'+old[0][len('http://'):])
+        if not upgraded:return False
+    for old,new in zip(cards,live_cards):
+        if old[:4]!=new[:4] or old[5]!=new[5]:return False
+        source=urlsplit(old[4])
+        upgraded=(source.scheme=='http' and source.netloc and
+                  source.hostname not in ('twihn.com','news.ycombinator.com') and
+                  new[4]=='https://'+old[4][len('http://'):])
+        if old[4]!=new[4] and not upgraded:return False
+    return True
+
+
 def verify(settings,context):
     """Bounded, read-only verification; no publication or source-change retry.
 
@@ -536,6 +736,8 @@ def verify(settings,context):
             raise RuntimeError('production commit manifest does not match its tracked artifacts')
     if len(paths)>MAX_PATHS:
         raise RuntimeError(f'production tagged path inventory exceeds limit {MAX_PATHS}: required={len(paths)} available={MAX_PATHS}')
+    # Validate trusted rebuilt landmarks before spending any live request.
+    html_expected={path:_html_smoke(raw,path) for path,raw in tracked.items() if path.endswith('.html')}
     # Reserve worst-case poll reads and complete attempts before any live fetch.
     # Each artifact pass confirms deployment before and *after* CDN reads;
     # legacy Deployments may need 20 status reads per evidence check.
@@ -579,10 +781,19 @@ def verify(settings,context):
             except (RuntimeError,URLError,TimeoutError):
                 if stale is None:stale=f'live artifact unavailable: {path}'
                 continue
-            if raw!=tracked[path]:
+            if path in html_expected:
+                try:matched=_html_smoke_matches(html_expected[path],_html_smoke(raw,path))
+                except (RuntimeError,ValueError):matched=False
+            else:matched=raw==tracked[path]
+            if not matched:
                 if stale is None:stale=f'live artifact differs from production commit: {path}'
                 continue
-            evidence.append(dict(details,path=path,sha256=digest(raw)))
+            if path in html_expected:
+                html_details=dict(details)
+                html_details.pop('sha256',None)
+                evidence.append(dict(html_details,path=path,expectedRebuildSha256=digest(tracked[path]),
+                                     servedRawSha256=digest(raw)))
+            else:evidence.append(dict(details,path=path,sha256=digest(raw)))
         try:
             latest=(_cloudflare(read('artifact'),settings,repo,branch,commit) if mode=='cloudflare-check-run'
                     else _deployments(read('artifact'),settings,repo,commit))
@@ -598,7 +809,7 @@ def verify(settings,context):
             wait_pending(_Pending(stale))
             continue
         bounded('artifact',0)
-        return dict(verified=True,production=True,https=True,manifestMatched=True,htmlMatched=True,
+        return dict(verified=True,production=True,https=True,manifestMatched=True,htmlSmokePassed=True,
                     jsonMatched=True,cacheChecked=True,issueId=issue,reviewedSha256=context['reviewedSha256'],
                     commit=commit,url=f'https://twihn.com/issues/{issue}/',artifacts=evidence,
                     checkedPaths=paths,requestBudgetUsed=requests,requestBudget=max_requests,

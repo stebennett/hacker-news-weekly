@@ -315,7 +315,7 @@ def command(config, key, context_path, context, *, own_group=True):
 
 
 def verify_website(evidence, context):
-    for field in ('verified','production','https','manifestMatched','htmlMatched','jsonMatched','cacheChecked'):
+    for field in ('verified','production','https','manifestMatched','htmlSmokePassed','jsonMatched','cacheChecked'):
         if evidence.get(field) is not True:
             raise RuntimeError(f'website readback missing {field}')
     for field in ('issueId','reviewedSha256','commit'):
