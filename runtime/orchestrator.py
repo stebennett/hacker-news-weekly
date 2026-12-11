@@ -355,6 +355,19 @@ def website_worker(config_path, context_path, verify_only=False):
         config = json.loads(Path(config_path).read_bytes())
         context_path = Path(context_path)
         context = json.loads(context_path.read_bytes())
+        if verify_only and 'website_resolve' in config:
+            # The original publication commit may no longer be the current
+            # production head. Resolve the frozen issue against current main
+            # read-only; the verifier will still require its exact deployment
+            # and byte-for-byte live readback before success is recorded.
+            resolved = command(config, 'website_resolve', context_path, context, own_group=False)
+            current = resolved.get('commit')
+            if not isinstance(current, str) or not re.fullmatch(r'[0-9a-f]{40,64}', current):
+                raise RuntimeError('website resolve must identify the current production commit')
+            if current != context['commit']:
+                context.setdefault('publicationCommit', context['commit'])
+                context['commit'] = current
+                atomic(context_path, json_bytes(context))
         if not verify_only:
             result = command(config, 'website_publish', context_path, context, own_group=False)
             commit = result.get('commit', '')
@@ -400,7 +413,10 @@ class Runtime:
             if commit and re.fullmatch(r'[0-9a-f]{40,64}', commit):
                 self.context['commit'] = commit
                 self.state['website'].setdefault('commit', commit)
-                self.save()
+            self.retain_publication_commit(self.state['website'], previous)
+            self.save()
+        if self.state['website'].get('publicationCommit'):
+            self.context['publicationCommit'] = self.state['website']['publicationCommit']
         self.write_context()
 
     def write_context(self):
@@ -408,6 +424,16 @@ class Runtime:
 
     def save(self):
         self.store.save(self.state)
+
+    @staticmethod
+    def retain_publication_commit(channel, context):
+        original = context.get('publicationCommit')
+        if original is None:
+            return
+        if (not isinstance(original, str) or not re.fullmatch(r'[0-9a-f]{40,64}', original)
+                or original != channel.get('publicationCommit', channel.get('commit'))):
+            raise RuntimeError('saved publication lineage mismatch')
+        channel['publicationCommit'] = original
 
     def report(self):
         report = dict(issueId=self.state['issueId'], website=self.state['website'], email=self.state['email'],
@@ -422,7 +448,9 @@ class Runtime:
             return
         if not verify_only and channel['status'] in {'in_progress','failed'} and channel.get('commit'):
             self.website(verify_only=True)
-            if channel['status'] == 'verified':
+            if channel['status'] == 'verified' or 'website_resolve' in self.config:
+                # With a saved publication commit, a failed current-production
+                # readback is not permission to create a second content PR.
                 return
         try:
             if verify_only:
@@ -433,14 +461,23 @@ class Runtime:
             if verify_only:
                 argv.append('--verify-only')
             raw = bounded(argv, self.config.get('website_timeout', 600), cwd=Path(__file__).resolve().parents[1])
-            self.context.update(json.loads(self.context_path.read_bytes()))
+            saved_context = json.loads(self.context_path.read_bytes())
+            self.retain_publication_commit(channel, saved_context)
+            self.context.update(saved_context)
             evidence = verify_website(json.loads(raw), self.context)
             channel.update(status='verified', evidence=evidence, commit=evidence['commit'])
         except Exception as exc:
-            # Preserve a commit written by publish even if live verification failed.
+            # Preserve a commit written by publish/resolve even if live
+            # verification failed; never lose the original publication SHA.
             if self.context_path.exists():
                 context = json.loads(self.context_path.read_bytes())
-                if context.get('commit'):
+                try:
+                    self.retain_publication_commit(channel, context)
+                except RuntimeError as lineage_error:
+                    channel.update(status='failed', error=str(lineage_error))
+                    self.save()
+                    return
+                if isinstance(context.get('commit'), str) and re.fullmatch(r'[0-9a-f]{40,64}', context['commit']):
                     channel['commit'] = context['commit']
             channel.update(status='failed', error=str(exc))
         self.save()
