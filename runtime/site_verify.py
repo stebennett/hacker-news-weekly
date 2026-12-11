@@ -30,7 +30,12 @@ from .tagging import _unique_object
 from . import trusted_build
 
 
-MAX_REQUESTS=128
+MAX_REQUESTS=2048
+DEFAULT_REQUESTS=768
+MAX_POLL_REQUESTS=1024
+DEFAULT_POLL_REQUESTS=256
+MAX_ARTIFACT_ATTEMPTS=3
+MAX_PATHS=512
 MAX_COMPRESSED_BYTES=32*1024*1024
 MAX_ARCHIVE_BYTES=128*1024*1024
 ROOT=Path(__file__).resolve().parents[1]
@@ -88,7 +93,7 @@ for (const slug of affectedTags) {
             lastId:group[index].stories.at(-1).item.id,firstId:group[index+1].stories[0].item.id});
     }
 }
-if (paths.size>Number(maxPaths)) process.exit(3);
+if (paths.size>Number(maxPaths)) { process.stdout.write(String(paths.size)); process.exit(3); }
 const tracked=Object.fromEntries(await Promise.all([...paths].map(async path=>[path,(await readFile('dist/'+path)).toString('base64')])));
 process.stdout.write(JSON.stringify({tracked,tagging:{verified:true,expectation:'exact-commit-validated-inventory',
     affectedTags,assignments,boundaries,localTagPageCount:pages.length,localIssueRouteCount:issues.length,
@@ -273,9 +278,11 @@ def expected_artifacts(settings,context):
         if status:
             raise RuntimeError('production local artifact/tag inventory verification failed during trusted build')
         status,value=trusted_build.run_node(node,['--input-type=module','-e',_LOCAL_EXPECTATIONS,str(root),context['issueId'],
-                                                str(settings.get('verify_max_requests',MAX_REQUESTS))],root,env,remaining)
+                                                str(MAX_PATHS)],root,env,remaining)
         if status==3:
-            raise RuntimeError('complete tagged readback exceeds production verification request budget')
+            count=value.decode('ascii') if value.isascii() else ''
+            if not count.isdecimal():raise RuntimeError('invalid production tagged path inventory count')
+            raise RuntimeError(f'production tagged path inventory exceeds limit: required={count} available={MAX_PATHS}')
         if status:
             raise RuntimeError('production local artifact/tag inventory verification failed')
         remaining()
@@ -290,7 +297,8 @@ def api(settings, path):
     # Lazy import keeps this module and its api(settings, path) test seam usable
     # before the shared auth adapter is installed. No gh/subprocess dependency.
     from .github_api import GitHub
-    return GitHub(settings,write=False).request('GET',path)
+    client=settings.get('_github_client')
+    return (client if client is not None else GitHub(settings,write=False)).request('GET',path)
 
 
 def repository(settings):
@@ -445,6 +453,8 @@ def _cloudflare(read,settings,repo,branch,commit):
 def _deployments(read,settings,repo,commit):
     environment=settings.get('environment','Production')
     deployments=read(f'repos/{repo}/deployments?'+urlencode(dict(sha=commit,environment=environment,per_page=100)))
+    if not isinstance(deployments,list) or len(deployments)>20:
+        raise RuntimeError('production deployment evidence exceeds bounded inventory')
     for deployment in deployments:
         if deployment.get('sha')!=commit or deployment.get('environment')!=environment:
             continue
@@ -475,30 +485,44 @@ def verify(settings,context):
     request_timeout=float(settings.get('timeout',30))
     if not all(math.isfinite(value) and value>0 for value in (timeout,interval,request_timeout)):
         raise RuntimeError('verification/request timeout and poll interval must be positive finite seconds')
-    max_requests=settings.get('verify_max_requests',MAX_REQUESTS)
+    max_requests=settings.get('verify_max_requests',DEFAULT_REQUESTS)
+    poll_cap=settings.get('verify_max_poll_requests',DEFAULT_POLL_REQUESTS)
+    attempts=settings.get('verify_artifact_attempts',2)
     if type(max_requests) is not int or not 1<=max_requests<=MAX_REQUESTS:
-        raise RuntimeError('verification request budget must be an integer from 1 to 128')
-    requests=0
+        raise RuntimeError(f'verification request budget must be an integer from 1 to {MAX_REQUESTS}')
+    if type(poll_cap) is not int or not 1<=poll_cap<=MAX_POLL_REQUESTS:
+        raise RuntimeError(f'verification poll request budget must be an integer from 1 to {MAX_POLL_REQUESTS}')
+    if type(attempts) is not int or not 1<=attempts<=MAX_ARTIFACT_ATTEMPTS:
+        raise RuntimeError(f'verification artifact attempts must be an integer from 1 to {MAX_ARTIFACT_ATTEMPTS}')
+    if timeout>600:
+        raise RuntimeError('verification deadline must not exceed 600 seconds')
     deadline=time.monotonic()+timeout
+    # One scoped read-only installation token is cached across all GitHub GETs.
+    from .github_api import GitHub
+    client=GitHub(dict(settings,timeout=request_timeout,_deadline=deadline),write=False)
+    requests=0;poll_used=0;artifact_used=0
 
-    def bounded(cost=0):
-        nonlocal requests
+    def bounded(phase,cost):
+        nonlocal requests,poll_used,artifact_used
         remaining=deadline-time.monotonic()
-        if requests+cost>max_requests:raise RuntimeError('production verification request budget exceeded')
+        if remaining<=0:raise _Deadline('production verification deadline exceeded')
+        if requests+cost>max_requests:
+            raise RuntimeError(f'production verification request budget exceeded: required={requests+cost} available={max_requests}')
+        if phase=='poll' and poll_used+cost>poll_cap:
+            raise RuntimeError(f'production verification poll request budget exceeded: required={poll_used+cost} available={poll_cap}')
         requests+=cost
-        if remaining<=0:
-            raise _Deadline('production verification deadline exceeded')
-        return dict(settings,timeout=min(request_timeout,remaining),_deadline=deadline)
+        if phase=='poll':poll_used+=cost
+        if phase=='artifact':artifact_used+=cost
+        return dict(settings,timeout=min(request_timeout,remaining),_deadline=deadline,_github_client=client)
 
-    def read(path):
-        # api() creates a fresh scoped client: reserve its token POST AND GET.
-        return api(bounded(2),path)
+    def read(phase):
+        return lambda path: api(bounded(phase,1),path)
 
-    _production(read,repo,branch,commit)
+    # Charge the initial auth POST before the first GET, and the archive once.
+    bounded('setup',1)
+    _production(read('setup'),repo,branch,commit)
     issue=context['issueId']
-    # Immutable source and complete inventory validated once, before polling.
-    # Wrong source never authorizes another commit/review or a legacy fallback.
-    tracked,tagging=expected_artifacts(bounded(1),context)
+    tracked,tagging=expected_artifacts(bounded('setup',1),context)
     if (tagging.get('verified') is not True or not tagging.get('assignments') or
             not tagging.get('affectedTags') or 'data/tags.json' not in tracked or 'tags/index.html' not in tracked):
         raise RuntimeError('complete tagging evidence required')
@@ -510,45 +534,79 @@ def verify(settings,context):
         if path=='build-manifest.json':continue
         if manifest['artifacts'].get(path)!=digest(tracked[path]):
             raise RuntimeError('production commit manifest does not match its tracked artifacts')
-    # Reserve a complete first attempt; never weaken/partially sample tags to fit.
-    overhead=10 if mode=='cloudflare-check-run' else 8
-    if requests+overhead+len(paths)>max_requests:
-        raise RuntimeError('complete tagged readback exceeds production verification request budget')
+    if len(paths)>MAX_PATHS:
+        raise RuntimeError(f'production tagged path inventory exceeds limit {MAX_PATHS}: required={len(paths)} available={MAX_PATHS}')
+    # Reserve worst-case poll reads and complete attempts before any live fetch.
+    # Each artifact pass confirms deployment before and *after* CDN reads;
+    # legacy Deployments may need 20 status reads per evidence check.
+    pass_cost=len(paths)+(8 if mode=='cloudflare-check-run' else 44)
+    required=requests+poll_cap+attempts*pass_cost
+    if required>max_requests:
+        raise RuntimeError(f'complete tagged readback exceeds production verification request budget: required={required} available={max_requests} paths={len(paths)}')
+
+    def wait_pending(exc):
+        remaining=deadline-time.monotonic()
+        # Never echo transport exception text: it can contain a URL/credential.
+        reason=str(exc) if isinstance(exc,_Pending) else 'production read transport failure'
+        if remaining<=0:raise RuntimeError(f'production verification timed out: {reason}') from None
+        time.sleep(min(interval,remaining))
+        if deadline-time.monotonic()<=0:
+            raise RuntimeError(f'production verification timed out: {reason}') from None
+
+    # Poll readiness separately; never spend live reads on a pending check.
     while True:
         try:
-            _production(read,repo,branch,commit)
-            deployment=(_cloudflare(read,settings,repo,branch,commit) if mode=='cloudflare-check-run'
-                        else _deployments(read,settings,repo,commit))
-            evidence=[]
-            for path in paths:
-                # Public permalink is /issues/id/, not /issues/id/index.html.
-                request_path=path[:-10] if path.endswith('index.html') else path
-                try:
-                    raw,details=live(bounded(1),request_path)
-                except _Deadline:
-                    raise
-                except RuntimeError as exc:
-                    raise _Pending(str(exc)) from exc
-                if raw!=tracked[path]:
-                    raise _Pending(f'live artifact differs from production commit: {path}')
-                evidence.append(dict(details,path=path,sha256=digest(raw)))
-            # Reject branch movement while requests were in flight.
-            _production(read,repo,branch,commit)
-            parity(strict_json(tracked[issue_path]),context)
-            bounded()
-            return dict(verified=True,production=True,https=True,manifestMatched=True,htmlMatched=True,
-                        jsonMatched=True,cacheChecked=True,issueId=issue,reviewedSha256=context['reviewedSha256'],
-                        commit=commit,url=f'https://twihn.com/issues/{issue}/',artifacts=evidence,
-                        checkedPaths=paths,requestBudgetUsed=requests,requestBudget=max_requests,
-                        tagging=dict(tagging,allHistoricalPagesFetched=False,
-                                     inventorySha256=digest(tracked['build-manifest.json'])),**deployment)
+            _production(read('poll'),repo,branch,commit)
+            deployment=(_cloudflare(read('poll'),settings,repo,branch,commit) if mode=='cloudflare-check-run'
+                        else _deployments(read('poll'),settings,repo,commit))
+            break
         except (_Pending,URLError,TimeoutError) as exc:
-            remaining=deadline-time.monotonic()
-            if remaining<=0:
-                raise RuntimeError(f'production verification timed out: {exc}') from exc
-            time.sleep(min(interval,remaining))
-            if deadline-time.monotonic()<=0:
-                raise RuntimeError(f'production verification timed out: {exc}') from exc
+            wait_pending(exc)
+
+    for attempt in range(attempts):
+        _production(read('artifact'),repo,branch,commit)
+        fresh=(_cloudflare(read('artifact'),settings,repo,branch,commit) if mode=='cloudflare-check-run'
+               else _deployments(read('artifact'),settings,repo,commit))
+        if fresh!=deployment:
+            raise RuntimeError('production deployment evidence changed during readback')
+        evidence=[];stale=None
+        for path in paths:
+            request_path=path[:-10] if path.endswith('index.html') else path
+            try:
+                raw,details=live(bounded('artifact',1),request_path)
+            except _Deadline:
+                raise
+            except (RuntimeError,URLError,TimeoutError):
+                if stale is None:stale=f'live artifact unavailable: {path}'
+                continue
+            if raw!=tracked[path]:
+                if stale is None:stale=f'live artifact differs from production commit: {path}'
+                continue
+            evidence.append(dict(details,path=path,sha256=digest(raw)))
+        try:
+            latest=(_cloudflare(read('artifact'),settings,repo,branch,commit) if mode=='cloudflare-check-run'
+                    else _deployments(read('artifact'),settings,repo,commit))
+            if latest!=fresh and stale is None:
+                stale='production deployment evidence changed during live readback'
+        except _Pending:
+            if stale is None:stale='production deployment evidence pending after live readback'
+        _production(read('artifact'),repo,branch,commit)
+        parity(strict_json(tracked[issue_path]),context)
+        if stale is not None:
+            if attempt+1==attempts:
+                raise RuntimeError(f'production verification artifact attempts exhausted: required={attempts+1} available={attempts}; {stale}')
+            wait_pending(_Pending(stale))
+            continue
+        bounded('artifact',0)
+        return dict(verified=True,production=True,https=True,manifestMatched=True,htmlMatched=True,
+                    jsonMatched=True,cacheChecked=True,issueId=issue,reviewedSha256=context['reviewedSha256'],
+                    commit=commit,url=f'https://twihn.com/issues/{issue}/',artifacts=evidence,
+                    checkedPaths=paths,requestBudgetUsed=requests,requestBudget=max_requests,
+                    pollRequestsUsed=poll_used,pollRequestBudget=poll_cap,
+                    artifactRequestsUsed=artifact_used,artifactAttempts=attempt+1,
+                    tagging=dict(tagging,allHistoricalPagesFetched=False,
+                                 inventorySha256=digest(tracked['build-manifest.json'])),**fresh)
+    raise RuntimeError('production verification artifact attempts exhausted')
 
 
 def main(argv=None):

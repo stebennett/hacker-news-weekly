@@ -1,5 +1,7 @@
 import copy
+from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timezone
+import io
 import json
 from pathlib import Path
 import sys
@@ -253,6 +255,66 @@ class WeeklyTests(unittest.TestCase):
         folder = Store(self.work).issue_dir(self.issue.issue_id)
         (folder / 'selected.json').write_text('{}')
         with self.assertRaises(RuntimeError): self.begin()
+
+    def test_website_status_uses_original_dispatch_and_exposes_channel_failure_without_sending(self):
+        jobs = self.root / 'jobs.json'
+        jobs.write_text(json.dumps({'jobs': [{'id': 'weekly', 'timezone': 'Europe/London',
+            'schedule': {'expr': '0 8 * * 5'}, 'last_dispatch': {'scheduled_at': '2026-11-13T08:00:00Z'}}]}))
+        self.approve()
+        saved = Store(self.state).load(self.issue.issue_id)
+        saved['email']['status'] = 'verified'
+        saved['website'] = {'status': 'failed', 'error': 'a private adapter diagnostic'}
+        Store(self.state).save(saved)
+        args = ['website-status', '--job-id', 'weekly', '--jobs', str(jobs), '--state-root', str(self.state)]
+        output, errors = io.StringIO(), io.StringIO()
+        with redirect_stdout(output), redirect_stderr(errors), patch.object(weekly, 'collect_issue', side_effect=AssertionError('collection must not run')):
+            status = weekly.main(args)
+        self.assertEqual(status, 2)
+        self.assertEqual(json.loads(output.getvalue()), {'issueId': self.issue.issue_id,
+            'emailStatus': 'verified', 'websiteStatus': 'failed'})
+        self.assertNotIn('private adapter diagnostic', output.getvalue() + errors.getvalue())
+        saved['website'] = {'status': 'verified', 'commit': 'a'*40}
+        Store(self.state).save(saved)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            status = weekly.main(args)
+        self.assertEqual(status, 0)
+        self.assertEqual(json.loads(output.getvalue())['websiteStatus'], 'verified')
+        self.assertEqual(Store(self.state).load(self.issue.issue_id)['email']['status'], 'verified')
+
+    def test_website_status_missing_state_fails_without_creating_private_directories(self):
+        jobs = self.root / 'jobs.json'
+        jobs.write_text(json.dumps({'jobs': [{'id': 'weekly', 'timezone': 'Europe/London',
+            'schedule': {'expr': '0 8 * * 5'}, 'last_dispatch': {'scheduled_at': '2026-11-13T08:00:00Z'}}]}))
+        output, errors = io.StringIO(), io.StringIO()
+        with redirect_stdout(output), redirect_stderr(errors):
+            status = weekly.main(['website-status', '--job-id', 'weekly', '--jobs', str(jobs),
+                                  '--state-root', str(self.state)])
+        self.assertEqual(status, 2)
+        self.assertFalse(self.state.exists())
+        self.assertEqual(output.getvalue(), '')
+
+    def test_website_status_refuses_symlinked_private_state_and_review_tampering(self):
+        jobs = self.root / 'jobs.json'
+        jobs.write_text(json.dumps({'jobs': [{'id': 'weekly', 'timezone': 'Europe/London',
+            'schedule': {'expr': '0 8 * * 5'}, 'last_dispatch': {'scheduled_at': '2026-11-13T08:00:00Z'}}]}))
+        self.approve()
+        state = Store(self.state).load(self.issue.issue_id)
+        state['website']['status'] = 'verified'
+        Store(self.state).save(state)
+        linked = self.root / 'linked-state'
+        linked.symlink_to(self.state, target_is_directory=True)
+        args = ['website-status', '--job-id', 'weekly', '--jobs', str(jobs), '--state-root', str(linked)]
+        output, errors = io.StringIO(), io.StringIO()
+        with redirect_stdout(output), redirect_stderr(errors):
+            self.assertEqual(weekly.main(args), 2)
+        self.assertEqual(output.getvalue(), '')
+        (self.state/self.issue.issue_id/'reviewed.json').write_text('tampered review')
+        args[-1] = str(self.state)
+        output, errors = io.StringIO(), io.StringIO()
+        with redirect_stdout(output), redirect_stderr(errors):
+            self.assertEqual(weekly.main(args), 2)
+        self.assertEqual(output.getvalue(), '')
 
     def test_original_dispatch_not_today_determines_issue(self):
         jobs = self.root / 'jobs.json'

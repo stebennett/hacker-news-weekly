@@ -93,6 +93,7 @@ Once an approved content PR has been merged and deployed, replace website settin
 ```json
 {
   "website_publish": ["python3", "-m", "runtime.site_verify", "resolve", "--settings", "/private/twihn-site.json", "--context", "{context}"],
+  "website_resolve": ["python3", "-m", "runtime.site_verify", "resolve", "--settings", "/private/twihn-site.json", "--context", "{context}"],
   "website_verify": ["python3", "-m", "runtime.site_verify", "verify", "--settings", "/private/twihn-site.json", "--context", "{context}"]
 }
 ```
@@ -108,6 +109,8 @@ Private `twihn-site.json`:
   "timeout": 30
 }
 ```
+
+`website_resolve` is a **read-only** production-main resolver for retries with an already recorded commit. It must use the trusted `runtime.site_verify resolve` adapter (not the mutating scheduled publisher). If main has advanced, it validates the frozen issue on current main before the full deployment/byte verifier runs; the original SHA is retained as `publicationCommit` and the verified `commit` is the current deployed SHA. A failed resolver/readback or a missing resolver with a saved commit does not re-enter publication. The scheduled automatic publisher remains the separately reviewed content-only adapter in [SCHEDULED_JOB.md](SCHEDULED_JOB.md); do not substitute this example's read-only `website_publish` for that scheduled adapter.
 
 `resolve` performs **read-only** GitHub API calls: resolve actual production-branch commit, read that commit's tracked public issue, compare all ordered IDs, metrics, URLs, timestamps and both summaries with the frozen legacy data. It does not push, create/merge PRs, or publish new content. Import/publication of new weekly content still needs the approved content PR workflow and explicit policy; there is no hidden auto-merge or unchecked main push.
 

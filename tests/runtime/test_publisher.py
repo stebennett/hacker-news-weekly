@@ -179,10 +179,109 @@ class PublisherTests(unittest.TestCase):
                         self.publisher.publish()
                 prepare.assert_not_called(); git.assert_not_called()
 
+    def test_transient_effective_rules_and_detail_reads_retry_with_same_write_identity(self):
+        for stage, failure in [('rules', pub.GitHubError('PRIVATE-TOKEN', 429)),
+                               ('detail_502', pub.GitHubError('PRIVATE-TOKEN', 502)),
+                               ('detail_transport', pub.GitHubError('PRIVATE-TOKEN', category='transport'))]:
+            with self.subTest(stage=stage):
+                self.calls = []
+                rules_reads = []; detail_reads = []
+                def rules(path, key=None):
+                    if '/rules/branches/main' in path:
+                        rules_reads.append(path)
+                        if stage == 'rules' and len(rules_reads) == 1: raise failure
+                    return self.paginate(path, key)
+                def detail(method, path, payload=None):
+                    if path.endswith('/rulesets/42'):
+                        detail_reads.append(path)
+                        if stage.startswith('detail') and len(detail_reads) == 1: raise failure
+                    return self.api(method, path.removeprefix('/repos/owner/repo'), payload)
+                self.github.paginate.side_effect = rules
+                self.github.request.side_effect = detail
+                with patch.object(pub.time, 'sleep') as sleep:
+                    pub.strict_policy(self.github, self.publisher.settings)
+                self.assertTrue(self.github.write)
+                self.assertEqual(len(rules_reads), 2 if stage == 'rules' else 1)
+                self.assertEqual(len(detail_reads), 2 if stage.startswith('detail') else 1)
+                self.assertLessEqual(sleep.call_count, 1)
+
+    def test_policy_permanent_failures_are_classified_and_never_retried(self):
+        cases = [('invalid', None, 'policy_invalid', 'effective_rules'),
+                 ('denied', pub.GitHubError('PRIVATE-TOKEN', 403), 'authorization', 'effective_rules'),
+                 ('malformed', pub.GitHubError('PRIVATE-TOKEN', category='malformed_response'), 'malformed_response', 'effective_rules')]
+        for case, error, category, stage in cases:
+            with self.subTest(case=case):
+                self.rules = [] if case == 'invalid' else [dict(type='required_status_checks', ruleset_id=42, parameters=self.parameters)]
+                reads = []
+                def rules(path, key=None):
+                    reads.append(path)
+                    if error: raise error
+                    return self.rules
+                self.github.paginate.side_effect = rules
+                with patch.object(pub.time, 'sleep') as sleep, self.assertRaises(pub.PolicyError) as caught:
+                    pub.strict_policy(self.github, self.publisher.settings)
+                self.assertEqual((caught.exception.category, caught.exception.stage, caught.exception.status),
+                                 (category, stage, 403 if case == 'denied' else None))
+                self.assertNotIn('PRIVATE-TOKEN', str(caught.exception))
+                self.assertEqual(len(reads), 1)
+                sleep.assert_not_called()
+
+    def test_policy_retries_stop_at_deadline_without_unbounded_reads(self):
+        self.publisher.settings['_deadline'] = time.monotonic() - 1
+        self.github.paginate.side_effect = pub.GitHubError('PRIVATE-TOKEN', 429)
+        with patch.object(pub.time, 'sleep') as sleep, self.assertRaises(pub.PolicyError) as caught:
+            pub.strict_policy(self.github, self.publisher.settings)
+        self.assertEqual((caught.exception.category, caught.exception.stage, caught.exception.status),
+                         ('deadline', 'effective_rules', None))
+        self.github.paginate.assert_not_called()
+        sleep.assert_not_called()
+
+    def test_policy_transient_read_exhaustion_is_bounded_and_safe(self):
+        self.github.paginate.side_effect = pub.GitHubError('PRIVATE-TOKEN', 502)
+        with patch.object(pub.time, 'sleep') as sleep, self.assertRaises(pub.PolicyError) as caught:
+            pub.strict_policy(self.github, self.publisher.settings)
+        self.assertEqual((caught.exception.category, caught.exception.stage, caught.exception.status),
+                         ('transient_read', 'effective_rules', 502))
+        self.assertEqual(self.github.paginate.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+        self.assertNotIn('PRIVATE-TOKEN', str(caught.exception))
+
+    def test_policy_detail_and_identity_failures_never_retry(self):
+        self.ruleset['current_user_can_bypass'] = 'always'
+        with patch.object(pub.time, 'sleep') as sleep, self.assertRaises(pub.PolicyError) as caught:
+            pub.strict_policy(self.github, self.publisher.settings)
+        self.assertEqual((caught.exception.category, caught.exception.stage), ('policy_invalid', 'ruleset_detail'))
+        self.assertEqual(self.github.request.call_count, 1)
+        sleep.assert_not_called()
+        self.github.write = False
+        self.github.paginate.reset_mock(); self.github.request.reset_mock()
+        with self.assertRaises(pub.PolicyError) as caught:
+            pub.strict_policy(self.github, self.publisher.settings)
+        self.assertEqual((caught.exception.category, caught.exception.stage), ('identity', 'identity'))
+        self.github.paginate.assert_not_called(); self.github.request.assert_not_called()
+
+    def test_policy_rechecked_at_merge_after_a_transient_read(self):
+        rules_reads = 0
+        def rules(path, key=None):
+            nonlocal rules_reads
+            if '/rules/branches/main' in path:
+                rules_reads += 1
+                if rules_reads == 4: raise pub.GitHubError('PRIVATE-TOKEN', 429)
+            return self.paginate(path, key)
+        self.github.paginate.side_effect = rules
+        with patch.object(self.publisher, 'prepare', side_effect=self.prepare), patch.object(self.publisher, 'git', side_effect=self.git), \
+             patch.object(self.publisher, 'api', side_effect=self.api), patch.object(self.publisher, 'verify_issue'):
+            with patch.object(pub.time, 'sleep'):
+                self.assertEqual(self.publisher.publish(), {'commit': MERGED})
+        self.assertEqual(rules_reads, 5)
+        self.assertEqual(len([x for x in self.calls if x[:2] == ('PUT', '/pulls/7/merge')]), 1)
+
     def test_policy_read_denied_stops_before_checkout(self):
         self.github.paginate.side_effect = pub.GitHubError('GitHub API HTTP 403', 403)
         with patch.object(self.publisher, 'prepare') as prepare, patch.object(self.publisher, 'git') as git:
-            with self.assertRaisesRegex(RuntimeError, 'configure'): self.publisher.publish()
+            with self.assertRaisesRegex(RuntimeError, 'category=authorization.*stage=effective_rules.*status=403') as caught:
+                self.publisher.publish()
+        self.assertNotIn('configure an active main branch ruleset', str(caught.exception))
         prepare.assert_not_called(); git.assert_not_called()
 
     def test_policy_rechecked_before_push_and_pr_creation(self):
@@ -240,6 +339,7 @@ class PublisherTests(unittest.TestCase):
         self.assertFalse(result['automaticPublicationReady'])
         self.assertFalse(result['writeTested'])
         self.assertIn('strict', result['blocker'])
+        self.assertIn('category=policy_invalid stage=effective_rules status=none', result['blocker'])
 
     def test_complete_guarded_content_merge_and_readback(self):
         result, verify = self.publish()

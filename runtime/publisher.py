@@ -97,6 +97,44 @@ def allowed_paths(paths, issue, selected_ids=()):
 
 
 GITHUB_ACTIONS_ID = 15368
+POLICY_BLOCKER = ('automatic publication blocked: configure an active main branch ruleset with strict '
+                  'required checks pinned to GitHub Actions integration 15368 and no publisher App bypass; '
+                  'readback must confirm current_user_can_bypass=never')
+POLICY_TRANSIENT_STATUSES = {408, 429, 500, 502, 503, 504}
+
+
+class PolicyError(RuntimeError):
+    """Fail closed with only fixed diagnostics, never GitHub response text."""
+    def __init__(self, category, stage, status=None):
+        self.category, self.stage = category, stage
+        self.status = status if type(status) is int and 100 <= status <= 599 else None
+        reason = (POLICY_BLOCKER if category == 'policy_invalid' else
+                  'automatic publication blocked: strict policy could not be verified')
+        super().__init__(f'{reason} [category={category} stage={stage} '
+                         f'status={self.status if self.status is not None else "none"}]')
+
+
+def policy_read(read, stage, settings):
+    """Retry only a transient policy GET, at most three times under the stage deadline."""
+    deadline = settings.get('_deadline')
+    for attempt in range(3):
+        if deadline is not None and time.monotonic() >= deadline:
+            raise PolicyError('deadline', stage)
+        try:
+            return read()
+        except GitHubError as exc:
+            transient = (exc.status in POLICY_TRANSIENT_STATUSES or
+                         exc.status is None and exc.category == 'transport')
+            if not transient:
+                category = ('authorization' if exc.status in (401, 403) else
+                            'malformed_response' if exc.category == 'malformed_response' else 'read_failure')
+                raise PolicyError(category, stage, exc.status) from None
+            if attempt == 2:
+                raise PolicyError('transient_read', stage, exc.status) from None
+            remaining = float('inf') if deadline is None else deadline - time.monotonic()
+            if remaining <= 0:
+                raise PolicyError('deadline', stage, exc.status) from None
+            time.sleep(min(0.25 * (2 ** attempt), remaining))
 
 
 def required_checks(settings):
@@ -113,15 +151,14 @@ def strict_policy(github, settings):
     reject a stale base atomically. Missing bypass_actors proves nothing: GitHub
     omits it for readers, so require explicit current_user_can_bypass=never.
     """
-    blocker = ('automatic publication blocked: configure an active main branch ruleset with strict '
-               'required checks pinned to GitHub Actions integration 15368 and no publisher App bypass; '
-               'readback must confirm current_user_can_bypass=never')
+    stage = 'identity'
     try:
         names = required_checks(settings)
         if github.write is not True:
-            raise ValueError()
+            raise PolicyError('identity', stage)
         prefix = '/repos/' + repository(settings)
-        rules = github.paginate(prefix + '/rules/branches/main')
+        stage = 'effective_rules'
+        rules = policy_read(lambda: github.paginate(prefix + '/rules/branches/main'), stage, settings)
         covered = set()
         for rule in rules:
             if rule['type'] != 'required_status_checks':
@@ -135,7 +172,8 @@ def strict_policy(github, settings):
             checks = params['required_status_checks']
             if not isinstance(checks, list) or not checks:
                 raise ValueError()
-            details = github.request('GET', prefix + '/rulesets/' + str(identifier))
+            stage = 'ruleset_detail'
+            details = policy_read(lambda: github.request('GET', prefix + '/rulesets/' + str(identifier)), stage, settings)
             if (details['id'] != identifier or details['enforcement'] != 'active' or
                     details['target'] != 'branch' or details.get('current_user_can_bypass') != 'never' or
                     not any(r['type'] == 'required_status_checks' and r.get('parameters') == params
@@ -146,10 +184,17 @@ def strict_policy(github, settings):
                     if type(check.get('integration_id')) is not int or check['integration_id'] != GITHUB_ACTIONS_ID:
                         raise ValueError()
                     covered.add(check['context'])
+            stage = 'effective_rules'
         if covered != names:
             raise ValueError()
-    except (RuntimeError, KeyError, TypeError, ValueError, AttributeError):
-        raise RuntimeError(blocker) from None
+    except PolicyError:
+        raise
+    except (KeyError, TypeError, AttributeError):
+        raise PolicyError('malformed_response', stage) from None
+    except (RuntimeError, ValueError):
+        if settings.get('_deadline') is not None and time.monotonic() >= settings['_deadline']:
+            raise PolicyError('deadline', stage) from None
+        raise PolicyError('policy_invalid', stage) from None
 
 
 class Publisher:

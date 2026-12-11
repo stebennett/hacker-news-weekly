@@ -17,9 +17,10 @@ from .orchestrator import RuntimeError
 
 
 class GitHubError(RuntimeError):
-    def __init__(self, message, status=None):
+    def __init__(self, message, status=None, *, category=None):
         super().__init__(message)
         self.status = status
+        self.category = category
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -64,13 +65,16 @@ class GitHub:
                     raise GitHubError('GitHub redirect refused')
                 raw = response.read(20 * 1024 * 1024 + 1)
                 if len(raw) > 20 * 1024 * 1024:
-                    raise GitHubError('GitHub response too large')
-                return json.loads(raw) if raw else None
+                    raise GitHubError('GitHub response too large', category='malformed_response')
+                try:
+                    return json.loads(raw) if raw else None
+                except ValueError:
+                    raise GitHubError('GitHub API invalid JSON', category='malformed_response') from None
         except HTTPError as exc:
             # Never log response bodies, request headers, JWTs or token payloads.
             raise GitHubError(f'GitHub API HTTP {exc.code}', exc.code) from None
-        except (URLError, OSError, ValueError):
-            raise GitHubError('GitHub API transport or JSON failure') from None
+        except (URLError, OSError):
+            raise GitHubError('GitHub API transport failure', category='transport') from None
 
     def _installation_token(self):
         if self._token and time.time() < self._expires - 60:
@@ -144,15 +148,18 @@ class GitHub:
         for page in range(1, max_pages + 1):
             query['page'] = str(page)
             data = self.request('GET', parts.path + '?' + urlencode(query))
-            batch = data[key] if key else data
+            try:
+                batch = data[key] if key else data
+            except (KeyError, TypeError):
+                raise GitHubError('invalid paginated GitHub response', category='malformed_response') from None
             if not isinstance(batch, list):
-                raise GitHubError('invalid paginated GitHub response')
+                raise GitHubError('invalid paginated GitHub response', category='malformed_response')
             output.extend(batch)
             if len(batch) < 100:
                 if key and 'total_count' in data and len(output) != data['total_count']:
-                    raise GitHubError('incomplete paginated GitHub response')
+                    raise GitHubError('incomplete paginated GitHub response', category='malformed_response')
                 return output
-        raise GitHubError('GitHub pagination limit exceeded')
+        raise GitHubError('GitHub pagination limit exceeded', category='malformed_response')
 
     def git_env(self):
         """Return credential-bearing child env; never persist or print this mapping."""

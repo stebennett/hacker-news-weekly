@@ -40,6 +40,9 @@ with (root/'calls').open('a') as f:f.write(mode+'\\n')
 if mode=='fail':sys.exit(1)
 if mode=='sleep':time.sleep(30)
 if mode=='publish':print(json.dumps({'commit':'a'*40}))
+if mode=='resolve-current':print(json.dumps({'commit':'b'*40}))
+if mode=='resolve-next':print(json.dumps({'commit':'c'*40}))
+if mode=='bad-resolve':print(json.dumps({'commit':'not-a-commit'}))
 if mode=='verify-site':print(json.dumps(dict(verified=True,issueId=ctx['issueId'],reviewedSha256=ctx['reviewedSha256'],commit=ctx['commit'],deploymentId='deploy-1',url='https://twihn.com/issues/'+ctx['issueId']+'/',production=True,https=True,manifestMatched=True,htmlMatched=True,jsonMatched=True,cacheChecked=True)))
 if mode=='preflight':print(json.dumps(dict(accountChecked=True,sentItemsChecked=True,sender='sender@example.org',recipient='reader@example.org')))
 if mode=='verify-email':print(json.dumps(dict(verified=True,messageId=ctx['messageId'],messageSha256=ctx['messageSha256'],recipient='reader@example.org',sentItemsId='sent-1')))
@@ -217,6 +220,115 @@ if mode=='verify-email':print(json.dumps(dict(verified=True,messageId=ctx['messa
         self.assertEqual(self.store.load(self.issue.issue_id)['email']['status'],'in_progress')
         state=self.run_runtime()
         self.assertEqual(state['email']['status'],'ambiguous');self.assertEqual(self.calls().count('send'),1)
+
+    def test_historical_website_reconcile_uses_current_main_without_republishing_or_resending(self):
+        self.prep(); initial = self.run_runtime()
+        self.assertEqual(initial['website']['commit'], 'a'*40)
+        folder = self.store.issue_dir(self.issue.issue_id)
+        original_email = json.dumps(initial['email'], sort_keys=True)
+        saved = self.store.load(self.issue.issue_id)
+        saved['website']['status'] = 'failed'
+        self.store.save(saved)
+        self.config['website_resolve'] = [sys.executable, str(self.adapter), 'resolve-current', '{context}', str(self.root)]
+        before = self.calls()
+        repaired = self.run_runtime(website_only=True)
+        self.assertEqual(repaired['website']['status'], 'verified')
+        self.assertEqual(repaired['website']['commit'], 'b'*40)
+        self.assertEqual(repaired['website']['publicationCommit'], 'a'*40)
+        self.assertEqual(repaired['website']['evidence']['commit'], 'b'*40)
+        self.assertEqual(json.dumps(repaired['email'], sort_keys=True), original_email)
+        self.assertEqual(self.calls()[len(before):], ['resolve-current', 'verify-site'])
+        self.assertEqual(json.loads((folder/'context.json').read_text())['publicationCommit'], 'a'*40)
+
+    def test_historical_resolve_failure_does_not_republish_or_resend(self):
+        self.prep(); initial = self.run_runtime()
+        saved = self.store.load(self.issue.issue_id)
+        saved['website']['status'] = 'failed'
+        self.store.save(saved)
+        self.config['website_resolve'] = [sys.executable, str(self.adapter), 'bad-resolve', '{context}', str(self.root)]
+        before = self.calls()
+        repaired = self.run_runtime(website_only=True)
+        self.assertEqual(repaired['website']['status'], 'failed')
+        self.assertEqual(repaired['website']['commit'], 'a'*40)
+        self.assertEqual(repaired['email'], initial['email'])
+        self.assertEqual(self.calls()[len(before):], ['bad-resolve'])
+
+    def test_historical_failed_readback_preserves_original_commit_for_safe_retry(self):
+        self.prep(); initial = self.run_runtime()
+        saved = self.store.load(self.issue.issue_id)
+        saved['website']['status'] = 'failed'
+        self.store.save(saved)
+        self.config['website_resolve'] = [sys.executable, str(self.adapter), 'resolve-current', '{context}', str(self.root)]
+        self.config['website_verify'][2] = 'fail'
+        before = self.calls()
+        failed = self.run_runtime(website_only=True)
+        self.assertEqual(failed['website']['status'], 'failed')
+        self.assertEqual(failed['website']['commit'], 'b'*40)
+        self.assertEqual(failed['website']['publicationCommit'], 'a'*40)
+        self.assertEqual(self.calls()[len(before):], ['resolve-current', 'fail'])
+        self.config['website_verify'][2] = 'verify-site'
+        retried = self.run_runtime(website_only=True)
+        self.assertEqual(retried['website']['status'], 'verified')
+        self.assertEqual(retried['website']['commit'], 'b'*40)
+        self.assertEqual(retried['website']['publicationCommit'], 'a'*40)
+        self.assertEqual(retried['email'], initial['email'])
+        self.assertEqual(self.calls()[len(before):], ['resolve-current', 'fail', 'resolve-current', 'verify-site'])
+
+    def test_historical_reconciliation_keeps_origin_across_multiple_main_advances(self):
+        self.prep(); self.run_runtime()
+        saved = self.store.load(self.issue.issue_id)
+        saved['website']['status'] = 'failed'
+        self.store.save(saved)
+        self.config['website_resolve'] = [sys.executable, str(self.adapter), 'resolve-current', '{context}', str(self.root)]
+        self.config['website_verify'][2] = 'fail'
+        first = self.run_runtime(website_only=True)
+        self.assertEqual((first['website']['commit'], first['website']['publicationCommit']), ('b'*40, 'a'*40))
+        self.config['website_resolve'][2] = 'resolve-next'
+        self.config['website_verify'][2] = 'verify-site'
+        second = self.run_runtime(website_only=True)
+        self.assertEqual(second['website']['status'], 'verified')
+        self.assertEqual((second['website']['commit'], second['website']['publicationCommit']), ('c'*40, 'a'*40))
+        self.assertEqual(second['website']['evidence']['commit'], 'c'*40)
+        self.assertEqual(self.calls().count('publish'), 1)
+        self.assertEqual(self.calls().count('send'), 1)
+
+    def test_saved_commit_without_resolver_never_republishes_after_failed_readback(self):
+        self.prep(); initial = self.run_runtime()
+        saved = self.store.load(self.issue.issue_id)
+        saved['website']['status'] = 'failed'
+        self.store.save(saved)
+        self.config['website_verify'][2] = 'fail'
+        before = self.calls()
+        repaired = self.run_runtime(website_only=True)
+        self.assertEqual(repaired['website']['status'], 'failed')
+        self.assertEqual(repaired['website']['commit'], 'a'*40)
+        self.assertEqual(repaired['email'], initial['email'])
+        self.assertEqual(self.calls()[len(before):], ['fail'])
+
+    def test_crash_after_historical_resolve_restores_original_commit_without_republishing(self):
+        self.prep(); initial = self.run_runtime()
+        saved = self.store.load(self.issue.issue_id)
+        saved['website']['status'] = 'failed'
+        self.store.save(saved)
+        self.config['website_resolve'] = [sys.executable, str(self.adapter), 'resolve-current', '{context}', str(self.root)]
+        self.save_config()
+        original = orchestrator.bounded
+        def crash_after_worker(argv, *args, **kwargs):
+            result = original(argv, *args, **kwargs)
+            if '--verify-only' in argv:
+                raise SystemExit('simulated crash after verified child context')
+            return result
+        before = self.calls()
+        with self.store.lock(), patch.object(orchestrator, 'bounded', side_effect=crash_after_worker):
+            with self.assertRaises(SystemExit):
+                Runtime(self.store, self.issue.issue_id, self.config_path).website(verify_only=True)
+        context = json.loads((self.store.issue_dir(self.issue.issue_id)/'context.json').read_text())
+        self.assertEqual((context['commit'], context['publicationCommit']), ('b'*40, 'a'*40))
+        retried = self.run_runtime(website_only=True)
+        self.assertEqual(retried['website']['status'], 'verified')
+        self.assertEqual((retried['website']['commit'], retried['website']['publicationCommit']), ('b'*40, 'a'*40))
+        self.assertEqual(retried['email'], initial['email'])
+        self.assertEqual(self.calls()[len(before):], ['resolve-current', 'verify-site', 'resolve-current', 'verify-site'])
 
     def test_interrupted_website_commit_is_read_back_before_republishing(self):
         state=self.prep();state['website']['status']='in_progress';self.store.save(state)
