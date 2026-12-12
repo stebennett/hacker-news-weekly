@@ -32,7 +32,7 @@ npm --version
 
 `dist/` is ignored, generated output, retained locally for inspection but never staged or committed. `verify:dist` independently verifies the complete local release. `verify:reproducible` runs two complete builds in isolated workspaces, with separate output/caches, and compares the complete file inventory and bytes, **including `build-manifest.json`**. CI retains the full check/test suites, rejects any tracked `dist/`, proves repeat-build equality and requires unchanged source worktree/index with no unexpected untracked source.
 
-`TWIHN_SOURCE_REVISION` can record a build/template revision, but this migration keeps the deterministic, CI/publisher/readback-compatible default **`unversioned`**. With output no longer tracked, embedding a commit SHA is not inherently circular; changing provenance is nevertheless a separate compatibility change. Do not set an independent Cloudflare commit-SHA override without matching trusted reconstruction. Resolve the exact deployed commit through external trusted GitHub/Cloudflare production evidence, not the manifest's revision string.
+`TWIHN_SOURCE_REVISION` can record a build/template revision, but this migration keeps the deterministic default **`unversioned`**. With generated output no longer tracked, exact deployed commit identity comes from trusted GitHub/Cloudflare production evidence rather than a manifest revision string. Changing provenance is a separate compatibility change.
 
 ## Content preparation
 
@@ -53,7 +53,7 @@ See [runtime/README.md](runtime/README.md) for the tested CLI, exact private-con
 
 `integrations/render_email.py` supports `--archive-url`, `--message-id`, and private `TWIHN_SENDER`/`TWIHN_RECIPIENT` settings. The existing Friday 08:00 Europe/London agent job can freeze collection and review through `runtime.weekly`, publish through `runtime.publisher`, verify exact Cloudflare production evidence through `runtime.site_verify`, and submit through the durable email runtime. Website failure preserves the validated baseline email; uncertain email submission never automatically resends.
 
-Readback rebuilds expectations from exact deployed-commit **source data** with the installed human-reviewed renderer, schemas and already-installed dependencies. It first binds the complete build-input inventory/bytes to that commit, extracts data only, and uses a disposable workspace isolated from installed weekly data/output/caches and credentials. It never executes fetched code/schema/header policy, uses legacy Git `dist/` as authority or installs packages during recovery. Missing dependencies or incompatible installed source fail website cleanly: pause the scheduler and install the approved compatible release/dependencies under operator control before retrying. No external database is required.
+Post-deploy verification requires exact current-main SHA, frozen review/source parity and trusted Cloudflare production deployment identity, then fetches only HTTPS homepage and frozen issue HTML. It derives the latest issue from exact-commit `data/issues/` source metadata (`data/latest.json` is generated, not tracked), checks homepage heading/link and the issue's four sections for HTML-level visibility (not visibility after external CSS). It does not rebuild output or fetch public JSON, manifest, tags, cards or resources; pre-merge CI and publisher authorization retain full source/build checks. No npm/package installation occurs during read-only reconciliation; website failure never authorizes a resend.
 
 Activation has two independent gates: locally tested source must match human-merged production main, and automatic content publication requires a verified active main-branch ruleset with strict trusted status checks and no publishing-App bypass. The staged scheduler retains the original email-only fallback until source activation, provided no current-issue private work/state exists. Missing server policy blocks website mutations but does not suppress a complete baseline email. The App cannot administer repository rules; the operator configures that prerequisite in GitHub. See [runtime/SCHEDULED_JOB.md](runtime/SCHEDULED_JOB.md) for exact setup, original-scheduler identity, source provenance, private configuration, and repair commands.
 
@@ -100,11 +100,11 @@ add site deployment credentials or make dashboard overrides that conflict with T
    PR on `ci/build-on-deploy` initially stacks on `feat/story-tags`. After the human
    merges tagging, retarget/rebase onto actual main as needed; rerun exact-head CI
    and preview whenever the head changes. Only the human merges the source migration.
-4. Resolve the actual resulting production main commit and verify trusted
-   Cloudflare **production** evidence plus exact manifest/JSON/HTML readback.
-   Use the already-reviewed, tested verification checkout and its preinstalled
-   dependencies for this readback; its build-input bytes must match deployed main.
-   Do not use an incompatible old runtime or install packages during readback.
+4. Resolve the resulting production main commit and verify trusted Cloudflare
+   **production** deployment evidence plus the two-page HTTPS smoke (latest issue
+   on the homepage, named sections on the frozen issue). Source/build parity is
+   established by CI and the publisher, not manifest/JSON readback. Do not use
+   an incompatible old runtime or install packages during reconciliation.
    Only then provision that approved release in the active runtime checkout while
    paused, pass doctor and launch-check, and follow the activation checklist.
    No live job/skill/config change or test email is authorized by this migration.
