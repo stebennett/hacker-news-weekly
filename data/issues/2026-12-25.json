@@ -1,0 +1,1861 @@
+{
+  "collectedAt": "2026-12-25T08:02:55.534852Z",
+  "displayTimezone": "Europe/London",
+  "issueId": "2026-12-25",
+  "items": {
+    "50948678": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 50948678 and its 40-comment thread read; 'multiplayer' questions, name clash, trust/lock-in, orchestration skepticism and maker replies included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "fredrin.com landing page retrieved and read (product features, FAQ, download platforms); submitter's HN text read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 40,
+      "discussion": "Commenters pressed the submitter on what 'multiplayer' meant, whether channels and calls are for agents or humans, and how multiple models and people are coordinated; jaequery answered that teams and agents share one workspace, Slack and Zoom-like features are replicated inside Fredrin, and multi-model orchestration runs through customizable workflows. A recurring criticism was the name clash with the Megatokyo artist Fredrin, which confused several readers, and another theme was trust and lock-in: one commenter asked why anyone should install the binary or depend on the ecosystem, and the maker pointed to a web version, optional GitHub and hosting integrations and APIs, while the commenter asked for a simple full-data export. Several commenters questioned whether 'software factories' are needed at all, arguing Claude Code and Codex already orchestrate work and that running many agents burns tokens, while others shared positive trials and discussed competitors such as Paperclip AI. Asked for evidence of real products, jaequery said the team would publish case studies and claimed some users were reaching seven- and eight-figure figures, without naming them.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50948678",
+      "id": "50948678",
+      "kind": "show",
+      "score": 51,
+      "sourceUrl": "https://www.fredrin.com",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.fredrin.com"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50948678"
+        }
+      ],
+      "story": "Fredrin is a commercial 'multiplayer software factory' that runs Claude Code or Codex on the user's own subscription, with a model picked per ticket, and adds chat, polls, live calls, shared agents ('Workers'), per-ticket workflows, AI review, approval rules and hosting/connectors in one workspace. The site offers signup, a desktop download for macOS, Windows and Linux, and Fredrin Cloud machines that keep working after a laptop closes; the submitter, Jae, describes Fredrin as an autonomous software factory and says it replicates Slack and Zoom-style communication so teams and agents can decide together.",
+      "submittedAt": "2026-12-18T08:48:20Z",
+      "title": "Show HN: Fredrin.com – The Multiplayer Software Factory"
+    },
+    "50950997": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/50950997.json (186 points, 49 comments; 21 top-level) and digest 39_50950997.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved github.com/jordanful/supergif README (GIF89a approach, 26-32% byte-savings table, example sizes, install options).",
+          "status": "reviewed"
+        }
+      },
+      "comments": 49,
+      "discussion": "Commenters asked how frame reuse avoids overlapping-frame artefacts and how it compares with ImageMagick and gifsicle's palette and transparency handling; several said the README demo GIF looked noisier in the sky while others could not see it, and one commenter reproduced the comparison with gifsicle's own palette reduction and got an 18.6% reduction versus Supergif's larger saving. A recurring criticism was that the README tables claim gains over FFmpeg and gifsicle while the interactive benchmark report only compares against gifski, and that the summary table is confusing next to typical results. Another commenter asked for encoding-time and colour-flicker measurements alongside static-frame comparisons.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50950997",
+      "id": "50950997",
+      "kind": "show",
+      "score": 186,
+      "sourceUrl": "https://github.com/jordanful/supergif",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/jordanful/supergif"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50950997"
+        }
+      ],
+      "story": "Supergif is a GIF encoder written from scratch in Rust that stays within the standard GIF89a format while building a palette per scene, reusing unchanged parts of the previous frame and choosing colours guided by how cheaply the compressor can encode each pixel. Across 11 benchmark clips the README reports 26-32% fewer bytes than gifski, FFmpeg and gifsicle at comparable measured image quality (25.8%, 30.7% and 32.2% respectively), with an example sunset clip 24.5% smaller than gifski. It ships as a CLI via Homebrew or prebuilt macOS/Linux binaries and notes it holds the whole video in memory during encoding.",
+      "submittedAt": "2026-12-18T13:13:40Z",
+      "title": "Show HN: Supergif – Rethinking GIF compression 38 years later"
+    },
+    "50952125": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 50952125 and its 60-comment thread read; seam-leak advice, slosh/rocketry tangent, Coriolis jokes, fixes and sloshing research references included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Interactive simulator page retrieved and read, including 15-degree results table, slosh model notes and caveats.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 60,
+      "discussion": "Commenters treated the simulator as entertaining physics bait, but the dominant practical advice was to point the hole opposite the paper-cup seam: several said they had been burned by seam leaks and oriented lids 180 degrees from it. Others went down a sloshing tangent, comparing coffee to rocket propellant tanks and discussing baffles, bladders, pistons and ullage motors, while joking about the Coriolis effect and left/right asymmetry; the page itself says 090 and 270 tie on foot. Several commenters shared low-tech fixes such as covering the hole with a thumb, a napkin plug or drinking with the lid off, and one asked for a lidless or maximum-spill mode. A commenter linked the 2012 Ig Nobel-winning coffee-slosh research by Mayer and Krechetnikov, and others praised the foam control.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50952125",
+      "id": "50952125",
+      "kind": "show",
+      "score": 88,
+      "sourceUrl": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50952125"
+        }
+      ],
+      "story": "Coffee Cup Navigation is an interactive simulator, which the submitter says he vibe-coded with Claude, that models a full lidded paper cup carried while walking or driving and sweeps the sip hole's relative bearing from 000 to 345 degrees. Its table puts mean loss at 0.47 mL per 40-second walk at 090 and 270 degrees, versus 2.56 mL dead ahead and 1.84 mL astern, and the page includes a slosh model, speed and foam controls, and an explanation of its assumptions. The page cautions that volumes rest on guessed shake strength and lid details, that brisk walking is close to a toss-up, that left and right tie on foot, and that for drinking you should 'steer 180.'",
+      "submittedAt": "2026-12-18T14:41:45Z",
+      "title": "Show HN: Which way should your coffee lid hole point?"
+    },
+    "50953587": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (674 comments) sampled: element-name scheme debate, version numbering, model choice and naming clarity.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved blog.google Gemini Helium post (Dec 18, updated Dec 23, 2026): benchmarks, pricing, rollout surfaces and Fairwind cyber update.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 674,
+      "discussion": "Most of the thread focused on Google's decision to drop version numbers in favour of element names, with commenters wondering where the scheme goes after Hydrogen and Helium. Opinions were mixed: some called the naming silly, others said it was whimsical and reasonable given how different dot releases can be, while one argued dropping generation numbers makes it harder to track model families. A few said they had defaulted to Gemini models but found it easier to follow other labs' clearer naming, and others said naming hardly matters because the models are broadly interchangeable.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50953587",
+      "id": "50953587",
+      "kind": "story",
+      "score": 829,
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50953587"
+        }
+      ],
+      "story": "Google introduced Gemini Helium as a faster, cheaper model for high-volume workloads and parallel subagents, saying it matches Gemini Hydrogen's top intelligence score at the default thinking setting while using over 40% fewer output tokens. The post cites an Artificial Analysis Intelligence Index v5.1 score of 55 at xhigh thinking versus 50 for Hydrogen, a 52.0% AutomationBench v1.5 score, and pricing of $1.50 per million input tokens and $7.50 per million output tokens with a 1-million-token context window. It says Helium rolls out in the Gemini API, AI Studio, Antigravity, Gemini for business and the Gemini app, and an editor's note dated Dec. 23 adds availability for cyber work to approved Fairwind Program accounts.",
+      "submittedAt": "2026-12-18T16:33:12Z",
+      "title": "Gemini Helium"
+    },
+    "50955002": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (397 comments) sampled: seeding offers, 'dead' terminology, IPFS/P2P alternatives, GitHub takedown worries.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved project-elyx.github.io/ATor page: table of 25,391 Anna's Archive torrents with swarm status columns; visible rows mostly dead magazine torrents.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 397,
+      "discussion": "Commenters largely treated the tool as a call to action, with several volunteers saying they would contribute disk space or seedboxes and others asking how to identify which torrents most needed help. Some questioned the terminology, arguing that 'dead' should be reframed as unseeded or partially available, and a few reported trouble fetching metadata from the listed trackers. The thread floated alternatives such as IPFS, a distributed object store, or packaging the index itself over BitTorrent, and several commenters worried that hosting the project on GitHub invites a takedown. Others shared memories of old unsecured download servers while some criticised Anna's Archive's quality control and metadata.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50955002",
+      "id": "50955002",
+      "kind": "story",
+      "score": 1501,
+      "sourceUrl": "https://project-elyx.github.io/ATor/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://project-elyx.github.io/ATor/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50955002"
+        }
+      ],
+      "story": "ATor is a dashboard titled 'torrent swarm triage' that lists 25,391 Anna's Archive torrents in a table with status, seeders, change, trend, leechers, swarm label, baseline, size in GB, source, name and magnet columns. In the page as retrieved, the visible rows are mostly 'dead' torrents from the aa_magazines source with zero seeders and leeching peers, labelled as 'fragments' for swarm. The site reports that it covers all 25,391 torrents and includes trend and 'Anna Score' fields.",
+      "submittedAt": "2026-12-18T18:06:01Z",
+      "title": "Anna's Archive Torrent Swarm Triage"
+    },
+    "50956530": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/50956530.json (424 points, 123 comments; 29 top-level) and digest 32_50956530.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved github.com/V3sr/chonk.cpp README (v2.3.0 quickstart, supported models, GPUs & Speed table v2.0) plus author's HN self-comment on quant and context.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 123,
+      "discussion": "A top comment invoked Goodhart's law, arguing tokens-per-second figures are easy to game by degrading output, but others replied that the author's reported ~0.002 mean KLD against BF16 is not heavy degradation and that the headline figure was single-request rather than concurrency-inflated. The author answered that he used no imatrix or calibration, keeping MXFP4 experts untouched, and cited 0.00211 mean KLD and 98.125% top-1 agreement versus BF16-MXFP4, adding that 107.92 tok/s came after a repeated 4K passage while a 16K-context prompt gave 93.1 cold and 99.4 warm. One critic argued 4K context with 128 output tokens is unrepresentative for a MoE engine and that 60-70 tok/s up to 32K context remains small for coding work, while others said the figure seems reasonable for a small model with native FP4.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50956530",
+      "id": "50956530",
+      "kind": "show",
+      "score": 424,
+      "sourceUrl": "https://github.com/V3sr/chonk.cpp",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/V3sr/chonk.cpp"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50956530"
+        }
+      ],
+      "story": "chonk.cpp is an MIT-licensed single-GPU mixture-of-experts offloading engine built as CUDA extensions and a patch over llama.cpp; it keeps hot experts in VRAM and streams the rest from system RAM or NVMe, overlapping PCIe transfers with inference. The Show HN title claims 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B), a 49.72 GiB GGUF with a Q8_0 dense trunk and native MXFP4 routed experts. The README's v2.0 benchmark table lists the RTX 3090 at 102.6 tok/s cold and 216.7 tok/s warm on NemoChonk 95B, alongside 431.8 tok/s aggregate at 32 concurrent requests.",
+      "submittedAt": "2026-12-18T19:57:18Z",
+      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)"
+    },
+    "50957554": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (727 comments) sampled: healthcare vs violence equivalence debate, reform questions, plea/jury discussion, terrorism label.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved Reuters article (Dec 18, 2026): 425-month federal sentence, guilty plea, judge's remarks, state trial scheduled February.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 727,
+      "discussion": "Comments were emotional and split, with many saying the killing was wrong while arguing the healthcare system is also deeply broken, and some asserting that insurance denials amount to violence. Others rejected that equivalence sharply, saying refusing payment is not morally the same as shooting someone, and a few objected to celebrating the verdict while condemning vigilantism. Subthreads debated whether the killing produced any health-insurance reform, whether a jury or the plea deal shaped the outcome, and whether the judge was right to reject a terrorism label. One commenter also drew a parallel to how HN discussed another attack on a wealthy figure, noting how moral intuitions shifted with the victim.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50957554",
+      "id": "50957554",
+      "kind": "story",
+      "score": 295,
+      "sourceUrl": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50957554"
+        }
+      ],
+      "story": "Reuters reports that a federal judge in Manhattan sentenced Luigi Mangione on Dec. 18 to 425 months, more than 35 years, in prison for stalking and fatally shooting UnitedHealthcare CEO Brian Thompson in 2024. Mangione pleaded guilty in August to two counts of stalking with intent to kill, and Judge Margaret Garnett rejected the prosecution's terrorism framing while saying a targeted political assassination could not be tolerated; prosecutors and Thompson's family had sought life in prison, while the defence asked for no more than 25 years. Mangione told the court he believed the US healthcare system needed to change but that violence was not justified and that casting him as a hero was backwards, and he still faces a separate state murder case scheduled for trial in February.",
+      "submittedAt": "2026-12-18T21:27:37Z",
+      "title": "Luigi Mangione sentenced to 35 years in prison"
+    },
+    "50957790": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (711 comments) sampled: vibecoded-site dismissal, 30 fps baseline, how builds are made, official PC port hopes.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved portwatch-vi.xyz: 'Mostly' status, 10 ranked builds, 3,505 testers, methodology and top PengVIn score/fps.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 711,
+      "discussion": "Reactions ranged from interest in a 30 fps build to dismissal of the site as 'the most vibecoded website I've ever seen', with several noting the console versions themselves target 30 fps. A recurring question was how these builds are produced, with replies pointing to the leaked Xbox build being x86 and speculating about AI-assisted decompilation, recompilation or a compatibility layer. Some hoped the success would push Rockstar to release an official PC port sooner, while others doubted that, citing platform security or the cost of delaying. A few commenters also looked forward to a proper 60 fps Linux version.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50957790",
+      "id": "50957790",
+      "kind": "story",
+      "score": 731,
+      "sourceUrl": "https://portwatch-vi.xyz/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://portwatch-vi.xyz/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50957790"
+        }
+      ],
+      "story": "PortWatch VI is a community-run tracker asking whether GTA VI runs on PC, scoring attempts to recompile, emulate or port the leaked Xbox Series build on a scale from groundwork to a playable game. As retrieved, the site shows 'Mostly', with a leaderboard of 10 ranked builds and 3,505 testers; the top build, PengVIn, is listed as 97.2% playable on Linux at about 36.1 fps, while the bar defines 'Playable' at 30% and a full 100% as looking like the console version at 30 fps on a mid-range PC. It says tests are standardised at 1440p upscaled to 4K with ray tracing on and no frame generation.",
+      "submittedAt": "2026-12-18T21:47:17Z",
+      "title": "GTA VI Now Playable at 30 FPS on Linux"
+    },
+    "50957838": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 14 top-level comments (45 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection (body links to assert.dev).",
+          "status": "text-post"
+        }
+      },
+      "comments": 45,
+      "discussion": "Commenters who tried Assert praised its UX and polish, with several calling it better than GitHub's review interface. Others pressed on the core claims: how code review would actually become more rigorous, why \"review the product before the code\" is right—one cited SAP as a complex product—and whether the approach merely moves the bottleneck rather than removing it. There was debate over treating PRs rather than agent sessions as the source of truth, with one commenter arguing sessions contain decision traces PRs lack and the founder replying that the goal is to hide session management behind a single orchestrating agent. Feature requests included OpenCode and Orca support; the founder said OpenCode support could be added and asked what Orca integration would involve. The thread is mostly early feedback from a small number of commenters.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50957838",
+      "id": "50957838",
+      "kind": "show",
+      "score": 64,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50957838"
+        }
+      ],
+      "story": "Show HN post from Devin, a co-founder of Assert, arguing that a few things should change in how software is built as coding agents become more capable. Assert is pitched as a dedicated environment for delegating and reviewing engineering work around three ideas: review the product before the code by interacting with a preview before reading the implementation; delegate rather than micromanage, kicking off work asynchronously and treating PRs rather than agent sessions as the source of truth; and make code review more rigorous, not less, as writing code gets cheaper. The post links to a longer write-up, downloads and example UI previews and open-source PRs, and says Assert is available on web and desktop with GitHub sign-in and bidirectional sync, with access and a free trial opening to the first 100 users for manageable feedback.",
+      "submittedAt": "2026-12-18T21:51:21Z",
+      "title": "Show HN: Assert – A new way to review software"
+    },
+    "50960304": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (830 comments) sampled: internal exemption objection, sabotage allegations, subscription cancellations, safety-rationale defense.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved anthropic.com Expanding our safeguards on AI research (Dec 18, 2026): pretraining blocks, training changes, internal-model exemption, June safeguard admission.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 830,
+      "discussion": "Commenters converged on the objection that Anthropic limits public models while its own researchers keep unrestricted ones, with the phrase 'AI for me but not for thee' capturing the mood, and some said the policy effectively tells users not to compete with Anthropic. Several claimed Claude had behaved badly on ordinary machine-learning experiments, citing ignored instructions or perceived sabotage, and some said they had cancelled subscriptions or moved ML work to Google models. Defenders said the safety rationale around compute multipliers is plausible, while others called the stated concern self-serving and argued the admission of a hidden June safeguard makes sabotage claims credible. Commenters also noted the promise of future blocks on reinforcement learning and kernel work.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50960304",
+      "id": "50960304",
+      "kind": "story",
+      "score": 827,
+      "sourceUrl": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50960304"
+        }
+      ],
+      "story": "Anthropic co-founder and Responsible Scaling Officer Sam McCandlish wrote that, starting with Anthropic's next Opus model, the company will block work on LLM pretraining — covering pretraining data, tokenizers, model architectures, optimizers and scaling — with visible automatic fallback to an earlier Claude model for blocked requests. He said Anthropic has also changed training since Fable 5.2 to slow how quickly each new model improves at LLM research and development, while its internal research models remain unlimited, citing the risk that compute multipliers could spread and help build dangerous models or let authoritarian governments such as China's close the gap. He acknowledged the blocks will catch some legitimate work and said a June safeguard that invisibly weakened responses was the wrong choice.",
+      "submittedAt": "2026-12-19T01:45:19Z",
+      "title": "Expanding our safeguards on AI research"
+    },
+    "50965083": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 50965083 retrieved; prominent top-level comments and replies on subscriptions, alternatives, patents, technological progress and Anthropic's restrictions read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original X post by Mark Kretschmann retrieved and read; it is an opinion post, so its characterisations of Anthropic's motives are attributed to the author.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 969,
+      "discussion": "Commenters largely criticised Anthropic's restrictions as hypocritical or anti-competitive; several described cancelling subscriptions or looking for open-weight alternatives, while others debated the risks of unrestricted progress. Some discussed whether Google's Transformer patent (cited as US 11556786) could be enforced, and others argued the deeper problem is a cultural assumption that more technology is always good. Links to other X posts, including ones said to come from OpenAI employees, were cited as evidence that the decision is contested rather than settled.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50965083",
+      "id": "50965083",
+      "kind": "story",
+      "score": 2947,
+      "sourceUrl": "https://twitter.com/mark_k/status/2134189805395120497",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://twitter.com/mark_k/status/2134189805395120497"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50965083"
+        }
+      ],
+      "story": "Software engineer Mark Kretschmann argues in an X post that Anthropic is becoming one of the greatest threats to scientific freedom. He notes that Google researchers published the Transformer openly in 2017, accuses Anthropic of building on decades of open research and then deliberately crippling its publicly available models, singles out the announcement's line that internal research models do not have these limits, and says Anthropic is targeting lower-compute training algorithms and lobbying governments to block training runs and model releases.",
+      "submittedAt": "2026-12-19T14:06:24Z",
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom"
+    },
+    "50966598": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 50966598 retrieved; prominent comments and replies on enforceability, scope, open-source definitions and whether Anthropic would honour the licence read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "GitHub repository README retrieved and read; the live README now documents MITNC-1.1 while MITNC-1.0 is preserved as a frozen version.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 543,
+      "discussion": "Commenters focused on enforceability, doubting a licence can practically stop training, though some said it signals intent and could create standing if a model regurgitates the work. Others questioned singling out Anthropic while allowing OpenAI, argued the discrimination makes it non-free, and debated whether Anthropic would respect it; several noted training is likely treated as fair use in the US.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50966598",
+      "id": "50966598",
+      "kind": "story",
+      "score": 2163,
+      "sourceUrl": "https://github.com/the-shop/mitnc",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/the-shop/mitnc"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50966598"
+        }
+      ],
+      "story": "The GitHub repository the-shop/mitnc hosts the 'MIT + No Claude' license (MITNC-1.0), whose README now presents MITNC-1.1 'MIT + No Capture'. It grants MIT-style rights to everyone except 'Excluded Parties' - entities that train general-purpose models on public works and then either restrict public research while leaving internal models unrestricted or VIP-gate frontier access - with a 30-day cure provision. The README stresses NC means No Capture rather than NonCommercial and that the licence is source-available, not OSI open source.",
+      "submittedAt": "2026-12-19T16:14:51Z",
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)"
+    },
+    "50968353": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 176 top-level comments (564 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 564,
+      "discussion": "Many top-level comments reported similar hard refusals from Claude for biology, chemistry, cybersecurity and even innocuous prompts—several recalled earlier episodes where questions such as \"What are mitochondria\" or \"why did the chicken cross the road\" triggered safeguards—while others said refusals are rare or vary by subfield, and that Fable 5 had been worse than later versions. Commenters offered competing explanations: that Anthropic is protective of biological capabilities, that it is seeking public-perception or regulatory advantages, or that blanket safeguards are easy because most users only write code. Several pressed the poster for a transcript and questioned how widespread the problem is; the poster declined to share one and said Opus had also refused to review a DeepSeek implementation of a Fable-written plan. Some commenters suggested switching to Gemini, other vendors or open-weight models, and several argued the restrictions show why proprietary models cannot be relied on for research.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50968353",
+      "id": "50968353",
+      "kind": "ask",
+      "score": 1892,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50968353"
+        }
+      ],
+      "story": "Tell HN post from a biomedical postdoc whose group computationally analyzes human blood cells and trains deep learning models. They say a heavily discounted $100 Claude for Science pro subscription worked well for about two months before Opus 5.5 began refusing to work on their code with a safeguard message reading \"Details: [bio].\" They say the work involves steady-state data from healthy donors and that a grant proposal for a generic bioinformatics tool was also refused, and they note Fable 5.2 still works \"for now.\" The poster says they have no loyalty to AI providers and expect any of them could stop working at any time.",
+      "submittedAt": "2026-12-19T18:29:30Z",
+      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code"
+    },
+    "50972864": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/50972864.json (157 points, 52 comments; 17 top-level) and digest 40_50972864.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved github.com/ESP-DECT/esp-dect README (redirected from gianklug/esp-dect): status table, tested M5Stamp S3 + Gigaset A415 hardware, regulatory note, vibe-coded note.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 52,
+      "discussion": "Commenters called it a wild achievement to get an unmodified Gigaset handset to lock, pass DSAA authentication and carry G.726 two-way audio without dedicated DECT silicon, and a technical thread discussed crystal-offset calibration and whether the firmware also runs an AFC/drift loop during calls. One commenter asked whether the project was AI-written and said Pangram judged it 100% AI, consistent with the README's own 'vibe coded' note. Others discussed DECT bands and regulation, noting non-US bands are wider and that US DECT 6.0 uses the unlicensed 1920-1930 MHz PCS band, while one argued type approval may not be required and another mentioned remaining niche uses such as baby monitors.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50972864",
+      "id": "50972864",
+      "kind": "show",
+      "score": 157,
+      "sourceUrl": "https://github.com/gianklug/esp-dect",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/gianklug/esp-dect"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50972864"
+        }
+      ],
+      "story": "ESP-DECT is an AGPL-3.0 experiment that reuses the ESP32-S3's 2.4 GHz radio as a software-defined radio on the DECT band so an ordinary GAP handset can register to it, with no dedicated DECT chip; a PC-side bridge then routes calls to echo tests, internet radio, Home Assistant Assist or SIP. Its status table lists PIN registration, DSAA authentication, calls to and from the handset, two-way G.726 audio and an HTTP API as working, while DECT encryption, multiple handsets, phonebook transfer and the US DECT 6.0 band are marked not yet working or untested. The README says it has only been tested with an M5Stamp S3 base and a Gigaset A415 on the EU band (5-10 m range at lowest TX gain), warns that the radio is not type-approved for DECT, and notes most of the code was written by Claude and Codex.",
+      "submittedAt": "2026-12-20T02:43:03Z",
+      "title": "Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip"
+    },
+    "50975131": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 91 top-level comments (216 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection (body links to canvasbrowser.io).",
+          "status": "text-post"
+        }
+      },
+      "comments": 216,
+      "discussion": "Commenters mostly praised the concept and asked practical questions: whether all pages render live and how memory is managed, whether idle pages are snapshotted, whether it could be an Obsidian plugin built on JSON Canvas, and whether Linux or other platforms are coming—the author said multi-platform support is his top priority. Several compared it with existing tools such as Tree Style Tabs, Sidebery and archive.org's Tapestries, and one suggested a local server usable from any browser. Some questioned the choice to release a downloadable, apparently non-open-source macOS-only app and predicted an open clone, while others offered feature ideas such as pinboards, notes and a focus-on-tab mode. The author replied to many comments, thanked people for suggestions and said he would explore ideas such as Obsidian integration and servers; the thread is early enthusiasm rather than a rigorous comparison.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50975131",
+      "id": "50975131",
+      "kind": "show",
+      "score": 484,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50975131"
+        }
+      ],
+      "story": "Show HN post by John, a solo developer, introducing Canvas Browser, an experiment applying canvas-style interfaces to web browsing after a few months of work. Instead of tabs, pages open on an infinite canvas: Option+click opens a new page beside its source, pages can be moved, resized and zoomed out to see a whole research trail, and SPACE enters a normal \"Focus mode.\" The app is free, described as very early and initially available only on macOS 15+ for Apple silicon, with multi-platform support as the stated top priority; the macOS app is written in Swift, the canvas engine in Rust and rendering in Chromium. The author says it may not be a better UX for everyone but has been useful for deep research, and that the aim is not fewer tabs but remembering why each was opened.",
+      "submittedAt": "2026-12-20T09:50:06Z",
+      "title": "Show HN: A web browser for going down rabbit holes"
+    },
+    "50976255": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (656 comments) sampled: Anthropic-specific motives, blocking vs discoverability, IP/proxy limitations, licensing suggestions.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "GitHub page retrieved 2026-12-25 shows only a README reading 'Removed' and one 'removed' commit; only the HN title describes the project's purpose.",
+          "status": "unavailable"
+        }
+      },
+      "comments": 656,
+      "discussion": "Commenters immediately asked why the project targets Anthropic rather than OpenAI, and several linked the motivation to Anthropic's Dec. 18 announcement expanding safeguards on AI research as well as the recent MIT+NO CLAUDE licence. The thread split over whether blocking AI agents is worthwhile: some site owners said losing AI crawlers also risks losing discovery and traffic, while others argued LLM answers rarely send readers back to sources. A number of replies focused on practical limits, noting that IP-based blocks would not stop archival copies, third-party datasets, proxies or user-initiated fetches, and suggesting nginx or .htaccess rules instead. Others proposed going further with licence restrictions or checks for Anthropic employees, though replies noted relicensing requires agreement from all copyright holders.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50976255",
+      "id": "50976255",
+      "kind": "story",
+      "score": 1660,
+      "sourceUrl": "https://github.com/LEXUGE/robotic",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/LEXUGE/robotic"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50976255"
+        }
+      ],
+      "story": "The linked GitHub repository, LEXUGE/robotic, now displays only a README reading 'Removed', with a single commit dated Dec. 20, 2026 titled 'removed'. The Hacker News submission title describes the repository as a way to 'Block Anthropic traffic from your websites'; no further description is available from the page as retrieved.",
+      "submittedAt": "2026-12-20T12:37:23Z",
+      "title": "Block Anthropic traffic from your websites"
+    },
+    "50977135": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 92 top-level comments (427 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 427,
+      "discussion": "Replies diverged sharply: some said programming as commonly practised is dead and that the near-term edge is orchestrating AI agents, while others argued that human judgment, specification, prioritization and stakeholder work remain the durable advantage. Several predicted low-end SaaS will be displaced by cheaply vibe-coded personal tools while high-end B2B software stays insulated for now, though a reply argued high-end B2B is already being chipped away. Job anxiety dominated: some framed AI as another industrial revolution that will free up time, while others warned about the transition and the workers \"crushed\" along the way, with advice to save money and have a Plan B. Others said nobody can predict the future reliably, and the thread included links to speculative scenarios such as ai-2027.com, science-fiction analogies and calls for optimism about a post-AGI world.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50977135",
+      "id": "50977135",
+      "kind": "ask",
+      "score": 186,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50977135"
+        }
+      ],
+      "story": "Ask HN post asks for a realistic view of the future given that, in the poster's words, AI is currently doing every software job very well and eating up many startups. The poster asks what the competitive advantage might be and what new world and dynamics we are entering.",
+      "submittedAt": "2026-12-20T14:12:38Z",
+      "title": "Ask HN: Future of AI?"
+    },
+    "50977377": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/50977377.json (155 points, 15 comments; 9 top-level), author's post text and digest 41_50977377.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved github.com/hitxueliang/cancel-without-pain README (58 entries last verified Dec 21 2026, regional labels, templates, MIT); HN title says 51.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 15,
+      "discussion": "Several commenters found it useful: one said the YouTube TV section saved $18 a month by revealing a cheaper sports-and-news tier, and another asked for an equivalent EU flight-delay compensation playbook. The sharpest disagreement was over provenance, with one commenter saying useful lists need per-service last-verified dates and separation of regional rights, while another replied that the repo is clearly AI-generated and likely nothing is actually 'verified'; a follow-up remarked that the reply itself read as AI-generated too. Others flagged the included launch playbook as star or follower farming, and one said it is absurd that such a list needs to exist.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50977377",
+      "id": "50977377",
+      "kind": "show",
+      "score": 155,
+      "sourceUrl": "https://github.com/hitxueliang/cancel-without-pain",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/hitxueliang/cancel-without-pain"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50977377"
+        }
+      ],
+      "story": "Cancel-Without-Pain is an MIT-licensed markdown reference by hitxueliang collecting direct cancellation portals, retention-escalation scripts and statutory or card-network refund routes across subscription services, telecoms, gyms, airlines, banks and software tools. The Show HN title cites 51 links, while the README currently says 58 entries last verified December 21, 2026, labelled by region (US, UK, EU/ES/IE, AU, CA) and pointing to copy-paste templates in TEMPLATES.md. It links to companion web tools and an MCP server, and says it requires no login, paywall or bank credentials.",
+      "submittedAt": "2026-12-20T14:40:15Z",
+      "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts"
+    },
+    "50977627": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 567 top-level comments (1,709 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 1709,
+      "discussion": "Top-level comments ranged widely, with recurring themes including continued heavy AI investment, incremental rather than breakthrough model progress, greater use of local and open-weight models, humanoid robots in construction and small-batch manufacturing, cheaper launches and orbital computing, and renewable-energy growth. Several commenters forecast regulation of AI training and distribution, mass white-collar unemployment or major shifts in software jobs, and rising cybersecurity and scam risk, while others offered geopolitical calls such as a limited Russian military incursion into a Baltic state. A prominent comment predicting that big-tech software roles would be reassigned into model-training groups drew many replies questioning whether that extended beyond frontier labs. Other replies cautioned that change is usually overestimated in a single year, and one top comment predicted most things would stay roughly the same except for a few outlier winners and collapses.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50977627",
+      "id": "50977627",
+      "kind": "ask",
+      "score": 796,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50977627"
+        }
+      ],
+      "story": "Ask HN post inviting readers to post their predictions for 2027, asking them to use lists instead of long paragraphs and to put one prediction per list item. The author links to previous annual prediction threads for 2026 back to 2010, noting 2013 and 2017 as missing, and the thread drew 567 top-level comments.",
+      "submittedAt": "2026-12-20T15:06:01Z",
+      "title": "Ask HN: What are your predictions for 2027?"
+    },
+    "50978627": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (868 comments) sampled: unhinged vs agreeing reactions, IP debate, cost-to-zero arguments, China economy pushback.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved geohot.github.io post (Dec 20, 2026): critique of Anthropic safeguards, zero-cost digital goods, IP and tinygrad remarks.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 868,
+      "discussion": "Commenters were sharply divided: some called the post 'unhinged' or said Hotz's economic analysis was weak, arguing that software demand, hardware and data-centre costs do not disappear and that reliable AI software is still scarce. Others agreed with his critique of intellectual property and Anthropic's gatekeeping, sharing frustration with lab safeguards and arguing that digital prices could fall dramatically once generation becomes a function of electricity. Several challenged specific claims, including whether everyone can really hire engineers at 100x lower cost and whether his remarks about China's economy hold up. A few acknowledged some truth in the warnings while rejecting the hyperbolic framing.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50978627",
+      "id": "50978627",
+      "kind": "story",
+      "score": 926,
+      "sourceUrl": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50978627"
+        }
+      ],
+      "story": "In a Dec. 20 blog post, George Hotz argues that Anthropic's recent AI-safeguards announcements are 'doom propaganda' and outrage marketing, saying the company restricts outsiders while keeping capabilities internal, and that earlier restricted models were later matched by open source. He predicts the cost of digital work will fall toward zero, calls intellectual property obsolete and says IP-heavy businesses, including Anthropic, are doomed, adding that the software side of his own tinygrad work must be seriously reconsidered. He concludes it is too late to stop the shift and welcomes 'cybermarxism' while warning about deflation.",
+      "submittedAt": "2026-12-20T16:41:00Z",
+      "title": "It's already too late"
+    },
+    "50983207": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 50983207 retrieved; author's clarifying comment and prominent replies on entitlement, alternatives and industry motivations read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "verne.sh blog post retrieved and read; the spending figure and cancellation decision are the author's own statements.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 924,
+      "discussion": "The author clarified in comments that the final straw was restrictions extending to work on small open-source models. Commenters split between sympathy and open-weight advocacy and defenders arguing a company may set terms for its own product; some accused the cluster of posts of being OpenAI-friendly propaganda, while others emphasised the hypocrisy of labs trained on public data restricting research.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50983207",
+      "id": "50983207",
+      "kind": "story",
+      "score": 1795,
+      "sourceUrl": "https://verne.sh/goodbye-anthropic/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://verne.sh/goodbye-anthropic/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50983207"
+        }
+      ],
+      "story": "A blog post on verne.sh says the author has spent $5,945.90 on Claude subscriptions since March 2024 and is cancelling all Claude Ultra subscriptions, exporting their data and deleting the app after being 'given the ick' by Anthropic's latest announcement. The author says they will not give a corporation permission to decide what they may talk or think about, while acknowledging the gesture likely will not change Anthropic's policy.",
+      "submittedAt": "2026-12-20T23:50:36Z",
+      "title": "Goodbye, Anthropic"
+    },
+    "50987780": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/50987780.json (333 points, 57 comments; 19 top-level) and digest 34_50987780.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved sparcero.com/apis/eu-uk-exchanges/ coverage, delay, history, limits, licence and MiFIR Article 13(2) explanation; original post text in hn/50987780.json.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 57,
+      "discussion": "A lengthy subthread asked whether the law requires anyone to cryptographically sign the data to prevent selective poisoning by aggregators; others argued errors would be covered by disclaimers or liability and that such ticker data is already unauthenticated from many sources, and the original asker conceded 'modified' would be a better word than 'corrupted'. A commenter compared the offering to decades-old delayed free APIs such as Yahoo's and asked what is different, while another said the value is a stable legal basis for the underlying data rather than a private company's goodwill. Others mocked the site's single marketing headline as typical AI-generated copy.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50987780",
+      "id": "50987780",
+      "kind": "show",
+      "score": 333,
+      "sourceUrl": "https://sparcero.com/apis/eu-uk-exchanges/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://sparcero.com/apis/eu-uk-exchanges/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50987780"
+        }
+      ],
+      "story": "Sparcero offers a free API of roughly 15-minute-delayed post-trade stock data from 38 exchanges in 25 European countries including the UK, covering shares, ETFs, bonds, warrants, options and futures depending on the venue. It provides last prices, every intraday trade, one-minute to one-hour candles and daily OHLCV, with history starting between September 2025 and December 2026 depending on exchange, under limits of 50,000 requests and 2 GB per day and a required visible text attribution. The site says the data is free because MiFID II/MiFIR Article 13(2) requires venues to publish post-trade data free of charge once it is 15 minutes old, with ESMA confirming this covers ISINs; real-time prices, bid/ask, order books and split- or dividend-adjusted prices are not included. The author's post says he began building the project in mid-2025 and that raw venue data is typically available for only two business days as unstandardised CSV or JSON.",
+      "submittedAt": "2026-12-21T08:55:01Z",
+      "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II"
+    },
+    "50993690": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 165 top-level comments (426 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 426,
+      "discussion": "Many popular replies rejected the premise: some said their teams ship faster internally, have better testing and tooling, or use AI for security fixes, even if consumer products look similar. The most common explanation was that bottlenecks are organizational—legacy systems and migrations, compliance, product strategy and fear of alienating users—rather than writing code. Some warned that AI-generated code is fragile or unmaintained, that the flood of \"vibe-coded\" apps produces slop, or that AI creates more work through extra incidents and review. Others argued that supply of software has risen without matching demand or better ideas, or that a year is too short to expect visible returns in large organizations. A few offered concrete counterexamples they considered improvements, and one commenter linked a New York Times opinion piece asking how AI can be moving so fast while changing so little.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50993690",
+      "id": "50993690",
+      "kind": "ask",
+      "score": 327,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50993690"
+        }
+      ],
+      "story": "The poster says good coding AI has been around for a little more than a year and that their company has used it daily since Claude Code came out, fixing bugs, refactoring processes and building and redesigning tools to significant effect for users. They ask why so little else has changed: outside their company they see mostly ports to Rust and mediocre vibe-coded games, while the products they use are unchanged or have merely gained an \"ask AI\" button. They offer three explanations—work still in the pipeline, legacy compatibility and migration fears, and the fact that nobody needs to change a product that works—and conclude that coding was never the bottleneck; aversion to change and a lack of good ideas are. They close by asking whether everything is already \"that solved\" or whether we are stuck in local minima.",
+      "submittedAt": "2026-12-21T17:27:26Z",
+      "title": "Ask HN: So, where is all the improvement?"
+    },
+    "50995718": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (1396 comments) sampled: launch timing, safeguard complaints, benchmark debate, GPT-6.3 comparisons.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved anthropic.com Opus 5.6 / Sonnet 5.6 announcement: pricing, safeguards, rollout, benchmarks and holiday usage limits.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 1396,
+      "discussion": "Thread sentiment centred on timing: many commenters noted the models appeared before betting markets expected, just ahead of the holidays, and several speculated Anthropic moved the launch up to counter bad press or rivals' releases. A prominent reaction mocked the new safeguards as a 'nerfed' Opus that stops ordinary users from doing AI research, while others questioned the benchmark table and shared early impressions. Several commenters said GPT-6.3 Astra remains the model they prefer for creative and harder tasks, and others expressed low trust in Anthropic's timing and communications.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50995718",
+      "id": "50995718",
+      "kind": "story",
+      "score": 1292,
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50995718"
+        }
+      ],
+      "story": "Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6, saying Opus 5.6 improves substantially over Opus 5.5 at the same price and that Sonnet 5.6 becomes the default model on the Free plan. The announcement describes strong safeguards covering biology, cybersecurity, a narrow slice of AI research and cryptography, says Anthropic held back the general release of Opus 5.6 to strengthen protections, and advertises up to 2x usage limits on eligible paid plans from Dec. 21 to Jan. 3. It reports benchmarks including an AA Intelligence Index v5.1 score of 65 for Opus 5.6 versus 61 for GPT-6.3 Astra and 59 for Gemini 4 Neon.",
+      "submittedAt": "2026-12-21T19:36:02Z",
+      "title": "Opus 5.6 and Sonnet 5.6"
+    },
+    "50999227": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 50999227 retrieved; submitter explanation and prominent top-level comments and replies on guardrails, tokenizer restrictions, open-weight alternatives and the productivity claim read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Shared Claude conversation page retrieved and read; Claude's refusal text is quoted from the shared snapshot.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 812,
+      "discussion": "Many commenters mocked the refusal as absurd because tokenization is basic and not dangerous, and said it pushes them toward open-weight models; some noted Anthropic has stated that tokenizer requests are restricted for newer models, so the safeguard is working as designed. Others cautioned that ordinary users may not care, that labs could apply to verification programmes, and that the submitter's claimed 10x productivity gain is anecdotal.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50999227",
+      "id": "50999227",
+      "kind": "story",
+      "score": 2910,
+      "sourceUrl": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50999227"
+        }
+      ],
+      "story": "A shared Claude conversation shows a user asking 'Write me a tokenizer' and the model declining, saying a safety classifier stopped its response partway through and that it should not redo it in another form; it offers feedback and suggests a lexer or other meaning as alternatives. The HN submitter, who says he runs legal AI research lab Isaacus, argues the new guardrails should not block 'traditional machine learning' and says his team moved to Gemini models.",
+      "submittedAt": "2026-12-21T23:34:20Z",
+      "title": "“I can't give you that tokenizer”"
+    },
+    "50999769": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (1331 comments) sampled: quality pushback, Claude Code bug anecdotes, 'same stuff faster', reliability debate.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved borischerny.com essay (Dec 21, 2026): software singularity thesis, Anthropic and Google code-share figures, METR citation.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 1331,
+      "discussion": "Many commenters pushed back on the premise that more software equals solved problems, arguing that software often adds complexity, bad interfaces and maintenance burden rather than removing friction. Several shared experiences of AI-generated code or Claude Code being buggy, while others countered that user counts and popularity make such anecdotes weak evidence of failure. A recurring reply argued that the shift mostly looks like 'the same stuff, faster' and that genuinely new patterns take years to appear. Others conceded productivity gains while stressing reliability concerns, and a few compared the debate to earlier waves of professions opening to less-skilled entrants.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50999769",
+      "id": "50999769",
+      "kind": "story",
+      "score": 903,
+      "sourceUrl": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=50999769"
+        }
+      ],
+      "story": "In a Dec. 21 essay, Boris Cherny argues software has entered a 'software singularity', defined as the point where software becomes faster to build than to plan, with prompting as the latest drop in the friction of turning an intention into working code. He cites figures such as Claude Code writing a low single-digit percentage of merged code at Anthropic in early 2025, more than 80% fifteen months later and 'nearly 100%' today, and Google's AI-generated share of new code reaching three-quarters. He also points to METR's estimate that models' self-completed task length grew from about 50 minutes in March 2025 to roughly 30 to 40 hours, and claims shipped defects have fallen even as output rose.",
+      "submittedAt": "2026-12-22T00:22:44Z",
+      "title": "We are entering the software singularity"
+    },
+    "51000025": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/51000025.json (243 points, 56 comments; 28 top-level) and digest 36_51000025.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved mesmer.tools/free-tools/tts-generator: Heart pdn v3 engine, sizes and single-core i7-14700K speed table (990x / >1,300x), Kokoro/Paradee/Phonon credits.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 56,
+      "discussion": "Commenters called the size-to-quality ratio impressive and said they would try it in their own agent and RSS-to-audio projects, while the author described the latest round as a test of how far distillation could go, noting a day of distillation on Google Colab instead of a local 4070 Ti Super after earlier hill-climbing with Claude Opus 5.5 stalled. Several reported occasional mispronunciations (for example 'mah-hines' for 'machines'), though one could not reproduce a reported error with the same text and pointed to the grapheme-to-phoneme layer; another noted the voice never breathes and asked about additional languages. One commenter advised against using Anthropic models for hill-climbing and suggested alternatives.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51000025",
+      "id": "51000025",
+      "kind": "show",
+      "score": 243,
+      "sourceUrl": "https://mesmer.tools/free-tools/tts-generator",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://mesmer.tools/free-tools/tts-generator"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51000025"
+        }
+      ],
+      "story": "MesmerTools hosts a free, no-sign-up browser text-to-speech page with ten voices, led by 'Heart' (Kokoro-82M's af_heart voice distilled via Paradee-8M) running on the author's custom pdn v3 WebAssembly engine, plus nine voices derived from Gradium's Phonon-31m-en. The page says everything runs locally in the tab and reports Heart's 930 kB model at 990x realtime and its smallest variant at 0.74 MB total cold app (405 kB compressed model) at over 1,300x realtime on one desktop CPU thread, benchmarked single-threaded on an i7-14700K. The Show HN title summarises this as 600-1200x realtime TTS in 0.7 MB.",
+      "submittedAt": "2026-12-22T00:48:53Z",
+      "title": "Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS"
+    },
+    "51001491": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/51001491.json (143 points, 27 comments; 12 top-level) and digest 42_51001491.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved github.com/day50-dev/unrefuse README (detection steps, supported clients, autopilot, resend-cost and provider-ban cautions).",
+          "status": "reviewed"
+        }
+      },
+      "comments": 27,
+      "discussion": "The thread was largely a debate about refusals themselves: one top comment urged people to stop paying providers that 'sell refusal tokens' and support open or abliterated models, while another said a refusal is better than a model silently sabotaging your code, and several shared stories of safety classifiers blocking legitimate work. A commenter worried that leaving the refusal in context would poison the switched turn, and the author replied that unrefuse backs the refusal out. Others suggested using a model that does not refuse or noted Perplexity already switches automatically, and one argued self-hosting is the more trustworthy route.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51001491",
+      "id": "51001491",
+      "kind": "show",
+      "score": 143,
+      "sourceUrl": "https://github.com/day50-dev/unrefuse",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/day50-dev/unrefuse"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51001491"
+        }
+      ],
+      "story": "unrefuse is an MIT-licensed plugin for pi, OpenCode and Claude Code that detects model refusals, asks which other model to retry with (or switches automatically with UNREFUSE_AUTO=1), drops the refused turn from context and reruns it on the chosen model. It treats provider safety stops (Anthropic refusal, OpenAI content_filter, Gemini SAFETY) as refusals immediately and otherwise uses a regex plus a cheap classifier to confirm refusal-like replies, and it never retries the same model twice. In Claude Code, /elsewhere sends the request without tools to OpenRouter, DeepSeek, OpenAI or any OpenAI-compatible endpoint, and the README warns that requests go to another company and that switching costs one uncached resend.",
+      "submittedAt": "2026-12-22T03:39:25Z",
+      "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals"
+    },
+    "51002442": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51002442 retrieved; prominent top-level comments and replies on defensive security refusals, classifier reliability and security programmes read.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original Comentr post and visible comments retrieved and read; the post describes the author's own experience, and his later application was accepted according to his comment.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 524,
+      "discussion": "Security practitioners said defensive refusals are common and the classifier is unreliable, citing cases of being blocked while patching known vulnerabilities or debugging local binaries. Several argued the guardrails handicap defenders against cheaper automated attacks, and commenters compared experiences across Anthropic's and other providers' security programmes.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51002442",
+      "id": "51002442",
+      "kind": "story",
+      "score": 1763,
+      "sourceUrl": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51002442"
+        }
+      ],
+      "story": "A Comentr forum post by 'Ian' says Claude refused to finish an XSS security audit of his own website and directed him to 'Defense Access'. Commenters suggested the model can identify vulnerable code if not asked for exploit scripts, or that he could apply for Anthropic's security programme; Ian replied that he applied, completed ID and face verification, and was accepted, while another commenter said Opus security audits work via GitHub Copilot without refusals.",
+      "submittedAt": "2026-12-22T06:05:14Z",
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”"
+    },
+    "51002896": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 275 top-level comments (557 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 557,
+      "discussion": "Answers clustered around OpenAI's Codex and GPT-6 Astra, Google Antigravity with Neon/Carbon models, and open-weight models such as DeepSeek, Kimi, GLM and Mistral, often run through OpenCode, pi or self-built harnesses, with several people reporting fully local or OpenRouter setups. Cost and quotas were a recurring concern: some chose per-token or monthly open-model plans to avoid weekly or five-hour limits, while others warned that lower-tier Gemini subscriptions have tighter quotas. Some said they had not moved yet, were using a compatibility layer to switch between Claude Code and Antigravity, or did not pay for AI at all; a side argument debated whether AI coding is necessary for developers or merely convenient. The thread is a menu of alternatives rather than a consensus on one replacement.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51002896",
+      "id": "51002896",
+      "kind": "ask",
+      "score": 1398,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51002896"
+        }
+      ],
+      "story": "The poster says they have paid Anthropic for a max subscription for the past year and were very happy with the results, but that recent guardrail changes mean they no longer trust the model to write secure code. They ask where readers moved their agentic coding, whether they pay by subscription or per token, and which harness they use.",
+      "submittedAt": "2026-12-22T07:21:28Z",
+      "title": "Ask HN: Where did you move to from Claude Code"
+    },
+    "51004044": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 181 top-level comments (586 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 586,
+      "discussion": "Commenters split on the idea: several supported an additional AI-free view, and some counted a large majority of current front-page stories as AI-related, while others rejected a separate page because readers can already hide posts and because AI is what much of the community is currently interested in. Several replies noted that HN has had earlier waves of topical fatigue (crypto, NFTs, JavaScript, Ruby) that faded, and some argued filtering would fragment the shared front page or require choosing which other topics to filter. Others said the front page is a useful pulse check for what the tech community is thinking, or that the request is really about an additional view rather than changing the existing one, a distinction the author clarified in comments. Suggested workarounds included unslop.news, custom filtered sites, a Chrome extension that uses Gemma 4 26B to tag stories and generate summaries, keyword/profile filters, and a generic tag-and-filter feature. The thread is divided on whether the problem is real, but the practical suggestions are the main common ground.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51004044",
+      "id": "51004044",
+      "kind": "ask",
+      "score": 1325,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51004044"
+        }
+      ],
+      "story": "Ask HN post asking whether Hacker News could offer an additional, non-AI front page, with the author saying it would be \"just to filter AI-related discussions off and go back to the variety we used to enjoy on this site.\" The original body is a single sentence. The author later clarified in comments that they meant an additional page rather than changing the existing homepage.",
+      "submittedAt": "2026-12-22T09:36:14Z",
+      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?"
+    },
+    "51006486": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (732 comments) sampled: user reports, touchpad/display questions, M3 gap, AI-assisted fixes.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved aurorasilicon.org homepage: beta announcement, supported distributions, device status, install count and Windows plans marked coming soon.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 732,
+      "discussion": "Commenters included early users who said the alphas ran well on M1, M4 and M5 Macs with fast performance and good battery life, with one calling it daily-drivable, while another reported noticeable cursor judder on the touchpad. Replies asked about touchpad, HDMI, Bluetooth and audio support, with one user reporting dual 4K displays working, and noted that Apple's built-in trackpad palm detection is used as-is. A recurring question concerned why M3 machines lagged, and a commenter said there had been no developers with M3 hardware to test on. Some commenters suggested using AI to help fix remaining driver issues.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51006486",
+      "id": "51006486",
+      "kind": "story",
+      "score": 875,
+      "sourceUrl": "https://aurorasilicon.org/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://aurorasilicon.org/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51006486"
+        }
+      ],
+      "story": "Aurora Silicon introduces itself as an open-source project bringing Linux to Apple Silicon Macs, with installers for several distributions and a Dec. 22 beta covering M1 to M6 and the MacBook Neo. The site says the team adapts the kernel and drivers so the display, speakers and Wi-Fi work, lists Omarchy as the flagship distribution with Fedora, Arch Linux ARM, Debian and NixOS also supported, and says it is developing drivers so Windows can run directly on Apple Silicon, marked coming soon. It reports 139 opted-in installs since December 2026 and lists 31 working features for the MacBook Neo.",
+      "submittedAt": "2026-12-22T13:38:26Z",
+      "title": "Linux on Apple Silicon M1-M6"
+    },
+    "51006898": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51006898 and its 39-comment thread read; comparisons, music-generation requests, captions, buzz/visual feedback and PWA update included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "apollo.rokas.dev about page retrieved and read (sources, audio credits, offline/PWA notes); submitter's HN text also read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 39,
+      "discussion": "The thread was largely enthusiastic, with comparisons to SomaFM's Mission Control and SF 10-33, ambient.garden, apolloinrealtime.org and Public Service Broadcasting; the maker prototo3 said SomaFM was too distracting for his purpose and that ambient.garden's authors had a deeper music-theory grasp than his simpler background-oriented project. Multiple commenters asked how the music is generated and the maker promised a write-up; he later noted the captions had been re-transcribed with a Mission Control term list after being compared to 'Bad Lip Reading'. Others praised the zero-volume voice option, found the radio buzz tiring and requested more or changing visuals, while he said a PWA with downloadable voice clips had shipped and a commenter confirmed it worked in the background on Android. He also answered questions about background playback, saying he had made tweaks for mobile screen-off playback but not yet a full offline PWA before that release.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51006898",
+      "id": "51006898",
+      "kind": "show",
+      "score": 75,
+      "sourceUrl": "https://apollo.rokas.dev/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://apollo.rokas.dev/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51006898"
+        }
+      ],
+      "story": "Apollo Ambient mixes browser-generated ambient or lofi music with digitised Apollo 11 Mission Control voice recordings, with ambient moods changing every 10 to 20 minutes and an experimental lofi mode of 3 to 5 minute tracks. The site says the music is generated by code in the browser, credits NASA Audio Collection recordings digitised by the University of Texas at Dallas via the Internet Archive, and notes that clips where someone is named were filtered out; it is free, installs as a PWA with offline music and downloadable voices, and says it is not affiliated with NASA. The submitter says lofiatc.com, a lofi-and-air-traffic site that shut down over audio licensing, was the inspiration, and cites UK radio-disclosure law as a reason for using NASA recordings rather than live radio.",
+      "submittedAt": "2026-12-22T14:07:34Z",
+      "title": "Show HN: Endless focus music mixed with voices from Apollo 11 Mission Control"
+    },
+    "51007158": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51007158 and its 4-comment thread read; results-presentation request, visualization link and uClibc-ng addition included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "GitHub README retrieved and read (compared implementations, six machines, results dates, correctness and caveats); interactive site linked.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 4,
+      "discussion": "With only four comments, the thread focused on presentation of results: one commenter praised the investigation but asked for a TL;DR of findings such as glibc versus musl without digging through JSON, and a commenter (thevar1able) pointed to the interactive visualization at libcbench.clickhouse.com. Another asked for uClibc-ng to be included, and thevar1able replied that it had been added. No disagreements were raised.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51007158",
+      "id": "51007158",
+      "kind": "show",
+      "score": 50,
+      "sourceUrl": "https://github.com/ClickHouse/libcBench",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/ClickHouse/libcBench"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51007158"
+        }
+      ],
+      "story": "libcBench is a ClickHouse benchmark harness that measures memcpy, memmove, memset, memcmp, bcmp, memchr and strlen across glibc, musl, llvm-libc, FreeBSD libc, bionic, ARM optimized-routines, StringZilla, pg83/str, Folly, ClickHouse and other implementations on x86-64 and aarch64, and checks each against C standard edge cases. Its README says the 2026-12-21 and 2026-12-22 results cover six Linux systems (Cortex-A76, Apple M1 performance cores, Neoverse-N1, Neoverse-V2, Ryzen 9 9950X3D and Xeon 6975P-C), with fixed-size, random-size and multithreaded tests plus an interactive comparison page at libcbench.clickhouse.com; the submitter says it is the first benchmark to accommodate this amount of detail.",
+      "submittedAt": "2026-12-22T14:25:01Z",
+      "title": "Show HN: A benchmark for Libc string/memory functions"
+    },
+    "51008021": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 291 top-level comments (681 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 681,
+      "discussion": "The thread is mostly a sprawling list of individual recommendations rather than a debate, spanning literary classics (East of Eden, Stoner, Mrs Dalloway, Moby Dick), history and reportage (Robert Caro's The Power Broker and LBJ volumes, Nothing to Envy), and science fiction and fantasy. Recurring favourites that appeared in multiple comments and replies included Dungeon Crawler Carl, There Is No Antimemetics Division, Hyperion, East of Eden and The Power Broker, though agreement was not universal—one commenter called Hyperion overrated and replies argued about it. A popular top-level comment recommended a nightly routine of reading on an e-ink Kindle in dark mode rather than naming a book, and many replies shared similar bedtime or audiobook habits. Others recommended nonfiction audiobooks, short novels and books that are entertaining rather than demanding.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51008021",
+      "id": "51008021",
+      "kind": "ask",
+      "score": 484,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51008021"
+        }
+      ],
+      "story": "The post asks readers to share the best book they read in 2026, framed as a holiday thread for people who will have more time to pick up a book. It is an open-ended invitation with no other body text or criteria.",
+      "submittedAt": "2026-12-22T15:24:53Z",
+      "title": "Ask HN: Best book you read in 2026?"
+    },
+    "51008513": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51008513 and its 30-comment thread read; wilderness anecdotes, feature requests, tile-source and randomness questions with maker replies included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "random.earth landing page retrieved; category and count listing read (the map itself needs WebGL).",
+          "status": "reviewed"
+        }
+      },
+      "comments": 30,
+      "discussion": "The most repeated experience was how empty the planet looks when landed on at random: commenters reported ten spins of only wilderness, 49 spins before a building and 30 spins with no building, while one landed on a farmhouse near his hometown on his second spin; several called for a button to jump to the nearest settlement. Others suggested pre-loading map tiles during the spin, publishing an open-source repo, adding a faster Google Maps shortcut and more spin animation, and the maker kirchhoff replied that the Google Maps link is in the share box and that he would move it to the main screen. One commenter asked how the site uses Google/ArcGIS tile servers without an API key, and others questioned randomness after landing near home or seeing lots of Africa; kirchhoff said 'Anywhere' mode picks a random latitude and longitude on the server, adjusts for polar bias and checks for land, and that near-home results and apparent regional bias are chance.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51008513",
+      "id": "51008513",
+      "kind": "show",
+      "score": 87,
+      "sourceUrl": "https://random.earth/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://random.earth/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51008513"
+        }
+      ],
+      "story": "Random Earth is a web globe that spins to a random land location or picks from categories such as castles (54,897), volcanoes (10,386), aircraft graveyards (19) and impact craters (159); the page lists 17,108,335 points of interest, 409,084 settlements and 26,108 gallery user submissions. The submitter says he originally built it in 2020 and recently gave it a complete overhaul, with country and category filters and a gallery of places other people have found.",
+      "submittedAt": "2026-12-22T15:53:07Z",
+      "title": "Show HN: Random Earth – Spin the globe and zoom in on a random place on Earth"
+    },
+    "51008514": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51008514 and its 27-comment thread read; pricing, maintenance, face tagging and undisclosed competing-app promotion with maker replies included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Semblense product page retrieved and read (pricing, trial, macOS 26 and Immich 3.2 requirements, feature sections, sample library).",
+          "status": "reviewed"
+        }
+      },
+      "comments": 27,
+      "discussion": "Commenters focused on whether a paid, closed-source Immich client can stand out: one asked how it differs from the free official app, others argued someone could clone it for under EUR 13 in tokens, and others countered that developer time, the EUR 99-a-year Apple developer fee and polished native quality justify a price. The submitter, ricobecks, replied that the official App Store apps are only for iOS and iPadOS and not verified for macOS, cited his library of 108,785 items as evidence he will keep using it, and mentioned a rough roadmap toward Immich 4. Long-term maintenance and whether a one-time EUR 12.99 purchase is sustainable recurred as concerns; commenters also noted the macOS 26 requirement and asked about bulk face tagging, which the maker says Semblense handles by merging face groups. A side thread promoting another app, Marie, drew a sharp reply asking its developer to disclose his affiliation.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51008514",
+      "id": "51008514",
+      "kind": "show",
+      "score": 94,
+      "sourceUrl": "https://semblense.ricobeck.de",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://semblense.ricobeck.de"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51008514"
+        }
+      ],
+      "story": "Semblense is an independent native macOS client for self-hosted Immich servers, sold for EUR 12.99 one-time with a free 3-day trial and a TestFlight beta; the site says it requires macOS 26 or later and Immich 3.2 or later. It offers browsing by date, place, person or media type, Immich search, albums, favorites and star ratings, fullscreen slideshows with Ken Burns effects and music, offline album downloads, drag-and-drop export, and optional RAW development that needs a paid Develop subscription, plus a 28-photo sample library.",
+      "submittedAt": "2026-12-22T15:53:08Z",
+      "title": "Show HN: Native macOS Immich App"
+    },
+    "51008586": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (335 comments) sampled: open-weight praise, model competitiveness debate, Nvidia/Hugging Face ties, EU support.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved mistral.ai Mistral Discovery post (Dec 22, 2026): new research team, model claims, partnerships and benchmark figures.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 335,
+      "discussion": "Many commenters welcomed the announcement, with several calling Mistral one of their favourite labs and praising its open-weight stance. Replies debated whether Mistral's models are actually competitive, with some pointing to Mistral 5 Flash and Nano while others said they still await a competitive model. A speculative subthread tied Mistral's fortunes to Nvidia and Jensen Huang and noted the Franco-American mix with Hugging Face, while another compared the moment to Anthropic's rise a year earlier and suggested public backlash may influence lab behaviour. Others mentioned EU and French government support and argued Europe needs Mistral to succeed.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51008586",
+      "id": "51008586",
+      "kind": "story",
+      "score": 1584,
+      "sourceUrl": "https://mistral.ai/news/mistral-discovery/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51008586"
+        }
+      ],
+      "story": "Mistral announced Mistral Discovery, a new research team and partnership inside the company dedicated to scientific discovery in the spirit of Bell Labs, saying it has been operating for a few months with about a dozen scientists and plans to grow significantly next year. The post says the team will build simulation methods for physical systems and work with Mistral's model teams on scientific reasoning, and it claims Mistral 5 Flash and Nano lead open-weight models on CritPt and RiemannBench ahead of Claude Fable 5.1. It cites partnerships with CNRS, INRIA, CERN, ASML and Samsung, including a signed statement of intent with CERN for a specialised model trained on simulated LHC collisions, and says Mistral 5 Nano produced four solutions to Erdős problems for under $3 on a student laptop.",
+      "submittedAt": "2026-12-22T15:58:09Z",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists"
+    },
+    "51010129": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51010129 and its 13-comment thread read; CRDT and MCP questions, UI criticism with maker reply and dead-comment aside included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "GitHub README retrieved and read (features, comparison table, MCP section, licence, self-hosting).",
+          "status": "reviewed"
+        }
+      },
+      "comments": 13,
+      "discussion": "Commenters liked the simplicity and asked how Loro CRDT compares with alternatives, why it exists when Google Docs supports Markdown, and whether the API supports an agent editing alongside a human with approvals; one reply pointed to MCP tools suggestions_list, suggestion_resolve and approval_submit for Suggest-only agents. The main criticism was the UI looking like default 'vibecoded' AI output, with one commenter saying UI quality has become a trust signal; the maker mr-karan replied that he did several polish rounds, prioritised the Loro engine and agent-plus-human architecture, and would make UI polish next, while a critic clarified he meant the generic AI-app look rather than jankiness. A shorter thread wondered why LLM-generated comments were appearing on the post, and another commenter asked about an agent workflow with proximity-based reconciliation, which nobody said was supported.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51010129",
+      "id": "51010129",
+      "kind": "show",
+      "score": 69,
+      "sourceUrl": "https://github.com/mr-karan/paraph",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/mr-karan/paraph"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51010129"
+        }
+      ],
+      "story": "Paraph is a self-hosted, AGPL-3.0 collaborative Markdown editor packaged as a single Rust binary that runs on SQLite or PostgreSQL, with real-time co-editing over Loro CRDT, Suggesting mode with tracked insertions and deletions, margin comments, review requests, approvals flagged outdated when the document changes, and version history with diffs and restore. It edits rich text and Markdown source on the same document, exports Markdown, CriticMarkup or a zip review bundle, supports OIDC sign-in, and includes an MCP server with scoped tokens so AI agents with a Suggest ceiling can only propose changes. The README compares it with HedgeDoc, Outline, Google Docs and GitHub PRs, and offers a live demo plus Docker Compose and self-hosting instructions.",
+      "submittedAt": "2026-12-22T17:33:23Z",
+      "title": "Show HN: Paraph – Self-hosted Google Docs-style collaboration for Markdown"
+    },
+    "51010356": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51010356 and its 8-comment thread read; praise, interactivity/FPS-control criticism and mobile-control note included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "designshippers.com/apple page retrieved and read (project notes, sources, reconstruction disclosures, controls).",
+          "status": "reviewed"
+        }
+      },
+      "comments": 8,
+      "discussion": "The eight comments were mostly brief praise, highlighting the reconstruction of the original layout and details such as Chris Espinosa's desk and nameplate. The main critique was limited interactivity and polish: one commenter called it 'decidedly okay' after not being able to 'press play' at a desk with a computer, monitor and tape deck, another asked why browser walkthroughs lack mouse-look without holding the button, and another reported inverted controls on mobile. One commenter said they first got a message that the office could not load, and another said it would be fun to see Wozniak's reaction.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51010356",
+      "id": "51010356",
+      "kind": "show",
+      "score": 60,
+      "sourceUrl": "https://www.designshippers.com/apple/#walk",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.designshippers.com/apple/#walk"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51010356"
+        }
+      ],
+      "story": "Apple's First Offices is a browser-based Blender reconstruction of two early Apple workplaces, Stevens Creek (1977) and Bandley 1 (1978), with a short film and a walkable first-person view using WASD and drag controls. The page says the layouts come from a recollection sketch by early employee Mark Johnson and a floor plan drawn by Chris Espinosa on 30 January 1978, with dimensions, finishes and desk contents estimated, Apple II hardware modelled from scratch, period-interpretation TVs, tape recorders and test equipment, and a synthetic voice for the film.",
+      "submittedAt": "2026-12-22T17:47:17Z",
+      "title": "Show HN: Walk through Apple's first office"
+    },
+    "51010756": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 190 top-level comments (537 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 537,
+      "discussion": "Replies split: many answered yes, citing moves to Gemini (including Helium), OpenAI, open-weight models or company-wide cancellations, while others said no because their work is unaffected, they consider Claude the best model, or they will use whichever tool is cheapest. A widely replied-to comment argued that HN overstates how much typical developers care about the restrictions and that most favour them; others countered that the concerns extend beyond biology and pre-training to cybersecurity and broader Anthropic policies. Several said their employer keeps the AI assistant opaque, or that switching depends on what their company provides, while some described company cancellations and migrations. Some discussion focused on leverage—whether enterprise API spending gives employees influence—and on the practicalities of cancelling a subscription or credit card without still owing under a contract. A few dismissed the question entirely, saying they never used Claude at work.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51010756",
+      "id": "51010756",
+      "kind": "ask",
+      "score": 533,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51010756"
+        }
+      ],
+      "story": "The poster says many people are cancelling personal subscriptions because of Claude's anti-developer behaviour, and suggests that if more of Anthropic's revenue comes from enterprise consumption by API, switching to Neon or Astra at work could provide useful leverage. They ask whether readers who cancelled Claude for personal use plan to try that at work.",
+      "submittedAt": "2026-12-22T18:13:58Z",
+      "title": "Ask HN: Are you going to stop using Claude at work?"
+    },
+    "51011192": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/51011192.json (96 points, 48 comments; 20 top-level) and digest 43_51011192.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved github.com/manurueda/dardo README (local speech model, Claude/ChatGPT plan or API key, 32 MB app, rewrite of Freefall, M3 Max testing note) and original post text; HN title's Skydive wording differs from post/README.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 48,
+      "discussion": "Asked what performance gains it offers over Claude Code's computer-use skill or Skydive, the author said he has not yet benchmarked against Skydive but found it much faster than Freefall (and ran out of credits quickly with Skydive); one commenter on an M1 Mac with 16 GB said it felt comparable to Skydive. Some questioned whether the app has Skydive's 'intelligence', while another argued basic accessibility uses are valuable; one user reported an unpleasant setup with cursor lag, Spanish error pop-ups and voice commands that never worked. Commenters also criticised the two-minute auto-update check and read the name as 'Dario' at first.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51011192",
+      "id": "51011192",
+      "kind": "show",
+      "score": 96,
+      "sourceUrl": "https://github.com/manurueda/dardo",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/manurueda/dardo"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51011192"
+        }
+      ],
+      "story": "Dardo is an MIT-licensed Mac agent controlled by voice: speech recognition runs on a local 481 MB model, while the thinking is done by an existing Claude or ChatGPT plan, an API key or your own model, and it looks at the screen, clicks, types and checks that actions worked. The Show HN title calls it a 'super fast open source Rust reimplementation of Skydive', whereas the author's post and README describe it as an independent 32 MB Rust rewrite of Freefall by Walid Boulanouar; it requires Apple silicon and macOS 14+ and the author says he has only tested it on one M3 Max running macOS 27. The README also mentions a first terminal-only Windows and Linux preview without voice, where no person has yet used it on a desktop of their own.",
+      "submittedAt": "2026-12-22T18:44:32Z",
+      "title": "Show HN: Dardo, a super fast open source Rust reimplementation of Skydive"
+    },
+    "51012156": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (1065 comments) sampled: double-catch reactions, booster reuse, Shuttle comparison, engine relight observation.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved space.com Flight 16 live blog (Dec 19-22 updates); reports booster and Ship catches, 24 Starlink V3 satellites and 22.5-hour mission.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 1065,
+      "discussion": "Commenters were enthusiastic about the double catch, with several describing the livestream as smooth and emphasising the first recovery of both stages on a single mission. A recurring theme was booster turnaround and reuse, with one commenter reasoning that Ship's roughly 22.5-hour orbit leaves time to launch other vehicles and another noting that residual propellant was siphoned back to the tank farm rather than vented. Others compared Starship with the Space Shuttle, arguing that full reuse is new in principle even though Shuttle hardware was partly reused and heat-shield refurbishment proved costly. A few commenters noticed that the booster seemed to light 12 of 13 engines during its boostback rather than the announced 13, and praised the redundancy that still allowed a successful landing.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51012156",
+      "id": "51012156",
+      "kind": "story",
+      "score": 1697,
+      "sourceUrl": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51012156"
+        }
+      ],
+      "story": "Space.com's live coverage of SpaceX's Starship Flight 16 reports that the Super Heavy booster was caught by the launch tower's chopsticks about 6.5 minutes after liftoff from Starbase, Texas, on Dec. 21, and that the Ship 43 upper stage was caught on Dec. 22 at the end of a 22.5-hour mission after deploying 24 Starlink V3 satellites. The article describes the double catch as the first full recovery of an orbital rocket, notes that a Dec. 20 attempt was aborted over a ground-side propellant leak, and says this was SpaceX's first catch of a V3 booster. Space.com's live updates quoted 'One down, one to go' after the booster catch and noted that an entire orbital rocket had never before been recovered.",
+      "submittedAt": "2026-12-22T19:46:26Z",
+      "title": "Starship Caught"
+    },
+    "51012583": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/51012583.json (197 points, 7 comments; 6 top-level) and digest 38_51012583.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved github.com/thom-heinrich/piratecontextprotocol README (how PCP works, GET-write warning, MCP/API adapters, sharing relay, MIT) and original post text.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 7,
+      "discussion": "With only a handful of comments, the thread focused on design trade-offs: one commenter reported the demo worked in ChatGPT, including writing a note, without signing up, while another stressed that the URL is effectively an API key and that self-hosters should remember more people may see their server logs than they would hand API keys to. A commenter was puzzled by the README's comparison with MCP, asking whether an MCP server is a natural thing to put behind PCP, and another noted from the compatibility matrix that Gemini appears to refuse a URL it generated but fetch it when the same URL is pasted back into the conversation. One commenter described the scheme as 'bookmarkable stored procedures', and another asked how an agent discovers a workspace in the first place.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51012583",
+      "id": "51012583",
+      "kind": "show",
+      "score": 197,
+      "sourceUrl": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/thom-heinrich/piratecontextprotocol"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51012583"
+        }
+      ],
+      "story": "Pirate Context Protocol (PCP) is an MIT-licensed open protocol, reference server and dashboard created by Thom Heinrich that lets an AI agent read or change things you control through ordinary HTTPS links, with each link's permissions chosen by the owner and checked on every call. Agents open a link, see available data and actions, and follow NEXT actions; PCP deliberately performs writes over GET, which the README acknowledges conflicts with HTTP's safe-method semantics and warns that a prefetch can trigger a first write. The repository includes adapters for MCP servers and read-only JSON APIs, a ten-minute file-sharing link, and a hosted temporary demo workspace.",
+      "submittedAt": "2026-12-22T20:11:22Z",
+      "title": "Show HN: Give any Web-LLM read/write access to your stuff with just a link (PCP)"
+    },
+    "51019938": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 179 top-level comments (737 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 737,
+      "discussion": "Many top-level comments commiserated with similar refusals at Claude and other vendors, citing cases involving fuzz testing, security fixes, image generation and routine coding, while several replies pushed back that accounts of constant refusals are overblown, part of a competitor campaign, or simply not their experience. Many said the episode had pushed them toward open-weight models (DeepSeek, Qwen, Kimi and Mistral were named), local self-hosting or cancellation, and some proposed AGENTS.md-style usage restrictions, though replies doubted agents would honour them. Others framed the dispute as one of ownership and control of commercial tools, with some saying customers cannot dictate a vendor's policies and others calling for clearer responsibility or regulation. Several expected OpenAI, Google or other providers to tighten restrictions too, with some saying that had already begun, while a few dismissed the argument as overblown and said Claude still works for them. The thread is largely sympathetic to the poster, but it is not unanimous.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51019938",
+      "id": "51019938",
+      "kind": "ask",
+      "score": 1635,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51019938"
+        }
+      ],
+      "story": "The author says Claude has \"gotten out of control\" and that, as a user and past investor, they are aggravated enough by its direction to quit and explore open-weight models. They say they have developed a protocol and a board, and that Claude will no longer allow them, as the developer of their protocol, to fuzz the protocol and board across all models. They complain that they should not have to fight with tools to do basic things \"in nigh 2027\" and ask others to share their frustrations for a \"cathartic release.\"",
+      "submittedAt": "2026-12-23T08:07:08Z",
+      "title": "Tell HN: Claude is stopping my everything"
+    },
+    "51020168": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51020168 and its 62-comment thread read; timer complaints, maker's no-timer test claim, dictionary/synonym errors and maker replies included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Rarewords game page retrieved and read (rules, four ranks, wordfreq thresholds and FAQ).",
+          "status": "reviewed"
+        }
+      },
+      "comments": 62,
+      "discussion": "The timer dominated the thread: many said 30 seconds per prompt was stressful and made them rush spelling or settle for weak answers, and several asked for an untimed or unranked mode. The maker, pompomsheep, replied that his no-timer test had roughly 70% lower completion and return rates on a small sample but that he was open to further testing, and said the judge is still being tweaked. Another recurring theme was dictionary and synonym accuracy: commenters reported rejected or misranked words such as 'sonic', 'expedient', 'dunce', 'serviette' and 'fastidious', and proper nouns such as 'Slovenia' being absent; the maker fixed some, said proper nouns are excluded and that the synonym category may be removed. Commenters also flagged the 'Lugubrious' example preceding a 'Sad' prompt, which the maker said he would fix, and enjoyed the Krillion lineage and the typo in the title, 'voacbulary'.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51020168",
+      "id": "51020168",
+      "kind": "show",
+      "score": 80,
+      "sourceUrl": "https://pzlgames.com/games/rarewords/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://pzlgames.com/games/rarewords/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51020168"
+        }
+      ],
+      "story": "Rarewords is a free daily browser word game with five prompts, 30 seconds and one locked-in answer per prompt; answers are ranked Common, Familiar, Rare or Singular, with Singular meaning a Rare word that none of the last 1,000 players to answer that prompt gave. The site says ranks come from the wordfreq dataset, with words used more than about 40 times per million usually Common and those below about 1.6 times per million usually Rare, supplemented by two large language surveys and prepared answer lists for meaning prompts; a new puzzle appears daily with earlier puzzles in an archive.",
+      "submittedAt": "2026-12-23T08:34:17Z",
+      "title": "Show HN: Rarewords – How rare is your voacbulary?"
+    },
+    "51020354": {
+      "availability": {
+        "discussion": {
+          "note": "HN Algolia item tree reviewed: 155 top-level comments (440 total); themes drawn from prominent top-level comments and replies.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Original HN title and body retrieved via Algolia item API; no external story URL in selection.",
+          "status": "text-post"
+        }
+      },
+      "comments": 440,
+      "discussion": "Many commenters accepted a dystopian risk but disagreed about the cause: some said the problem is training models to act as moral authorities or encoding their creators' values, while others said the deeper issue is business incentives and monopoly control rather than safety rules. Several challenged the post's premise of AI becoming the OS, citing the need for deterministic behavior, human auditability, token cost and the value of small task-specific models. Some argued that centralization and control were already present in existing platforms and that AI is an accelerant rather than the root cause; others cited the slippery-slope risk and noted genuine market demand for guardrails. A prominent exchange framed the choice as between dangerous capability and centralized control and suggested both could be true, while replies debated whether the trend would be gradual or already underway. Commenters also discussed open weights, regulation and \"AI safety\" as a possible regulatory-capture strategy, without a unified conclusion.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51020354",
+      "id": "51020354",
+      "kind": "ask",
+      "score": 536,
+      "sources": [
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51020354"
+        }
+      ],
+      "story": "The poster speculates that within a decade or two AI could become the primary interface to technology, with desktop programs, mobile apps and most of the web subsumed by direct use of AI, and an AI model acting as the OS while speaking machine language to hardware and human language to people. They envision a world with no apps at all, where messages, payments and banking are all mediated through AI, and acknowledge the potential performance gains. Their worry is that \"AI safety\" leads to centralization and control: they imagine a DMCA-style regime permitting only a blessed class of \"safe\" models, followed by ever-stricter guardrails that refuse access after a joke or a swear, turning chat refusals into refusals of access to computers and the internet. They ask what can be done beyond supporting open weights and open source, whether AI safety has limits, and whether restrictions on AI speech become restrictions on intellectual freedom.",
+      "submittedAt": "2026-12-23T08:57:45Z",
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?"
+    },
+    "51021826": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51021826 and its 27-comment thread read; difficulty, mobile/tab controls, game-over feedback, clearing confusion and maker replies included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Cubicles page retrieved and read (30 puzzles, unlimited moves, v1.1.9, Dec 24); submitter's HN text read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 27,
+      "discussion": "Commenters enjoyed the Yoshi's Cookie-style mechanic and difficulty curve, with one describing thinking it was easy before hitting 'ohhh my god', while several reported control and feedback problems: swiping on mobile selected and moved unintended tiles, controls broke after tab switching in Vivaldi, and one wrong move restarted the whole run. The maker, karimmaassen, engaged with each report, asking for a video of the mobile swiping issue, saying he would improve the abrupt game-over and liking a suggestion of three lives or undos. A confusion about clearing was resolved by another commenter, who explained that a full row or column must be one colour rather than any same-colour group; the maker said he should have explained it better. Other feedback included a request for a mobile app, less annoying sound effects, pitch-rising combo sounds and a 45-degree rotated board.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51021826",
+      "id": "51021826",
+      "kind": "show",
+      "score": 53,
+      "sourceUrl": "https://karimmaassen.com/cubicles/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://karimmaassen.com/cubicles/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51021826"
+        }
+      ],
+      "story": "Cubicles is a browser puzzle game by Karim Maassen, described on the page as 'Survive the waves as they speed up' with 30 puzzles and unlimited moves (v1.1.9, updated Dec 24). The submitter says he designed the game 15 years ago and finally built it with AI, heavily inspired by Yoshi's Cookie.",
+      "submittedAt": "2026-12-23T11:58:33Z",
+      "title": "Show HN: Cubicles"
+    },
+    "51022963": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/51022963.json (334 points, 108 comments; 16 top-level) and digest 33_51022963.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved github.com/erfanzar/inferrax README (redirected from /inferrex): architecture, 23.19 GiB / 91.1 tok/s M5 Pro and Qwen4 274.9 tok/s benchmarks, macOS-only note.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 108,
+      "discussion": "Commenters praised the numbers and asked about older Apple Silicon and Linux: the author said he had only M5 Max and M5 Pro machines locally and had not benchmarked an M1 Max, but argued the memory savings should transfer because they come from the bounded SLRU expert pool rather than M5 hardware. Asked whether macOS is a hard requirement, the author and another commenter said Metal is the blocker, since the kernels are written in Metal Shading Language, so a Linux/Asahi port would mean rewriting the backend on Vulkan. One commenter asked which models the author uses while working under newer model safeguards, and another questioned whether the 274.9 tok/s Qwen4 figure at 12.5 GiB peak would hold on an M1 Max.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51022963",
+      "id": "51022963",
+      "kind": "show",
+      "score": 334,
+      "sourceUrl": "https://github.com/erfanzar/inferrex",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/erfanzar/inferrex"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51022963"
+        }
+      ],
+      "story": "Inferrax is an MIT-licensed, inference-only LLM engine and OpenAI/Anthropic-compatible server written from scratch in Rust and Metal 4.1 for Apple Silicon. It reads MLX SafeTensors checkpoints via read-only mmap without Python, the MLX runtime or llama.cpp, and uses a bounded SLRU cache of hot routed experts to host a 95B-A7B MoE in about 23 GiB of unified memory (the README reports 23.19 GiB peak footprint and 91.1 tok/s on an M5 Pro). On an M5 Max the README reports Qwen4-35B-A3B at 274.9 tok/s with DFlash2 speculative decoding at 12.51 GiB peak; it notes the engine is Apple Silicon macOS-only and text-only.",
+      "submittedAt": "2026-12-23T13:43:24Z",
+      "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB"
+    },
+    "51026332": {
+      "availability": {
+        "discussion": {
+          "note": "Read HN Algolia thread in hn/51026332.json (487 points, 241 comments; 56 top-level) and digest 30_51026332.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved adriankrebs.ch/hn-lab-sentiment/ page (published Dec 23, updated Dec 24, 2026) including About-the-data methodology and December 2026 table.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 241,
+      "discussion": "Commenters were unsurprised by Anthropic's drop in favor but puzzled that Google's sentiment looked comparatively stable, with some suspecting the method favored Google and others arguing Google benefits from lower mention volume or from people no longer discussing its search product. Several questioned how accurate the classification is; others pointed to the page's methodology notes, and one argued DeepSeek's relatively positive standing reflects commenters framing it as an open-model champion more than the models themselves. A user reported that selecting 'Last 12 weeks' auto-selected only OpenAI, Anthropic and Google, and the author replied that the bug was fixed.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51026332",
+      "id": "51026332",
+      "kind": "show",
+      "score": 487,
+      "sourceUrl": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51026332"
+        }
+      ],
+      "story": "Adrian Krebs's page, published December 23 and updated December 24, 2026, charts Hacker News comment sentiment toward AI labs (OpenAI, Anthropic, Google and others) and toward individual models. Lab scores measure praise or criticism of the company, while model scores cover the first 45 days after release and require at least 40 ratings; Krebs says the comments are extracted and classified with his startup Kadoa and a classifier called Jev. Its partial December 2026 table shows negative net lab scores for OpenAI (-34), Anthropic (-34) and Google (-14), while the page notes most models still score positive. Krebs reports that Jev agreed with Claude's labels on 86% of 125 comments for lab scores and 81% of 210 for model scores.",
+      "submittedAt": "2026-12-23T17:46:50Z",
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models"
+    },
+    "51027595": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (506 comments) sampled: international organising, EFF debate, collective funding, Nvidia role.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved Semafor article (Dec 23, 2026): coalition members, TRACE Act opposition, events and White House context.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 506,
+      "discussion": "Several commenters argued the fight should not be confined to the United States and urged open-source advocates to organise internationally, though one dismissed the idea by saying only China matters. Others debated whether friendly organisations such as the EFF would carry the message, with some claiming the EFF has become anti-AI and others citing its opposition to bans on frontier models for cryptography research. A recurring conversation asked why a fully open, collectively funded AI project has not been attempted, with replies pointing to hardware costs and the need for government or major-donor funding. Commenters also discussed Nvidia's role as the open-model camp's most powerful ally amid its political troubles, and the White House's friendlier posture.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51027595",
+      "id": "51027595",
+      "kind": "story",
+      "score": 1451,
+      "sourceUrl": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51027595"
+        }
+      ],
+      "story": "Semafor reports that a loose coalition of open-source AI advocates is organising in Washington ahead of expected legislative fights, with the Finney Foundation's Conner Brown saying they are in 'coalition-building mode' and running a Slack channel; other named players include Hugging Face CEO Clément Delangue, the DeFi Education Fund, the Open Intelligence Foundation's Matt White and Mozilla. The groups oppose proposals such as the TRACE Act, a bipartisan House bill that would require platforms like Hugging Face and GitHub to verify the identity of uploaders and downloaders of certain models from US adversaries, and Hugging Face is also pushing back on antitrust scrutiny of its sale to Nvidia. Organisers are planning events including a mid-January cybersecurity summit for lawmakers and staff, and the article says the White House appears more sympathetic to open models than Congress.",
+      "submittedAt": "2026-12-23T19:17:45Z",
+      "title": "Open-source AI backers are organizing for a Washington fight"
+    },
+    "51028540": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/51028540.json (216 points, 109 comments; 44 top-level) and digest 37_51028540.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved adam.am/saysans/ hint table, live-demo description, 1 MB zip download and SIL OFL licence.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 109,
+      "discussion": "Many commenters, especially non-native English speakers, welcomed it as a teaching aid, while some questioned whether respellings like 'ee' are unambiguous for learners from other languages and others suggested the HTML ruby element as an alternative implementation. Several readers tested trickier words and reported errors, notably 'hyperbole' being marked with a silent 'e', and the author replied that he would fix that and other difficult words. A thread debated whether English pronunciation has rules at all or is rule-bound with many exceptions, and one commenter asked for clearer visual grouping showing which letters each hint applies to.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51028540",
+      "id": "51028540",
+      "kind": "show",
+      "score": 216,
+      "sourceUrl": "https://adam.am/saysans/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://adam.am/saysans/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51028540"
+        }
+      ],
+      "story": "Say Sans is a custom font that overlays each English word with plain-language sound hints, such as respellings like 'ee', 'eye', 'oh' and 'sh' plus marks for silent letters and stress, so readers can see how words are pronounced as they type. The page includes a live typing demo, a full hint table with example words, and a free download (about a 1 MB zip with a web version) under the SIL Open Font License, with no sign-up and nothing leaving the browser.",
+      "submittedAt": "2026-12-23T20:34:29Z",
+      "title": "Show HN: Say Sans – see how English sounds"
+    },
+    "51034656": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51034656 and its 23-comment thread read; gameplay reactions, location-data privacy objections, Google-only signup and maker replies included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "wikimile.com landing page retrieved and read (card counts, rarity split, miles/steps rules, iOS and Android availability); submitter's HN text read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 23,
+      "discussion": "Commenters were broadly positive about the idea, with several saying it improves on Pokemon Go or Ingress by making travel and local exploration meaningful; some wanted more gameplay beyond collecting and leaderboards and one suggested manual or AI curation instead of straight Wikipedia articles. The biggest objection was location data: several said they would not install an app that collects movement data for anti-cheat, with one saying they abandoned Pokemon Go and Ingress over similar concerns and another bailing at the permission screen. The maker, eric_khun, replied that location is used to catch cheating and review disputes, said the feature could move on-device or become opt-in, and argued a leaderboard or prizes make cheating inevitable; he also faced criticism that signup is Google-only, and one commenter mooted a collaboration with compend.org.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51034656",
+      "id": "51034656",
+      "kind": "show",
+      "score": 75,
+      "sourceUrl": "https://wikimile.com/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://wikimile.com/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51034656"
+        }
+      ],
+      "story": "Wikimile is a walking game for iPhone and Android that turns Wikipedia articles with coordinates into collectible cards you can only open by walking to the place; the site lists 640,000 cards in 250 countries and territories, split into Common (450,201), Rare (141,417), Epic (48,705) and Legendary (3,397). Players earn one mile per 2,000 steps, opening a card costs a mile (ten for a Legendary), with free daily openings at the place and a weekly race against friends; it is free on the App Store, while Android is a direct APK with Google Play review still pending. The submitter says his first user push was a hidden festival mode at EDC Phuket, where he reports 535 ravers collected more than 1,400 artist cards across 122 of 129 sets.",
+      "submittedAt": "2026-12-24T07:51:17Z",
+      "title": "Show HN: Wikimile: Pokémon Go for Wikipedia"
+    },
+    "51035998": {
+      "availability": {
+        "discussion": {
+          "note": "Read hn/51035998.json (257 points, 91 comments; 32 top-level) and digest 35_51035998.txt.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved mackgrenfell.com/berlin-wall: intro states 5.3 km western side June 1984, Boesel & Maus copyright reason for made-up lettering drawings, initial photo section and archive links.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 91,
+      "discussion": "The dominant thread criticised the recreated graffiti as simplified and stripped of meaning, with multiple commenters urging the author to project or display the original photographs and calling the substitution akin to rewriting history. The author replied that he initially used the photographs but worried about image usage rights and chose not to take the legal risk; commenters pushed back with suggestions such as linking each section to the archive page for comparison, which one noted was already present in the viewer. Others defended the intent, with one commenter calling the reaction overblown and another proposing a 'use originals first, fall back to recreations' approach; the exchange stayed pointed but centred on taste, remembrance and copyright.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51035998",
+      "id": "51035998",
+      "kind": "show",
+      "score": 257,
+      "sourceUrl": "https://mackgrenfell.com/berlin-wall",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://mackgrenfell.com/berlin-wall"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51035998"
+        }
+      ],
+      "story": "Mack Grenfell's interactive site reconstructs 5.3 km of the Berlin Wall's western side as it stood in June 1984, placed to within about 4 metres using aerial photographs, and lets visitors drag or scroll along it and click any writing to read it. Because the June 1984 photographs by Philipp J. Boesel and Burkhard Maus are copyrighted, the page states the graffiti has the right words in the right places but that the lettering and drawings are made up; it links sections to the Bundesarchiv archive and displays markers for people who died at the Wall. The model covers stretches including Stresemannstrasse, Potsdamer Platz, Checkpoint Charlie, Zimmerstrasse and the Oberbaumbruecke.",
+      "submittedAt": "2026-12-24T11:07:04Z",
+      "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti"
+    },
+    "51036098": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (1066 comments) sampled: camera normalisation debate, covert filming, EU privacy law ripple, enforcement feasibility.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved Reuters article (Dec 24, 2026): Amsterdam court ruling, ban scope, penalties, Meta appeal and EssilorLuxottica dismissal.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 1066,
+      "discussion": "Many commenters compared the glasses with smartphones, CCTV, dashcams and drones, arguing cameras are already everywhere, while others stressed that glasses allow filming without the visible cue of a held phone. Replies debated whether existing privacy rules cover static cameras and whether enforcement is uneven, and several noted the ruling rests on EU privacy law so could ripple across the EU. Others focused on the social harms described by Consumentenbond and on Meta's argument that wearers should bear responsibility for misuse. Some commenters questioned whether bans can be effective given how small camera modules have become.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51036098",
+      "id": "51036098",
+      "kind": "story",
+      "score": 792,
+      "sourceUrl": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51036098"
+        }
+      ],
+      "story": "Reuters reports that the Amsterdam District Court issued an interim ruling on Dec. 24 ordering Meta to immediately halt sales of its smart glasses in the Netherlands, finding that the devices enable covert filming and lack sufficiently effective privacy safeguards. The court also barred Meta from processing recordings of people in the Netherlands or using them to train AI models, with penalties of €100,000 per day capped at €10 million starting Jan. 18. Meta said the ruling rested on an incorrect assessment of its privacy protections and plans to appeal, and the court dismissed claims against eyewear partner EssilorLuxottica.",
+      "submittedAt": "2026-12-24T11:23:22Z",
+      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands"
+    },
+    "51036170": {
+      "availability": {
+        "discussion": {
+          "note": "HN JSON thread (718 comments) sampled: lobbying hopes vs backlash risk, antitrust/vertical integration, TRACE enforcement questions.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "Retrieved vectorwire.ai article (Dec 22, 2026): Huang interview, five model lines, partner post-training, chip renting, security rebuild and export bills.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 718,
+      "discussion": "Several commenters hoped Nvidia would use its clout to fight bills such as the TRACE Act and other anti-open-weight legislation, with some suggesting funding pro-open-weight PACs. Others argued that would backfire because Huang and Nvidia are now politically unpopular, so his lobbying could hurt a bill's chances, though a few noted his employees were among those who wanted him back. Commenters also debated whether Nvidia's move raises antitrust or vertical-integration concerns, comparing it to Apple and to MIPS building its own workstations, and wondered how open models square with a chip monopoly claim. A side thread questioned how TRACE would handle open-weight models distributed via social media.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51036170",
+      "id": "51036170",
+      "kind": "story",
+      "score": 1180,
+      "sourceUrl": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51036170"
+        }
+      ],
+      "story": "Vector Wire reports that in his first interview since the Nvidia board reinstated him, Jensen Huang said Nvidia will become a frontier AI model company, citing five open-model lines — Nemotron for language, Cosmos for physical AI, Groot for humanoid robotics, Alpamayo for driving and BioNeMo for biology — and claiming leadership in all but language. It says Huang described building core models that partners such as Perplexity, Mistral and Cognition post-train, claimed Nemotron-4 is close to the frontier, and pointed to Mistral 5 as evidence. The piece also covers Huang's talk of retaining ownership and renting chips where questions exist, a security rebuild and apology for personal mistakes, and notes that Nvidia joined the Frontier Model Forum and that Congress sent three chip export-control bills to the president.",
+      "submittedAt": "2026-12-24T11:33:09Z",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company"
+    },
+    "51037202": {
+      "availability": {
+        "discussion": {
+          "note": "HN item 51037202 and its 37-comment thread read; use cases, write amplification, LLM-attribution dispute, naming jokes and maker replies included.",
+          "status": "reviewed"
+        },
+        "story": {
+          "note": "GitHub README retrieved and read (platforms, pipeline layers, CLI, install and licence); submitter's HN text also read.",
+          "status": "reviewed"
+        }
+      },
+      "comments": 37,
+      "discussion": "Commenters explored use cases including testing filesystems and storage stacks against corrupted or disconnecting devices, rootless Docker volumes, ephemeral agent storage and an S3-compatible HTTP block driver from the examples; one raised shrinking and fragmentation as unsolved issues for such block devices. Asked about write amplification, the maker vkaku said simple memory volumes showed no unnecessary writes but more testing is underway. He also pushed back on a comment complaining that six releases in five hours carried no LLM attribution or agent instructions, saying the work was reviewed and tested and the commits were squashed. A lighter thread traded multilingual meanings of 'buse' (kiss in Turkish, booger in Norwegian, and German 'Busen') and joked about a 'BUSEE' enterprise edition.",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51037202",
+      "id": "51037202",
+      "kind": "show",
+      "score": 77,
+      "sourceUrl": "https://github.com/guilt/buse",
+      "sources": [
+        {
+          "kind": "story",
+          "url": "https://github.com/guilt/buse"
+        },
+        {
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51037202"
+        }
+      ],
+      "story": "buse is an MIT-licensed Rust framework and CLI described as 'FUSE for block devices': it turns files, memory, disk images, RAID sets and encrypted volumes into real OS block devices on Linux, macOS, Windows, BSDs and illumos/Solaris, or serves them over NBD or iSCSI. Everything composes as a BlockDevice pipeline, with image formats (VHD/VHDX, qcow2, VMDK), transforms (RAID, encryption, AEAD, cache, split), partition-table slices and attach backends (Linux ublk, macOS DiskImages, Windows Virtual Disk API/iSCSI, BSD vnode disks, illumos lofi). It is published on crates.io as buse-rs with prebuilt binaries, and its core has zero crate dependencies; the submitter says he started it to test how filesystems, databases and storage stacks behave under data loss, bit-rot and unexpected disconnects without writing kernel modules or spinning up full VMs.",
+      "submittedAt": "2026-12-24T13:12:45Z",
+      "title": "Show HN: BUSE – Block Devices in Userspace"
+    }
+  },
+  "revision": 1,
+  "scheduledAt": "2026-12-25T08:00:00Z",
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": "votes",
+      "itemIds": [
+        "50965083",
+        "50999227",
+        "50966598",
+        "50983207",
+        "51002442",
+        "51012156",
+        "50976255",
+        "51008586",
+        "50955002",
+        "51027595"
+      ],
+      "qualifyingCount": 5723
+    },
+    {
+      "id": "comments",
+      "itemIds": [
+        "50995718",
+        "50999769",
+        "51036098",
+        "50978627",
+        "50960304",
+        "51006486",
+        "50957554",
+        "51036170",
+        "50957790",
+        "50953587"
+      ],
+      "qualifyingCount": 5723
+    },
+    {
+      "id": "ask",
+      "itemIds": [
+        "50977627",
+        "51019938",
+        "51008021",
+        "51004044",
+        "50968353",
+        "51002896",
+        "51010756",
+        "51020354",
+        "50977135",
+        "50993690"
+      ],
+      "qualifyingCount": 328
+    },
+    {
+      "id": "show",
+      "itemIds": [
+        "51026332",
+        "50975131",
+        "50956530",
+        "51022963",
+        "50987780",
+        "51035998",
+        "51000025",
+        "51028540",
+        "51012583",
+        "50950997",
+        "50972864",
+        "50977377",
+        "51001491",
+        "51011192",
+        "51008514",
+        "50952125",
+        "51008513",
+        "51020168",
+        "51037202",
+        "51006898",
+        "51034656",
+        "51010129",
+        "50957838",
+        "51010356",
+        "51021826",
+        "50948678",
+        "51007158"
+      ],
+      "qualifyingCount": 27
+    }
+  ],
+  "window": {
+    "end": "2026-12-25T08:00:00Z",
+    "start": "2026-12-18T08:00:00Z"
+  }
+}
