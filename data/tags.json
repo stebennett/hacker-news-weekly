@@ -22,6 +22,10 @@
       "slug": "aviation"
     },
     {
+      "label": "Biology",
+      "slug": "biology"
+    },
+    {
       "label": "Careers",
       "slug": "careers"
     },
@@ -40,6 +44,10 @@
     {
       "label": "Copyright",
       "slug": "copyright"
+    },
+    {
+      "label": "Crime",
+      "slug": "crime"
     },
     {
       "label": "Cryptography",
@@ -224,6 +232,10 @@
     {
       "label": "Space",
       "slug": "space"
+    },
+    {
+      "label": "Startups",
+      "slug": "startups"
     },
     {
       "label": "Typography",
