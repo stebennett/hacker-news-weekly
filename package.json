@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "astro": "7.4.12",
-    "ajv": "8.20.0",
+    "ajv": "8.21.0",
     "ajv-formats": "3.0.1"
   },
   "devDependencies": {
